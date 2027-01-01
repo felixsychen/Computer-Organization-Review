@@ -13709,15 +13709,93 @@ end</code></pre>
 </tbody>
 </table></div>
 <p><strong>情况 1。</strong> 两条指令都想改 PC：EX 段的 beq 和 MEM 段的 POPRET。POPRET 更老，听它的，PC Mux 选 2。POPRET 一定会跳走，所以它后面的 beq、B、A 都是不该执行的指令，全部作废：下个周期 MEM、EX、ID 三段都应该是空指令，即 EX/MEM、ID/EX、IF/ID 都填 bubble。POPRET 自己正常进入 WB（它还要写栈指针），MEM/WB 填 0。PC 正常更新成返回地址。</p>
-<p><strong>情况 2。</strong> beq 现在在 MEM 段，它的跳转在上个周期（它在 EX 段时）已经完成了。现在 IF、ID、EX 里的 A、B、POPRET 是跳转之后取进来的正确指令。POPRET 还在 EX 段，要到下个周期进了 MEM 才改 PC。所以这个周期什么特别的事都没有：PC Mux 选 0，其余全 0。</p>
-<p>这一问的陷阱是看到“beq（跳转）”就去清空后面的指令。要先想清楚这个跳转是在哪一段、哪个周期生效的。</p>
-<p><strong>情况 3。</strong> 从右往左：</p>
+<p><strong>情况 2。</strong> 先填表。这一拍只问两件事：EX 段有没有要跳的分支？EX 段是 POPRET，它要到 MEM 段读出返回地址才能跳，所以没有。MEM 段有没有 POPRET？MEM 段是 beq，它的跳转早在 EX 段就做完了，也没有。没有人要改 PC，没有人在等访存，也没有指令要作废，所以 PC Mux 选 0，其余全 0。</p>
+<p>你可能会问：beq 在 EX 段跳转时，不是把后面两条都清成气泡了吗？它到 MEM 段时，后面怎么会紧跟着 POPRET、B、A？</p>
+<p>问得对。平时 beq 不停顿地从 EX 走到 MEM，它后面就是两个气泡，IF 段才刚开始取目标指令：</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>IF</th>
+<th>ID</th>
+<th>EX</th>
+<th>MEM</th>
+<th>WB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标指令</td>
+<td>气泡</td>
+<td>气泡</td>
+<td>beq</td>
+<td>E</td>
+</tr>
+</tbody>
+</table></div>
+<p>题目这张图出现在另一种情形：前面的 E 是访存指令，在 MEM 段等了好几拍。beq 被它堵在 EX 段走不动，可是跳转已经发出去了，IF 和 ID 趁这段时间继续往前取，把气泡挤掉了。跳转目标处的指令依次是 POPRET、B、A，一拍一拍看：</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>周期</th>
+<th>IF</th>
+<th>ID</th>
+<th>EX</th>
+<th>MEM</th>
+<th>WB</th>
+<th>发生了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>旧指令</td>
+<td>旧指令</td>
+<td>beq</td>
+<td>E（等访存）</td>
+<td>…</td>
+<td>beq 跳转：PC 改成目标，IF、ID 的旧指令作废</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>POPRET</td>
+<td>气泡</td>
+<td>beq</td>
+<td>E（等访存）</td>
+<td>…</td>
+<td>目标处第一条取到了</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>B</td>
+<td>POPRET</td>
+<td>beq</td>
+<td>E（访存完成）</td>
+<td>…</td>
+<td>POPRET 进入 ID，占掉了气泡的位置</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>A</td>
+<td>B</td>
+<td>POPRET</td>
+<td>beq</td>
+<td>E</td>
+<td>E 让开，大家一起前进，就是题目的情况 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以 A、B、POPRET 都是跳转之后取来的正确指令，不能清掉。参考答案的提示也是这样解释的。</p>
+<p>这一问的陷阱是看到“beq（跳转）”就去清空后面的指令。beq 只在 EX 段跳一次，到了 MEM 段就不再影响 PC。</p>
+<p><strong>情况 3。</strong> 先看哪些指令还有用。POPRET 做完一定会跳走，又没有分支预测，所以它后面的 beq、B、A <strong>全部没用</strong>，迟早要作废。beq 虽然标着“跳转”，但它比 POPRET 新，自己就在作废之列，它的跳转不算数。</p>
+<p>再从右往左填：</p>
 <ul>
-<li>POPRET 访存没完成，留在 MEM 段：EX/MEM 填 stall。它没做完，WB 段下个周期应该是空指令：MEM/WB 填 bubble。</li>
-<li>POPRET 做完后一定会跳走，它后面的 beq、B、A 迟早全要作废。题目要求尽量少 stall，那就现在清掉，不必陪着等：ID/EX、IF/ID 填 bubble。</li>
-<li>IF 段自己的访存也没完成，而且 POPRET 的跳转目标还没读出来，现在不知道该取哪里：PC 填 stall。PC 不更新，选择器选什么都无所谓，填“/”。</li>
+<li><strong>MEM/WB 填 bubble，EX/MEM 填 stall。</strong> POPRET 访存没完成，要留在 MEM 段，WB 段下个周期是空指令。</li>
+<li><strong>ID/EX、IF/ID 填 bubble。</strong> 下个周期 EX、ID 都变成空指令，beq、B、A 就全清掉了。题目要求尽量少 stall，也不必让它们陪着等。</li>
+<li><strong>PC 填 stall。</strong> PC Mux 选什么都无所谓，填“/”。</li>
 </ul>
-<p>beq 虽然标着“跳转”，但它比 POPRET 新，自己就在被作废之列，它的跳转不算数。</p>
+<p>容易糊涂的是最后一条：A 不是没用吗，为什么 PC 还要 stall？因为作废 A 和停住 PC 是两件事。A 的作废由 <strong>IF/ID 的 bubble</strong> 完成，它不会进入 ID 段。<strong>PC 的 stall</strong> 管的是下个周期去哪里取指令：返回地址还在内存里没读出来，没有正确的新地址可以写；IF 段这次访存也还没结束，地址要保持不变。所以 PC 先不动，等 POPRET 读出返回地址，再选 2 跳过去。</p>
+<p>PC 也没法填 bubble：气泡是一条空指令，可以放进段间寄存器；PC 里存的是地址，没有“空地址”这种东西。</p>
 </div></details></div><div class="q" id="q-27764f8" data-ch="pipe" data-k="q" data-d="3"><p class="tag"><span>2024 作业 2.6(2) · 前传单元为什么出错</span><i class="d3">较难</i></p><p>CPU 章练习里的 LDX 和 MVIEQZ，现在放进五级流水线。<code>ldx rd, rs1, rs2</code>：把 rs1＋rs2 作为地址，从内存读 4 字节写入 rd。<code>mvieqz rd, rs1, imm</code>：如果 rs1 的值为 0，就把立即数写入 rd；否则什么都不做。</p>
 <p>mvieqz 写不写寄存器取决于比较结果，所以要用一个二路选择器，在比较器的输出和原本的 RFWEn 之间选一个。这个选择器原来放在 EXE 段；为了缓解 EXE 段的时序压力，改到了 <strong>MEM 段</strong>。流水线的数据通路图如下：</p>
 <figure class="of of-p24">
