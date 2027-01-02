@@ -8215,6 +8215,16 @@ for (j = 0; j &lt; N; j++)
 <p><strong>保护</strong>。表里除了记“对应哪里”，还可以顺便记“能不能读、能不能写、能不能当指令执行”。硬件在翻译时检查，不允许的访问会被拦下来交给操作系统处理。<span class="cite">（34 p14）</span></p>
 <p><strong>装得下</strong>。表里还可以记“这块内容现在不在内存里，暂时放在磁盘上了”。于是操作系统可以把一时用不到的内容挪到磁盘，腾出内存给急用的程序，等要用时再读回来。这样所有进程用到的内存总量可以超过内存条的大小。<span class="cite">（34 p15）</span></p>
 <p><strong>灵活</strong>。程序的任何一部分可以放在内存条的任何位置，不要求连成一片。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="两个进程各有一张翻译表。箭头就是表里记的内容" viewBox="0 0 720 300" style="max-width:720px;min-width:604px">
+<rect x="290" y="236" width="140" height="40" rx="14" class="e"/><rect x="0" y="28" width="130" height="40" rx="0" class="bl"/><rect x="0" y="72" width="130" height="40" rx="0" class="bl"/><rect x="0" y="116" width="130" height="40" rx="0" class="bl"/><rect x="0" y="160" width="130" height="40" rx="0" class="bl"/><rect x="590" y="28" width="130" height="40" rx="0" class="g"/><rect x="590" y="72" width="130" height="40" rx="0" class="g"/><rect x="590" y="116" width="130" height="40" rx="0" class="g"/><rect x="590" y="160" width="130" height="40" rx="0" class="g"/><rect x="290" y="28" width="140" height="36" rx="0" class="bl"/><rect x="290" y="64" width="140" height="36" rx="0" class="g"/><rect x="290" y="100" width="140" height="36" rx="0" class="y"/><rect x="290" y="136" width="140" height="36" rx="0" class="g"/><rect x="290" y="172" width="140" height="36" rx="0" class="bl"/><text x="65" y="17" class="bo m">进程 A 看到的</text><text x="65" y="53" class=" m">第 0 页</text><text x="65" y="97" class=" m">第 1 页</text><text x="65" y="141" class=" m">第 2 页</text><text x="65" y="185" class=" m">第 3 页</text><text x="655" y="17" class="bo m">进程 B 看到的</text><text x="655" y="53" class=" m">第 0 页</text><text x="655" y="97" class=" m">第 1 页</text><text x="655" y="141" class=" m">第 2 页</text><text x="655" y="185" class=" m">第 3 页</text><text x="360" y="17" class="bo m">内存条</text><text x="360" y="51" class=" m">A 的第 1 页</text><text x="360" y="87" class=" m">B 的第 1 页</text><text x="360" y="123" class=" m">共用的库</text><text x="360" y="159" class=" m">B 的第 0 页</text><text x="360" y="195" class=" m">A 的第 0 页</text><text x="360" y="261" class="bo m">磁盘</text><path class="l bb" d="M132 48L286 190"/><path class="h bb" d="M287.1 191.0L282.4 181.7L277.5 187.1Z"/><path class="l bb" d="M132 92L286 46"/><path class="h bb" d="M287.4 45.6L277.1 44.8L279.2 51.9Z"/><path class="l bb" d="M132 136L286 118"/><path class="h bb" d="M287.5 117.8L277.4 115.3L278.3 122.6Z"/><path class="l bb" d="M132 180L286 250"/><path class="h bb" d="M287.4 250.6L280.0 243.3L277.0 249.9Z"/><path class="l gg" d="M588 48L434 154"/><path class="h gg" d="M432.8 154.9L442.8 152.4L438.7 146.3Z"/><path class="l gg" d="M588 92L434 82"/><path class="h gg" d="M432.5 81.9L442.0 86.2L442.4 78.9Z"/><path class="l gg" d="M588 136L434 118"/><path class="h gg" d="M432.5 117.8L441.7 122.6L442.6 115.3Z"/><path class="l gg" d="M588 180L434 262"/><path class="h gg" d="M432.7 262.7L443.0 261.4L439.5 254.9Z"/><text x="0" y="229.5" class="x mu s">A 和 B 的第 1 页</text><text x="0" y="244.5" class="x mu s">各去各的地方：隔离</text><text x="590" y="219.5" class="x mu s">第 2 页指向</text><text x="590" y="234.5" class="x mu s">同一处：共享</text><text x="360" y="295" class="x mu m">第 3 页暂时放在磁盘上：装得下</text>
+</svg>
+</div>
+<figcaption>
+两个进程各有一张翻译表。箭头就是表里记的内容
+</figcaption>
+</figure>
 <h4>和 Cache 比一比</h4>
 <p>“内存放不下的放磁盘，要用再调回来”，这听起来很像 Cache：都是让快而小的一层，替慢而大的一层保管常用的内容。两者的思路确实相同，但课件专门列表强调了区别：<span class="cite">（34 p16）</span></p>
 <div class="scroll"><table>
@@ -8368,6 +8378,16 @@ for (j = 0; j &lt; N; j++)
 <li>查页表第 3 项，物理页号是 7。</li>
 <li>拼起来。物理页号 <code>7</code> 接上偏移 <code>ABC</code>，物理地址是 <code>0x7ABC</code>。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="翻译 0x3ABC：只换掉页号，偏移照抄" viewBox="0 0 700 250" style="max-width:700px;min-width:588px">
+<rect x="360" y="26" width="80" height="32" rx="0" class="bx"/><rect x="360" y="58" width="80" height="32" rx="0" class="bx"/><rect x="360" y="90" width="80" height="32" rx="0" class="bx"/><rect x="100" y="16" width="60" height="38" rx="0" class="y"/><rect x="160" y="16" width="120" height="38" rx="0" class="bl"/><rect x="360" y="122" width="80" height="32" rx="0" class="y"/><rect x="100" y="194" width="60" height="38" rx="0" class="y"/><rect x="160" y="194" width="120" height="38" rx="0" class="bl"/><text x="0" y="40" class="bo s">虚拟地址</text><text x="130" y="40" class="n m">3</text><text x="220" y="40" class="n m">ABC</text><text x="130" y="75" class="x yt m">页号</text><text x="220" y="75" class="x bt m">页内偏移</text><text x="400" y="19" class="bo m">页表</text><text x="345" y="47" class="n mu m">0</text><text x="400" y="47" class="n m">5</text><text x="345" y="79" class="n mu m">1</text><text x="400" y="79" class="n m">2</text><text x="345" y="111" class="n mu m">2</text><text x="400" y="111" class="n m">9</text><text x="345" y="143" class="n mu m">3</text><text x="400" y="143" class="n m">7</text><path class="l am" d="M130 78L130 138L332 138"/><path class="h am" d="M333.5 138.0L323.8 134.3L323.8 141.7Z"/><text x="278" y="129" class="x yt m">当下标用</text><text x="0" y="218" class="bo s">物理地址</text><text x="130" y="218" class="n m">7</text><text x="220" y="218" class="n m">ABC</text><path class="l am" d="M442 138L490 138L490 244L130 244L130 236"/><path class="h am" d="M130.0 234.5L126.3 244.2L133.7 244.2Z"/><text x="500" y="175" class="x yt s">取出物理页号 7</text><path class="l bb" d="M220 80L220 190"/><path class="h bb" d="M220.0 191.5L223.7 181.8L216.3 181.8Z"/><text x="228" y="169" class="x bt s">原样照抄</text>
+</svg>
+</div>
+<figcaption>
+翻译 0x3ABC：只换掉页号，偏移照抄
+</figcaption>
+</figure>
 <p>再翻译 <code>0x1004</code>：页号 1，偏移 <code>004</code>，查表得物理页号 2，物理地址 <code>0x2004</code>。</p>
 </div>
 <details class="think"><summary><b>想一想</b>页大小是 512 字节时，一个 16 位的虚拟地址怎么拆？</summary><div><p>512＝2<sup>9</sup>，所以偏移是低 9 位，页号是高 7 位。</p>
@@ -8391,6 +8411,16 @@ for (j = 0; j &lt; N; j++)
 <li>修改页表：填上物理页号，把有效位置 1。</li>
 <li>返回到刚才被打断的那条指令，<strong>重新执行它</strong>。这一次查页表就成功了。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="一次缺页从头到尾，以及每一步是谁做的" viewBox="0 0 720 214" style="max-width:720px;min-width:604px">
+<rect x="0" y="50" width="106" height="60" rx="8" class="bx"/><rect x="121" y="50" width="106" height="60" rx="8" class="rr"/><rect x="242" y="50" width="106" height="60" rx="8" class="rr"/><rect x="363" y="50" width="106" height="60" rx="8" class="bl"/><rect x="484" y="50" width="106" height="60" rx="8" class="bl"/><rect x="605" y="50" width="106" height="60" rx="8" class="bl"/><text x="53" y="85" class="x m">访问某页</text><text x="53" y="131" class="x mu m">硬件</text><path class="l " d="M107 80L119 80"/><path class="h " d="M120.5 80.0L110.8 76.3L110.8 83.7Z"/><text x="174" y="77.5" class="x m">查页表</text><text x="174" y="92.5" class="x m">V ＝ 0</text><text x="174" y="131" class="x mu m">硬件</text><path class="l " d="M228 80L240 80"/><path class="h " d="M241.5 80.0L231.8 76.3L231.8 83.7Z"/><text x="295" y="77.5" class="x m">缺页异常</text><text x="295" y="92.5" class="x m">交给系统</text><text x="295" y="131" class="x mu m">硬件</text><path class="l " d="M349 80L361 80"/><path class="h " d="M362.5 80.0L352.8 76.3L352.8 83.7Z"/><text x="416" y="77.5" class="x m">腾一个物理页</text><text x="416" y="92.5" class="x m">脏页先写回</text><text x="416" y="131" class="x mu m">操作系统</text><path class="l " d="M470 80L482 80"/><path class="h " d="M483.5 80.0L473.8 76.3L473.8 83.7Z"/><text x="537" y="85" class="x m">从磁盘读入</text><text x="537" y="131" class="x mu m">磁盘，毫秒级</text><path class="l " d="M591 80L603 80"/><path class="h " d="M604.5 80.0L594.8 76.3L594.8 83.7Z"/><text x="658" y="77.5" class="x m">改页表</text><text x="658" y="92.5" class="x m">V ← 1</text><text x="658" y="131" class="x mu m">操作系统</text><path class="l gg" d="M658 48L658 22L53 22L53 46"/><path class="h gg" d="M53.0 47.5L56.7 37.8L49.3 37.8Z"/><text x="355" y="13" class="gt m">回来重新执行同一条指令，这次查得到</text><text x="0" y="171" class="mu s">等磁盘的几毫秒里，CPU 先去运行别的程序。</text><text x="0" y="195" class="mu s">如果挑中的那一页没改过，直接丢掉，不用写回。</text>
+</svg>
+</div>
+<figcaption>
+一次缺页从头到尾，以及每一步是谁做的
+</figcaption>
+</figure>
 <p>对程序来说，这一切是感觉不到的，只是那条指令执行得特别慢。</p>
 <h4>换出哪一页</h4>
 <p>内存满了的时候要选一页换出去。课件讲的是 <strong>LRU</strong>（最近最少使用）：换出最长时间没被访问过的那一页。道理和 Cache 的 LRU 一样，最近没用的，接下来多半也不会马上用。</p>
@@ -8428,6 +8458,16 @@ for (j = 0; j &lt; N; j++)
 <h4>省了多少</h4>
 <p>一个最小的程序，用到的虚拟页都集中在同一段里，只需要 1 张一级页表加 1 张二级页表，共 2 页，<strong>8 KB</strong>。和单级的 4 MB 相比小了 500 倍。</p>
 <p>一般的程序用到三四个分散的区域，也就需要四五张表，20 KB 左右。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="同一个程序，两种页表各占多少内存。程序只用到代码、数据和栈" viewBox="0 0 720 306" style="max-width:720px;min-width:604px">
+<rect x="0" y="102" width="210" height="36" rx="0" class="e"/><rect x="0" y="138" width="210" height="36" rx="0" class="e"/><rect x="0" y="174" width="210" height="36" rx="0" class="e"/><rect x="330" y="94" width="110" height="40" rx="0" class="e"/><rect x="330" y="134" width="110" height="40" rx="0" class="e"/><rect x="0" y="30" width="210" height="36" rx="0" class="bl"/><rect x="0" y="66" width="210" height="36" rx="0" class="bl"/><rect x="0" y="210" width="210" height="36" rx="0" class="bl"/><rect x="330" y="54" width="110" height="40" rx="0" class="bl"/><rect x="330" y="174" width="110" height="40" rx="0" class="bl"/><rect x="560" y="54" width="130" height="74" rx="0" class="bl"/><rect x="560" y="170" width="130" height="74" rx="0" class="bl"/><text x="0" y="17" class="bo s">单级：每个页号都要留位置</text><text x="105" y="53" class=" m">代码的页</text><text x="105" y="89" class=" m">数据的页</text><text x="105" y="125" class="mu m">没用到，也要占着</text><text x="105" y="161" class="mu m">没用到，也要占着</text><text x="105" y="197" class="mu m">没用到，也要占着</text><text x="105" y="233" class=" m">栈的页</text><text x="0" y="271" class=" s">约 100 万项 × 4 字节 ＝ 4 MB</text><text x="330" y="17" class="bo s">两级：没用到的那段不建表</text><text x="385" y="47" class="mu m">一级页表</text><text x="385" y="79" class=" m">第 0 项</text><text x="385" y="119" class="mu m">无效</text><text x="385" y="159" class="mu m">无效</text><text x="385" y="199" class=" m">第 1023 项</text><text x="625" y="87.5" class=" m">二级页表</text><text x="625" y="104.5" class=" m">代码、数据</text><text x="625" y="203.5" class=" m">二级页表</text><text x="625" y="220.5" class=" m">栈</text><path class="l bb" d="M442 74L480 74L480 91L556 91"/><path class="h bb" d="M557.5 91.0L547.8 87.3L547.8 94.7Z"/><path class="l bb" d="M442 194L480 194L480 207L556 207"/><path class="h bb" d="M557.5 207.0L547.8 203.3L547.8 210.7Z"/><text x="330" y="271" class=" s">3 张表 × 4 KB ＝ 12 KB</text><text x="0" y="297" class="mu s">代价：多查一次表。</text>
+</svg>
+</div>
+<figcaption>
+同一个程序，两种页表各占多少内存。程序只用到代码、数据和栈
+</figcaption>
+</figure>
 <h4>代价</h4>
 <p>翻译一个地址要查两次表：先查一级页表找到二级页表在哪，再查二级页表找到物理页号。两张表都在内存里，所以是<strong>两次内存访问</strong>。加上最后真正要做的那一次访存，一条 <code>lw</code> 原本访问 1 次内存，现在要 3 次。这个代价由后面的 TLB 来弥补。</p>
 <p>如果所有虚拟页全都用到了，多级页表反而比单级多出一张一级表。不过这种情况实际上不会出现。</p>
@@ -8546,12 +8586,42 @@ for (j = 0; j &lt; N; j++)
 <p>翻译虚拟地址 0x00401234。</p>
 <p><strong>拆地址。</strong> 最后 3 个十六进制数字 <code>234</code> 是偏移。前面的 <code>00401</code> 是 20 位页号，要再分成两个 10 位，这一步必须展开成二进制：</p>
 <p><code>0x00401</code> ＝ <code>0000 0000 0100 0000 0001</code>，从左边数 10 位是 <code>0000000001</code>，后 10 位是 <code>0000000001</code>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="0x00401234 写成二进制再切。下面的括号是它原来的十六进制数字" viewBox="0 0 740 108" style="max-width:740px;min-width:621px">
+<rect x="460" y="38" width="23" height="34" rx="0" class="e"/><rect x="483" y="38" width="23" height="34" rx="0" class="e"/><rect x="506" y="38" width="23" height="34" rx="0" class="e"/><rect x="529" y="38" width="23" height="34" rx="0" class="e"/><rect x="552" y="38" width="23" height="34" rx="0" class="e"/><rect x="575" y="38" width="23" height="34" rx="0" class="e"/><rect x="598" y="38" width="23" height="34" rx="0" class="e"/><rect x="621" y="38" width="23" height="34" rx="0" class="e"/><rect x="644" y="38" width="23" height="34" rx="0" class="e"/><rect x="667" y="38" width="23" height="34" rx="0" class="e"/><rect x="690" y="38" width="23" height="34" rx="0" class="e"/><rect x="713" y="38" width="23" height="34" rx="0" class="e"/><rect x="0" y="38" width="23" height="34" rx="0" class="y"/><rect x="23" y="38" width="23" height="34" rx="0" class="y"/><rect x="46" y="38" width="23" height="34" rx="0" class="y"/><rect x="69" y="38" width="23" height="34" rx="0" class="y"/><rect x="92" y="38" width="23" height="34" rx="0" class="y"/><rect x="115" y="38" width="23" height="34" rx="0" class="y"/><rect x="138" y="38" width="23" height="34" rx="0" class="y"/><rect x="161" y="38" width="23" height="34" rx="0" class="y"/><rect x="184" y="38" width="23" height="34" rx="0" class="y"/><rect x="207" y="38" width="23" height="34" rx="0" class="y"/><rect x="230" y="38" width="23" height="34" rx="0" class="bl"/><rect x="253" y="38" width="23" height="34" rx="0" class="bl"/><rect x="276" y="38" width="23" height="34" rx="0" class="bl"/><rect x="299" y="38" width="23" height="34" rx="0" class="bl"/><rect x="322" y="38" width="23" height="34" rx="0" class="bl"/><rect x="345" y="38" width="23" height="34" rx="0" class="bl"/><rect x="368" y="38" width="23" height="34" rx="0" class="bl"/><rect x="391" y="38" width="23" height="34" rx="0" class="bl"/><rect x="414" y="38" width="23" height="34" rx="0" class="bl"/><rect x="437" y="38" width="23" height="34" rx="0" class="bl"/><text x="11.5" y="60" class="n m">0</text><text x="34.5" y="60" class="n m">0</text><text x="57.5" y="60" class="n m">0</text><text x="80.5" y="60" class="n m">0</text><text x="103.5" y="60" class="n m">0</text><text x="126.5" y="60" class="n m">0</text><text x="149.5" y="60" class="n m">0</text><text x="172.5" y="60" class="n m">0</text><text x="195.5" y="60" class="n m">0</text><text x="218.5" y="60" class="n m">1</text><text x="115" y="27" class="bo m">VPN[1] ＝ 1</text><text x="241.5" y="60" class="n m">0</text><text x="264.5" y="60" class="n m">0</text><text x="287.5" y="60" class="n m">0</text><text x="310.5" y="60" class="n m">0</text><text x="333.5" y="60" class="n m">0</text><text x="356.5" y="60" class="n m">0</text><text x="379.5" y="60" class="n m">0</text><text x="402.5" y="60" class="n m">0</text><text x="425.5" y="60" class="n m">0</text><text x="448.5" y="60" class="n m">1</text><text x="345" y="27" class="bo m">VPN[0] ＝ 1</text><text x="471.5" y="60" class="n m">0</text><text x="494.5" y="60" class="n m">0</text><text x="517.5" y="60" class="n m">1</text><text x="540.5" y="60" class="n m">0</text><text x="563.5" y="60" class="n m">0</text><text x="586.5" y="60" class="n m">0</text><text x="609.5" y="60" class="n m">1</text><text x="632.5" y="60" class="n m">1</text><text x="655.5" y="60" class="n m">0</text><text x="678.5" y="60" class="n m">1</text><text x="701.5" y="60" class="n m">0</text><text x="724.5" y="60" class="n m">0</text><text x="598" y="27" class="bo m">偏移 ＝ 0x234</text><path class="l th" d="M2 78L2 83L90 83L90 78"/><text x="46" y="101" class="n mu m">0</text><path class="l th" d="M94 78L94 83L182 83L182 78"/><text x="138" y="101" class="n mu m">0</text><path class="l th" d="M186 78L186 83L274 83L274 78"/><text x="230" y="101" class="n mu m">4</text><path class="l th" d="M278 78L278 83L366 83L366 78"/><text x="322" y="101" class="n mu m">0</text><path class="l th" d="M370 78L370 83L458 83L458 78"/><text x="414" y="101" class="n mu m">1</text><path class="l th" d="M462 78L462 83L550 83L550 78"/><text x="506" y="101" class="n mu m">2</text><path class="l th" d="M554 78L554 83L642 83L642 78"/><text x="598" y="101" class="n mu m">3</text><path class="l th" d="M646 78L646 83L734 83L734 78"/><text x="690" y="101" class="n mu m">4</text>
+</svg>
+</div>
+<figcaption>
+0x00401234 写成二进制再切。下面的括号是它原来的十六进制数字
+</figcaption>
+</figure>
 <p>所以 VPN[1]＝1，VPN[0]＝1，偏移＝0x234。</p>
 <p><strong>第 1 步。</strong> 一级页表项的地址 ＝ 0x80000000 ＋ 1×4 ＝ 0x80000004。这正是一级页表的第 1 项，内容是 0x00001001。</p>
 <p>把它拆开：高 20 位 PPN ＝ 0x00001；最低 4 位是 <code>0001</code>，即 X＝0、W＝0、R＝0、V＝1。有效，并且 R、W、X 全是 0，说明它指向下一级页表。二级页表在物理页 0x00001，起始地址 0x00001000。</p>
 <p><strong>第 2 步。</strong> 二级页表项的地址 ＝ 0x00001000 ＋ 1×4 ＝ 0x00001004，是二级页表的第 1 项，内容 0x0000500B。</p>
 <p>拆开：PPN ＝ 0x00005；最低 4 位 <code>B</code> ＝ <code>1011</code>，即 X＝1、W＝0、R＝1、V＝1。有效，可读、可执行、不可写。这是一个叶子页表项。</p>
 <p><strong>第 3 步。</strong> 物理地址 ＝ 0x00005000 ＋ 0x234 ＝ <strong>0x00005234</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="二级页表项 0x0000500B 怎么拆" viewBox="0 0 740 108" style="max-width:740px;min-width:621px">
+<rect x="460" y="38" width="23" height="34" rx="0" class="e"/><rect x="483" y="38" width="23" height="34" rx="0" class="e"/><rect x="506" y="38" width="23" height="34" rx="0" class="e"/><rect x="529" y="38" width="23" height="34" rx="0" class="e"/><rect x="552" y="38" width="23" height="34" rx="0" class="e"/><rect x="575" y="38" width="23" height="34" rx="0" class="e"/><rect x="598" y="38" width="23" height="34" rx="0" class="e"/><rect x="621" y="38" width="23" height="34" rx="0" class="e"/><rect x="0" y="38" width="23" height="34" rx="0" class="bl"/><rect x="23" y="38" width="23" height="34" rx="0" class="bl"/><rect x="46" y="38" width="23" height="34" rx="0" class="bl"/><rect x="69" y="38" width="23" height="34" rx="0" class="bl"/><rect x="92" y="38" width="23" height="34" rx="0" class="bl"/><rect x="115" y="38" width="23" height="34" rx="0" class="bl"/><rect x="138" y="38" width="23" height="34" rx="0" class="bl"/><rect x="161" y="38" width="23" height="34" rx="0" class="bl"/><rect x="184" y="38" width="23" height="34" rx="0" class="bl"/><rect x="207" y="38" width="23" height="34" rx="0" class="bl"/><rect x="230" y="38" width="23" height="34" rx="0" class="bl"/><rect x="253" y="38" width="23" height="34" rx="0" class="bl"/><rect x="276" y="38" width="23" height="34" rx="0" class="bl"/><rect x="299" y="38" width="23" height="34" rx="0" class="bl"/><rect x="322" y="38" width="23" height="34" rx="0" class="bl"/><rect x="345" y="38" width="23" height="34" rx="0" class="bl"/><rect x="368" y="38" width="23" height="34" rx="0" class="bl"/><rect x="391" y="38" width="23" height="34" rx="0" class="bl"/><rect x="414" y="38" width="23" height="34" rx="0" class="bl"/><rect x="437" y="38" width="23" height="34" rx="0" class="bl"/><rect x="644" y="38" width="23" height="34" rx="0" class="y"/><rect x="667" y="38" width="23" height="34" rx="0" class="y"/><rect x="690" y="38" width="23" height="34" rx="0" class="y"/><rect x="713" y="38" width="23" height="34" rx="0" class="y"/><text x="11.5" y="60" class="n m">0</text><text x="34.5" y="60" class="n m">0</text><text x="57.5" y="60" class="n m">0</text><text x="80.5" y="60" class="n m">0</text><text x="103.5" y="60" class="n m">0</text><text x="126.5" y="60" class="n m">0</text><text x="149.5" y="60" class="n m">0</text><text x="172.5" y="60" class="n m">0</text><text x="195.5" y="60" class="n m">0</text><text x="218.5" y="60" class="n m">0</text><text x="241.5" y="60" class="n m">0</text><text x="264.5" y="60" class="n m">0</text><text x="287.5" y="60" class="n m">0</text><text x="310.5" y="60" class="n m">0</text><text x="333.5" y="60" class="n m">0</text><text x="356.5" y="60" class="n m">0</text><text x="379.5" y="60" class="n m">0</text><text x="402.5" y="60" class="n m">1</text><text x="425.5" y="60" class="n m">0</text><text x="448.5" y="60" class="n m">1</text><text x="230" y="27" class="bo m">PPN ＝ 0x00005</text><text x="471.5" y="60" class="n m">0</text><text x="494.5" y="60" class="n m">0</text><text x="517.5" y="60" class="n m">0</text><text x="540.5" y="60" class="n m">0</text><text x="563.5" y="60" class="n m">0</text><text x="586.5" y="60" class="n m">0</text><text x="609.5" y="60" class="n m">0</text><text x="632.5" y="60" class="n m">0</text><text x="552" y="27" class="bo m">保留</text><text x="655.5" y="60" class="n m">1</text><text x="678.5" y="60" class="n m">0</text><text x="701.5" y="60" class="n m">1</text><text x="724.5" y="60" class="n m">1</text><text x="690" y="27" class="bo m">X W R V</text><path class="l th" d="M2 78L2 83L90 83L90 78"/><text x="46" y="101" class="n mu m">0</text><path class="l th" d="M94 78L94 83L182 83L182 78"/><text x="138" y="101" class="n mu m">0</text><path class="l th" d="M186 78L186 83L274 83L274 78"/><text x="230" y="101" class="n mu m">0</text><path class="l th" d="M278 78L278 83L366 83L366 78"/><text x="322" y="101" class="n mu m">0</text><path class="l th" d="M370 78L370 83L458 83L458 78"/><text x="414" y="101" class="n mu m">5</text><path class="l th" d="M462 78L462 83L550 83L550 78"/><text x="506" y="101" class="n mu m">0</text><path class="l th" d="M554 78L554 83L642 83L642 78"/><text x="598" y="101" class="n mu m">0</text><path class="l th" d="M646 78L646 83L734 83L734 78"/><text x="690" y="101" class="n mu m">B</text>
+</svg>
+</div>
+<figcaption>
+二级页表项 0x0000500B 怎么拆
+</figcaption>
+</figure>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="三步连起来看，从左往右走" viewBox="0 0 740 300" style="max-width:740px;min-width:621px">
+<rect x="60" y="50" width="150" height="38" rx="0" class="e"/><rect x="60" y="126" width="150" height="38" rx="0" class="e"/><rect x="310" y="50" width="150" height="38" rx="0" class="e"/><rect x="310" y="126" width="150" height="38" rx="0" class="e"/><rect x="560" y="50" width="150" height="38" rx="0" class="e"/><rect x="560" y="126" width="150" height="38" rx="0" class="e"/><rect x="60" y="88" width="150" height="38" rx="0" class="y"/><rect x="310" y="88" width="150" height="38" rx="0" class="bl"/><rect x="560" y="88" width="150" height="38" rx="0" class="g"/><text x="135" y="19" class="bo m">一级页表</text><text x="135" y="41" class="x mu m">起始 0x80000000</text><text x="135" y="74" class="x mu m">…</text><text x="54" y="74" class="x mu e">0</text><text x="135" y="112" class="n x m">0x00001001</text><text x="54" y="112" class="x mu e">1</text><text x="135" y="150" class="x mu m">…</text><text x="54" y="150" class="x mu e">2</text><text x="385" y="19" class="bo m">二级页表</text><text x="385" y="41" class="x mu m">起始 0x00001000</text><text x="385" y="74" class="x mu m">0x0000300B</text><text x="304" y="74" class="x mu e">0</text><text x="385" y="112" class="n x m">0x0000500B</text><text x="304" y="112" class="x mu e">1</text><text x="385" y="150" class="x mu m">0x0000800B</text><text x="304" y="150" class="x mu e">2</text><text x="635" y="19" class="bo m">数据页</text><text x="635" y="41" class="x mu m">起始 0x00005000</text><text x="635" y="74" class="x mu m">…</text><text x="554" y="74" class="x mu e"></text><text x="635" y="112" class="n x m">第 0x234 个字节</text><text x="554" y="112" class="x mu e"></text><text x="635" y="150" class="x mu m">…</text><text x="554" y="150" class="x mu e"></text><path class="l am" d="M135 214L135 166"/><path class="h am" d="M135.0 164.5L131.3 174.2L138.7 174.2Z"/><text x="135" y="233" class="yt m">＋1×4</text><path class="l bb" d="M385 214L385 166"/><path class="h bb" d="M385.0 164.5L381.3 174.2L388.7 174.2Z"/><text x="385" y="233" class="bt m">＋1×4</text><path class="l gg" d="M635 214L635 166"/><path class="h gg" d="M635.0 164.5L631.3 174.2L638.7 174.2Z"/><text x="635" y="233" class="gt m">＋0x234</text><path class="l am" d="M212 107L240 107L240 36L308 36"/><path class="h am" d="M309.5 36.0L299.8 32.3L299.8 39.7Z"/><text x="262" y="25" class="x yt m">PPN ＝ 1</text><path class="l bb" d="M462 107L490 107L490 36L558 36"/><path class="h bb" d="M559.5 36.0L549.8 32.3L549.8 39.7Z"/><text x="512" y="25" class="x bt m">PPN ＝ 5</text><text x="135" y="259" class="x m">读 0x80000004</text><text x="385" y="259" class="x m">读 0x00001004</text><text x="635" y="259" class="bo m">得到 0x00005234</text><text x="0" y="293" class="mu s">页号后面添三个 0（×4096），就是下一张表或数据页的起始地址。</text>
+</svg>
+</div>
+<figcaption>
+三步连起来看，从左往右走
+</figcaption>
+</figure>
 <p>容易错的地方：把 0x00401 直接看成“VPN[1]＝0x004，VPN[0]＝0x01”，那是按十六进制数字切的，切错了位置；页表项 0x0000500B 的 PPN 读成 0x0000500 或 0x500B，要记住低 12 位是标志，PPN 是前面的 5 个十六进制数字。</p>
 </div>
 <p>下面的工具里装的就是这张页表，可以改虚拟地址看每一步读了哪个地址、得到了什么。</p>
@@ -8624,6 +8694,16 @@ for (j = 0; j &lt; N; j++)
 </tr>
 </tbody>
 </table></div>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="例 1 的切法，拿 0x1DDE 做例子。TLBI 紧挨着偏移，在页号的最低位" viewBox="0 0 600 110" style="max-width:600px;min-width:504px">
+<rect x="259" y="40" width="37" height="34" rx="0" class="e"/><rect x="296" y="40" width="37" height="34" rx="0" class="e"/><rect x="333" y="40" width="37" height="34" rx="0" class="e"/><rect x="370" y="40" width="37" height="34" rx="0" class="e"/><rect x="407" y="40" width="37" height="34" rx="0" class="e"/><rect x="444" y="40" width="37" height="34" rx="0" class="e"/><rect x="481" y="40" width="37" height="34" rx="0" class="e"/><rect x="518" y="40" width="37" height="34" rx="0" class="e"/><rect x="555" y="40" width="37" height="34" rx="0" class="e"/><rect x="0" y="40" width="37" height="34" rx="0" class="y"/><rect x="37" y="40" width="37" height="34" rx="0" class="y"/><rect x="74" y="40" width="37" height="34" rx="0" class="y"/><rect x="111" y="40" width="37" height="34" rx="0" class="y"/><rect x="148" y="40" width="37" height="34" rx="0" class="y"/><rect x="185" y="40" width="37" height="34" rx="0" class="y"/><rect x="222" y="40" width="37" height="34" rx="0" class="bl"/><text x="18.5" y="62" class="n m">0</text><text x="55.5" y="62" class="n m">0</text><text x="92.5" y="62" class="n m">0</text><text x="129.5" y="62" class="n m">1</text><text x="166.5" y="62" class="n m">1</text><text x="203.5" y="62" class="n m">1</text><text x="111" y="29" class="bo m">TLBT ＝ 0x07</text><text x="240.5" y="62" class="n m">0</text><text x="240.5" y="29" class="bo m">TLBI</text><text x="277.5" y="62" class="n m">1</text><text x="314.5" y="62" class="n m">1</text><text x="351.5" y="62" class="n m">1</text><text x="388.5" y="62" class="n m">0</text><text x="425.5" y="62" class="n m">1</text><text x="462.5" y="62" class="n m">1</text><text x="499.5" y="62" class="n m">1</text><text x="536.5" y="62" class="n m">1</text><text x="573.5" y="62" class="n m">0</text><text x="425.5" y="29" class="bo m">VPO（9 位）</text><path class="l th" d="M2 80L2 85L146 85L146 80"/><text x="74" y="103" class="n mu m">1</text><path class="l th" d="M150 80L150 85L294 85L294 80"/><text x="222" y="103" class="n mu m">D</text><path class="l th" d="M298 80L298 85L442 85L442 80"/><text x="370" y="103" class="n mu m">D</text><path class="l th" d="M446 80L446 85L590 85L590 80"/><text x="518" y="103" class="n mu m">E</text>
+</svg>
+</div>
+<figcaption>
+例 1 的切法，拿 0x1DDE 做例子。TLBI 紧挨着偏移，在页号的最低位
+</figcaption>
+</figure>
 <p><strong>例 2。</strong> 虚拟地址 12 位，页 256 字节，TLB 是 2 路组相联、共 8 项。（2023 作业）</p>
 <ul>
 <li>页 256＝2<sup>8</sup> 字节，VPO 是低 8 位，VPN 是高 4 位。</li>
@@ -8661,6 +8741,16 @@ for (j = 0; j &lt; N; j++)
 <p>看页号（去掉后 3 位十六进制）：从 0x00401 到 0x00402，跨了 <strong>2 个页</strong>。</p>
 <p>每个页第一次被访问时 TLB 缺失一次，之后在这一页里的访问全部命中。总共缺失 2 次。</p>
 <p>命中率 ＝ (1000−2)÷1000 ＝ <strong>99.8%</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="每进入一个新的页，缺失一次" viewBox="0 0 720 170" style="max-width:720px;min-width:604px">
+<rect x="0" y="62" width="518.4" height="46" rx="4" class="g"/><rect x="518.4" y="62" width="201.6" height="46" rx="4" class="g"/><rect x="0" y="62" width="14" height="46" rx="4" class="rr"/><rect x="518.4" y="62" width="14" height="46" rx="4" class="rr"/><text x="0" y="19" class="bo s">1000 个字，跨两个页</text><text x="259.2" y="90" class=" m">0x00401 页：883 个字</text><text x="619.2" y="90" class=" m">0x00402 页：117 字</text><path class="l rd2" d="M7 42L7 59"/><path class="h rd2" d="M7.0 60.5L10.7 50.8L3.3 50.8Z"/><text x="0" y="37" class="x rt s">第一次缺失</text><path class="l rd2" d="M525.4 42L525.4 59"/><path class="h rd2" d="M525.4 60.5L529.1 50.8L521.7 50.8Z"/><text x="518.4" y="37" class="x rt s">换页，又缺失一次</text><text x="0" y="127" class="x mu s">0x00401234</text><text x="518.4" y="127" class="x mu s">0x00402000</text><text x="720" y="127" class="x mu e">0x004021D3</text><text x="0" y="161" class="gt s">绿色部分全部命中：(1000 − 2) ÷ 1000 ＝ 99.8%</text>
+</svg>
+</div>
+<figcaption>
+每进入一个新的页，缺失一次
+</figcaption>
+</figure>
 <p>两个容易错的地方：把 1000 个字当成 1000 字节，那就只在一页里，会算出 99.9%；起始地址不在页的开头，第一页只用了后面的一部分，所以 4000 字节虽然不到一页的大小，还是跨了页。</p>
 </div>
 <h4>页表改了，TLB 要跟着改：sfence.vma</h4>
@@ -8691,6 +8781,16 @@ for (j = 0; j &lt; N; j++)
 <li><strong>查 Cache。</strong> 用物理地址查。命中的话直接得到数据，结束。</li>
 <li><strong>访问内存。</strong> Cache 没命中，从内存里把数据所在的那一块读进 Cache，再给 CPU。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="把六步画成一张图" viewBox="0 0 740 330" style="max-width:740px;min-width:621px">
+<rect x="0" y="40" width="100" height="50" rx="8" class="bx"/><rect x="150" y="34" width="110" height="62" rx="28" class="y"/><rect x="330" y="40" width="120" height="50" rx="8" class="bl"/><rect x="500" y="34" width="110" height="62" rx="28" class="y"/><rect x="650" y="40" width="90" height="50" rx="8" class="g"/><rect x="145" y="140" width="120" height="62" rx="28" class="y"/><rect x="115" y="244" width="180" height="50" rx="8" class="rr"/><rect x="490" y="140" width="130" height="62" rx="8" class="rr"/><text x="50" y="70" class=" m">虚拟地址</text><text x="205" y="61.5" class=" m">TLB 里</text><text x="205" y="78.5" class=" m">有吗</text><text x="390" y="70" class=" m">物理地址</text><text x="555" y="61.5" class=" m">Cache 里</text><text x="555" y="78.5" class=" m">有吗</text><text x="695" y="70" class="bo m">数据</text><path class="l " d="M102 65L146 65"/><path class="h " d="M147.5 65.0L137.8 61.3L137.8 68.7Z"/><path class="l gg" d="M262 65L326 65"/><path class="h gg" d="M327.5 65.0L317.8 61.3L317.8 68.7Z"/><text x="294" y="55" class="gt m">有</text><path class="l " d="M452 65L496 65"/><path class="h " d="M497.5 65.0L487.8 61.3L487.8 68.7Z"/><path class="l gg" d="M612 65L646 65"/><path class="h gg" d="M647.5 65.0L637.8 61.3L637.8 68.7Z"/><text x="629" y="55" class="gt m">有</text><path class="l rd2" d="M205 98L205 136"/><path class="h rd2" d="M205.0 137.5L208.7 127.8L201.3 127.8Z"/><text x="213" y="122" class="x rt s">没有</text><text x="205" y="167.5" class=" m">页表项</text><text x="205" y="184.5" class=" m">有效吗</text><path class="l gg" d="M267 171L390 171L390 94"/><path class="h gg" d="M390.0 92.5L386.3 102.2L393.7 102.2Z"/><text x="328" y="161" class="x gt m">有效，填进 TLB</text><path class="l rd2" d="M205 204L205 240"/><path class="h rd2" d="M205.0 241.5L208.7 231.8L201.3 231.8Z"/><text x="213" y="226" class="x rt s">无效：缺页</text><text x="205" y="274" class=" m">操作系统从磁盘调入</text><path class="l rd2" d="M113 269L50 269L50 94"/><path class="h rd2" d="M50.0 92.5L46.3 102.2L53.7 102.2Z"/><text x="58" y="219" class="x rt s">重新执行</text><path class="l rd2" d="M555 98L555 136"/><path class="h rd2" d="M555.0 137.5L558.7 127.8L551.3 127.8Z"/><text x="563" y="122" class="x rt s">没有</text><text x="555" y="167.5" class=" m">去内存</text><text x="555" y="184.5" class=" m">取一整块</text><path class="l rd2" d="M622 171L695 171L695 94"/><path class="h rd2" d="M695.0 92.5L691.3 102.2L698.7 102.2Z"/><text x="320" y="267" class="x mu s">绿色路最快。最左下那条要读磁盘，最慢，</text><text x="320" y="286" class="x mu s">也只有它需要操作系统。</text>
+</svg>
+</div>
+<figcaption>
+把六步画成一张图
+</figcaption>
+</figure>
 <p>有两点要注意。第一，翻译地址在前，访问 Cache 在后，Cache 用的是物理地址。第二，第 2 步读页表项本身也是访存，页表项也可能在 Cache 里。</p>
 <h4>三种“没找到”</h4>
 <p>这个过程里有三处可能没找到，它们是三件不同的事，很容易混：</p>
@@ -8824,6 +8924,16 @@ for (j = 0; j &lt; N; j++)
 <p><strong>Cache 每一路的容量（总容量 ÷ 路数）≤ 页大小</strong></p>
 <p>课件举的 Core i7 的一级 Cache：32 KB、8 路、块 64 字节。每路 32÷8＝4 KB，正好等于页大小。块内偏移 6 位，组数 64、组号 6 位，合起来 12 位，刚好用满页内偏移。它的容量和路数是特意这样配的。</p>
 <p>这也解释了为什么一级 Cache 想做大，往往是增加路数而不是增加组数。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="翻译和选组同时进行，最后比一次标记" viewBox="0 0 700 300" style="max-width:700px;min-width:588px">
+<rect x="490" y="16" width="130" height="38" rx="0" class="e"/><rect x="110" y="16" width="250" height="38" rx="0" class="y"/><rect x="360" y="16" width="130" height="38" rx="0" class="bl"/><rect x="165" y="120" width="140" height="48" rx="8" class="y"/><rect x="345" y="120" width="190" height="48" rx="8" class="bl"/><rect x="290" y="212" width="270" height="44" rx="8" class="g"/><text x="0" y="40" class="bo s">虚拟地址</text><text x="235" y="40" class=" m">虚拟页号（20 位）</text><text x="425" y="40" class=" m">组号 6 位</text><text x="555" y="40" class=" m">块内 6 位</text><path class="l th" d="M360 64L360 70L620 70L620 64"/><text x="490" y="89" class="x mu m">页内偏移 12 位，翻译前后不变</text><path class="l am" d="M235 58L235 116"/><path class="h am" d="M235.0 117.5L238.7 107.8L231.3 107.8Z"/><text x="235" y="149" class=" m">查 TLB</text><path class="l bb" d="M425 96L425 116"/><path class="h bb" d="M425.0 117.5L428.7 107.8L421.3 107.8Z"/><text x="440" y="149" class="x m">选出一组，读出 8 个标记</text><text x="620" y="149" class="bo bt m">两边同时做</text><path class="l am" d="M235 170L235 232L286 232"/><path class="h am" d="M287.5 232.0L277.8 228.3L277.8 235.7Z"/><text x="180" y="219" class="x yt m">物理页号</text><path class="l bb" d="M425 170L425 208"/><path class="h bb" d="M425.0 209.5L428.7 199.8L421.3 199.8Z"/><text x="425" y="239" class="x m">8 个标记和物理页号比，相等就命中</text><text x="0" y="293" class="mu s">Core i7 一级 Cache：32 KB ÷ 8 路 ＝ 4 KB ＝ 页大小，刚好满足条件。</text>
+</svg>
+</div>
+<figcaption>
+翻译和选组同时进行，最后比一次标记
+</figcaption>
+</figure>
 <h4>另外两种做法</h4>
 <ul>
 <li><strong>PIPT</strong>（物理索引、物理标记）：先翻译完，再用物理地址查 Cache。就是上一页讲的基本流程，最简单，最慢。2025 作业里明确写了“cache 采用 physical index、physical tag”。</li>
@@ -9398,6 +9508,16 @@ for (j = 0; j &lt; N; j++)
 <li>CT ＝ <code>00011110</code> ＝ 0x1E</li>
 </ul>
 <p>题目的 Cache 表第 7 组：第一路标记 16，不是；第二路标记 1E，有效位 1，<strong>命中</strong>。这一路的 4 个字节是 00、C0、0F、00，编号从 0 开始，第 2 个是 <strong>0x0F</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="整道题的两次切分放在一起看" viewBox="0 0 720 260" style="max-width:720px;min-width:604px">
+<rect x="324" y="32" width="32" height="34" rx="0" class="e"/><rect x="356" y="32" width="32" height="34" rx="0" class="e"/><rect x="388" y="32" width="32" height="34" rx="0" class="e"/><rect x="420" y="32" width="32" height="34" rx="0" class="e"/><rect x="452" y="32" width="32" height="34" rx="0" class="e"/><rect x="484" y="32" width="32" height="34" rx="0" class="e"/><rect x="516" y="32" width="32" height="34" rx="0" class="e"/><rect x="548" y="32" width="32" height="34" rx="0" class="e"/><rect x="580" y="32" width="32" height="34" rx="0" class="e"/><rect x="548" y="174" width="32" height="34" rx="0" class="e"/><rect x="580" y="174" width="32" height="34" rx="0" class="e"/><rect x="100" y="32" width="32" height="34" rx="0" class="y"/><rect x="132" y="32" width="32" height="34" rx="0" class="y"/><rect x="164" y="32" width="32" height="34" rx="0" class="y"/><rect x="196" y="32" width="32" height="34" rx="0" class="y"/><rect x="228" y="32" width="32" height="34" rx="0" class="y"/><rect x="260" y="32" width="32" height="34" rx="0" class="y"/><rect x="292" y="32" width="32" height="34" rx="0" class="bl"/><rect x="196" y="174" width="32" height="34" rx="0" class="y"/><rect x="228" y="174" width="32" height="34" rx="0" class="y"/><rect x="260" y="174" width="32" height="34" rx="0" class="y"/><rect x="292" y="174" width="32" height="34" rx="0" class="y"/><rect x="324" y="174" width="32" height="34" rx="0" class="y"/><rect x="356" y="174" width="32" height="34" rx="0" class="y"/><rect x="388" y="174" width="32" height="34" rx="0" class="y"/><rect x="420" y="174" width="32" height="34" rx="0" class="y"/><rect x="452" y="174" width="32" height="34" rx="0" class="bl"/><rect x="484" y="174" width="32" height="34" rx="0" class="bl"/><rect x="516" y="174" width="32" height="34" rx="0" class="bl"/><text x="0" y="54" class="bo s">虚拟地址</text><text x="116" y="54" class="n m">0</text><text x="148" y="54" class="n m">0</text><text x="180" y="54" class="n m">0</text><text x="212" y="54" class="n m">1</text><text x="244" y="54" class="n m">1</text><text x="276" y="54" class="n m">1</text><text x="196" y="87" class="x m">TLBT ＝ 07</text><text x="308" y="54" class="n m">0</text><text x="308" y="87" class="x m">TLBI ＝ 0</text><text x="340" y="54" class="n m">1</text><text x="372" y="54" class="n m">1</text><text x="404" y="54" class="n m">1</text><text x="436" y="54" class="n m">0</text><text x="468" y="54" class="n m">1</text><text x="500" y="54" class="n m">1</text><text x="532" y="54" class="n m">1</text><text x="564" y="54" class="n m">1</text><text x="596" y="54" class="n m">0</text><text x="468" y="87" class="x m">VPO ＝ 1DE</text><path class="l th" d="M100 24L100 18L324 18L324 24"/><text x="212" y="13" class="bo m">VPN ＝ 0E</text><text x="0" y="196" class="bo s">物理地址</text><text x="212" y="196" class="n m">0</text><text x="244" y="196" class="n m">0</text><text x="276" y="196" class="n m">0</text><text x="308" y="196" class="n m">1</text><text x="340" y="196" class="n m">1</text><text x="372" y="196" class="n m">1</text><text x="404" y="196" class="n m">1</text><text x="436" y="196" class="n m">0</text><text x="324" y="229" class="x m">CT ＝ 1E</text><text x="468" y="196" class="n m">1</text><text x="500" y="196" class="n m">1</text><text x="532" y="196" class="n m">1</text><text x="500" y="229" class="x m">CI ＝ 7</text><text x="564" y="196" class="n m">1</text><text x="596" y="196" class="n m">0</text><text x="580" y="229" class="x m">CO ＝ 2</text><path class="l th" d="M196 166L196 160L324 160L324 166"/><text x="260" y="153" class="bo m">PPN ＝ 1</text><path class="l gg" d="M356 94L356 170"/><path class="h gg" d="M356.0 171.5L359.7 161.8L352.3 161.8Z"/><path class="l gg" d="M580 94L580 170"/><path class="h gg" d="M580.0 171.5L583.7 161.8L576.3 161.8Z"/><text x="468" y="133" class="gt m">这 9 位原样抄下来</text><path class="l am" d="M132 94L132 148L212 148"/><path class="h am" d="M213.5 148.0L203.8 144.3L203.8 151.7Z"/><text x="0" y="114.5" class="yt s">查页表：</text><text x="0" y="131.5" class="yt s">0E → 1</text><text x="100" y="255" class="mu s">两次切法各切各的：上面切的是页号，下面切的是整个物理地址。</text>
+</svg>
+</div>
+<figcaption>
+整道题的两次切分放在一起看
+</figcaption>
+</figure>
 <p><strong>填表结果：</strong></p>
 <div class="scroll"><table>
 <thead>
@@ -9797,6 +9917,16 @@ for (j = 0; j &lt; N; j++)
 <li>mip[7] ＝ 1（时钟中断确实来了）。</li>
 </ul>
 <p>这就像家里的电路：总闸要合上，这一路的开关要打开，还得真的有电器在用电。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="时钟中断要穿过两个开关才能到 CPU" viewBox="0 0 720 150" style="max-width:720px;min-width:604px">
+<rect x="186" y="69" width="8" height="8" rx="4" class="bx"/><rect x="234" y="69" width="8" height="8" rx="4" class="bx"/><rect x="356" y="69" width="8" height="8" rx="4" class="bx"/><rect x="404" y="69" width="8" height="8" rx="4" class="bx"/><rect x="0" y="50" width="110" height="46" rx="8" class="y"/><rect x="560" y="50" width="150" height="46" rx="8" class="g"/><text x="55" y="70.5" class="x m">时钟中断来了</text><text x="55" y="85.5" class="x m">mip[7] ＝ 1</text><text x="635" y="78" class="bo m">CPU 响应中断</text><path class="l gg" d="M112 73L190 73"/><path class="l gg tk" d="M190 73L238 73"/><text x="214" y="51" class="bo m">分开关</text><text x="214" y="117" class="n m">mie[7] ＝ 1</text><path class="l gg" d="M238 73L360 73"/><path class="l gg tk" d="M360 73L408 73"/><text x="384" y="51" class="bo m">总开关</text><text x="384" y="117" class="n m">mstatus.MIE ＝ 1</text><path class="l gg" d="M408 73L556 73"/><path class="h gg" d="M557.5 73.0L547.8 69.3L547.8 76.7Z"/><text x="0" y="147" class="mu s">任何一个断开，请求就停在 mip 里等着，不会丢。</text>
+</svg>
+</div>
+<figcaption>
+时钟中断要穿过两个开关才能到 CPU
+</figcaption>
+</figure>
 <h4>mscratch：一个临时放东西的地方</h4>
 <p>Machine Scratch。它没有固定含义，就是给处理程序留的一个字大小的空位。用途在“处理和返回”那一页讲。</p>
 <h4>八个放在一起</h4>
@@ -10078,6 +10208,16 @@ csrrc x0, mstatus, t0   # mstatus 的第 3 位清 0，其他位不动</code></pr
 </tr>
 </tbody>
 </table></div>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="用一次读缺页走一遍：用户程序执行到 0x80001000，处理程序入口是 0x80200000" viewBox="0 0 720 326" style="max-width:720px;min-width:604px">
+<rect x="120" y="30" width="196" height="36" rx="0" class="e"/><rect x="120" y="66" width="196" height="36" rx="0" class="e"/><rect x="120" y="102" width="196" height="36" rx="0" class="e"/><rect x="120" y="138" width="196" height="36" rx="0" class="e"/><rect x="512" y="138" width="196" height="36" rx="0" class="e"/><rect x="120" y="174" width="196" height="36" rx="0" class="e"/><rect x="512" y="174" width="196" height="36" rx="0" class="e"/><rect x="120" y="210" width="196" height="36" rx="0" class="e"/><rect x="512" y="210" width="196" height="36" rx="0" class="e"/><rect x="120" y="246" width="196" height="36" rx="0" class="e"/><rect x="512" y="246" width="196" height="36" rx="0" class="e"/><rect x="316" y="30" width="196" height="36" rx="0" class="bl"/><rect x="512" y="30" width="196" height="36" rx="0" class="g"/><rect x="316" y="66" width="196" height="36" rx="0" class="bl"/><rect x="512" y="66" width="196" height="36" rx="0" class="g"/><rect x="316" y="102" width="196" height="36" rx="0" class="bl"/><rect x="512" y="102" width="196" height="36" rx="0" class="g"/><rect x="316" y="138" width="196" height="36" rx="0" class="y"/><rect x="316" y="174" width="196" height="36" rx="0" class="y"/><rect x="316" y="210" width="196" height="36" rx="0" class="y"/><rect x="316" y="246" width="196" height="36" rx="0" class="y"/><text x="218" y="20" class="mu m">出事前一刻</text><text x="414" y="20" class="mu m">硬件进入之后</text><text x="610" y="20" class="mu m">mret 之后</text><text x="0" y="53" class=" s">PC</text><text x="218" y="53" class="n m">0x80001000</text><text x="414" y="53" class="n m">0x80200000</text><text x="610" y="53" class="n m">0x80001000</text><text x="0" y="89" class=" s">特权级</text><text x="218" y="89" class="n m">U</text><text x="414" y="89" class="n m">M</text><text x="610" y="89" class="n m">U</text><text x="0" y="125" class=" s">MIE</text><text x="218" y="125" class="n m">1</text><text x="414" y="125" class="n m">0</text><text x="610" y="125" class="n m">1</text><text x="0" y="161" class=" s">mepc</text><text x="218" y="161" class="n m">旧内容</text><text x="414" y="161" class="n m">0x80001000</text><text x="610" y="161" class="n m">0x80001000</text><text x="0" y="197" class=" s">mcause</text><text x="218" y="197" class="n m">旧内容</text><text x="414" y="197" class="n m">13（读页错误）</text><text x="610" y="197" class="n m">13（不动）</text><text x="0" y="233" class=" s">MPIE</text><text x="218" y="233" class="n m">旧内容</text><text x="414" y="233" class="n m">1</text><text x="610" y="233" class="n m">1</text><text x="0" y="269" class=" s">MPP</text><text x="218" y="269" class="n m">旧内容</text><text x="414" y="269" class="n m">00（U）</text><text x="610" y="269" class="n m">00（U）</text><text x="0" y="311" class="mu s">黄色是夹下的书签，蓝色是换上的新状态，绿色是照书签恢复的。</text>
+</svg>
+</div>
+<figcaption>
+用一次读缺页走一遍：用户程序执行到 0x80001000，处理程序入口是 0x80200000
+</figcaption>
+</figure>
 <p>下面的演示可以选一种事件，一步步看这几个寄存器怎么变。</p>
 <div id="trapd" class="tool">
 
@@ -10090,6 +10230,16 @@ csrrc x0, mstatus, t0   # mstatus 的第 3 位清 0，其他位不动</code></pr
 <li><strong>中断</strong>：硬件存进 mepc 的本来就是下一条该执行的指令，<strong>不用改</strong>。</li>
 </ul>
 <p><span class="cite">（35 p51）</span></p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="三种情况分别回到哪一条指令" viewBox="0 0 720 262" style="max-width:720px;min-width:604px">
+<rect x="0" y="34" width="120" height="42" rx="0" class="bx"/><rect x="0" y="118" width="120" height="42" rx="0" class="bx"/><rect x="250" y="34" width="120" height="42" rx="0" class="bx"/><rect x="250" y="118" width="120" height="42" rx="0" class="bx"/><rect x="500" y="34" width="120" height="42" rx="0" class="bx"/><rect x="500" y="118" width="120" height="42" rx="0" class="bx"/><rect x="0" y="76" width="120" height="42" rx="0" class="rr"/><rect x="152" y="56" width="62" height="40" rx="6" class="bl"/><rect x="250" y="76" width="120" height="42" rx="0" class="rr"/><rect x="402" y="56" width="62" height="40" rx="6" class="bl"/><rect x="500" y="76" width="120" height="42" rx="0" class="y"/><rect x="652" y="56" width="62" height="40" rx="6" class="bl"/><text x="0" y="17" class="bo s">缺页</text><text x="60" y="60" class="n x m">addi</text><text x="60" y="102" class="n x m">lw（缺页）</text><text x="60" y="144" class="n x m">add</text><path class="l rd2" d="M122 84L150 84"/><path class="h rd2" d="M151.5 84.0L141.8 80.3L141.8 87.7Z"/><text x="183" y="73.5" class="x m">处理</text><text x="183" y="88.5" class="x m">程序</text><path class="l gg" d="M183 98L183 109L126 109"/><path class="h gg" d="M124.5 109.0L134.2 112.7L134.2 105.3Z"/><text x="0" y="201" class="x s">mepc ＝ lw 自己</text><text x="0" y="221" class="x gt s">不改：重新执行 lw</text><text x="250" y="17" class="bo s">ecall</text><text x="310" y="60" class="n x m">li a7, 64</text><text x="310" y="102" class="n x m">ecall</text><text x="310" y="144" class="n x m">mv s0, a0</text><path class="l rd2" d="M372 84L400 84"/><path class="h rd2" d="M401.5 84.0L391.8 80.3L391.8 87.7Z"/><text x="433" y="73.5" class="x m">处理</text><text x="433" y="88.5" class="x m">程序</text><path class="l gg" d="M433 98L433 139L376 139"/><path class="h gg" d="M374.5 139.0L384.2 142.7L384.2 135.3Z"/><text x="250" y="201" class="x s">mepc ＝ ecall 自己</text><text x="250" y="221" class="x gt s">软件加 4：走到下一条</text><text x="500" y="17" class="bo s">中断</text><text x="560" y="60" class="n x m">addi</text><text x="560" y="102" class="n x m">add（做完）</text><text x="560" y="144" class="n x m">sub</text><path class="l rd2" d="M622 84L650 84"/><path class="h rd2" d="M651.5 84.0L641.8 80.3L641.8 87.7Z"/><text x="683" y="73.5" class="x m">处理</text><text x="683" y="88.5" class="x m">程序</text><path class="l gg" d="M683 98L683 139L626 139"/><path class="h gg" d="M624.5 139.0L634.2 142.7L634.2 135.3Z"/><text x="500" y="201" class="x s">mepc ＝ sub</text><text x="500" y="221" class="x gt s">不改：本来就是下一条</text><text x="0" y="257" class="mu s">红线去，绿线回。</text>
+</svg>
+</div>
+<figcaption>
+三种情况分别回到哪一条指令
+</figcaption>
+</figure>
 
 <div class="ex"><h4>跟着算一遍：2025 作业 4.3</h4><p>RISC-V 中，mret 指令执行后，以下说法不对的是：A. 恢复 PC　B. 恢复特权态　C. 清除异常原因　D. 恢复中断使能状态</p>
 <p>对照 mret 做的事：PC ← mepc，是 A；特权级 ← MPP，是 B；MIE ← MPIE，是 D。mret 不碰 mcause。</p>
@@ -10134,6 +10284,16 @@ csrrc x0, mstatus, t0   # mstatus 的第 3 位清 0，其他位不动</code></pr
 <li><code>mret</code>。</li>
 </ol>
 <p>栈是后进先出的，嵌套几层就压几层，一层层地回来，正好和嵌套的顺序吻合。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="处理 A 的时候来了更急的 B" viewBox="0 0 720 216" style="max-width:720px;min-width:604px">
+<rect x="90" y="46.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="98.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="150.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="134" width="49.4" height="34" rx="4" class="bx"/><rect x="656.2" y="134" width="53.2" height="34" rx="4" class="bx"/><rect x="139.4" y="82" width="121.6" height="34" rx="4" class="y"/><rect x="261" y="82" width="95" height="34" rx="4" class="bl"/><rect x="356" y="30" width="129.2" height="34" rx="4" class="rr"/><rect x="485.2" y="82" width="72.2" height="34" rx="4" class="bl"/><rect x="557.4" y="82" width="98.8" height="34" rx="4" class="y"/><text x="0" y="52" class=" s">中断 B</text><text x="0" y="104" class=" s">中断 A</text><text x="0" y="156" class=" s">主程序</text><text x="114.7" y="156" class="x m">执行</text><text x="200.2" y="104" class="x m">存寄存器和 CSR</text><path class="l " d="M139.4 134L139.4 117"/><path class="h " d="M139.4 115.5L135.7 125.2L143.1 125.2Z"/><text x="308.5" y="104" class="x m">开 MIE，处理</text><text x="420.6" y="52" class="x m">处理 B，做完 mret</text><path class="l " d="M356 82L356 65"/><path class="h " d="M356.0 63.5L352.3 73.2L359.7 73.2Z"/><text x="521.3" y="104" class="x m">接着处理</text><path class="l " d="M485.2 64L485.2 81"/><path class="h " d="M485.2 82.5L488.9 72.8L481.5 72.8Z"/><text x="606.8" y="104" class="x m">关 MIE，恢复</text><text x="682.8" y="156" class="x m">接着跑</text><path class="l " d="M656.2 116L656.2 133"/><path class="h " d="M656.2 134.5L659.9 124.8L652.5 124.8Z"/><text x="0" y="209" class="mu s">第二次进入会覆盖 mepc 等寄存器。没关系，A 的那份已经在栈上了。</text>
+</svg>
+</div>
+<figcaption>
+处理 A 的时候来了更急的 B
+</figcaption>
+</figure>
 <p>所以“RISC-V 只有一套异常 CSR，能不能支持中断嵌套？”的答案是<strong>能</strong>，靠软件把它们存到栈上。这是 2022 年期末的简答题。</p>
 <h4>wfi：没事做的时候</h4>
 <p><code>wfi</code>（Wait For Interrupt）指令告诉处理器：现在没有有用的工作可做。处理器可以进入低功耗状态，直到有一个已经使能的中断在等待处理（mie 和 mip 按位与的结果不为 0）才醒来。操作系统的空闲循环里通常就是这条指令。硬件也可以简单地把它当成 <code>nop</code>，所以它一般写在一个循环里。<span class="cite">（35 p55）</span></p>
@@ -10215,6 +10375,16 @@ csrrc x0, mstatus, t0   # mstatus 的第 3 位清 0，其他位不动</code></pr
 <li>回到 1，处理完。</li>
 <li>最后响应 3。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="把上面六步画成时间线，时间从左往右走" viewBox="0 0 720 350" style="max-width:720px;min-width:604px">
+<rect x="90" y="24.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="72.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="120.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="168.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="216.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="264.5" width="630" height="1" rx="4" class="e"/><rect x="90" y="248" width="36" height="34" rx="4" class="bx"/><rect x="342" y="248" width="36" height="34" rx="4" class="bx"/><rect x="594" y="248" width="36" height="34" rx="4" class="bx"/><rect x="126" y="56" width="50.4" height="34" rx="4" class="bl"/><rect x="176.4" y="8" width="93.6" height="34" rx="4" class="g"/><rect x="270" y="56" width="72" height="34" rx="4" class="g"/><rect x="378" y="152" width="50.4" height="34" rx="4" class="bl"/><rect x="428.4" y="104" width="93.6" height="34" rx="4" class="g"/><rect x="522" y="152" width="72" height="34" rx="4" class="g"/><rect x="630" y="200" width="86.4" height="34" rx="4" class="g"/><text x="0" y="30" class=" s">中断 4</text><text x="0" y="78" class=" s">中断 0</text><text x="0" y="126" class=" s">中断 2</text><text x="0" y="174" class=" s">中断 1</text><text x="0" y="222" class=" s">中断 3</text><text x="0" y="270" class=" s">主程序</text><text x="151.2" y="78" class="x m">0 开始</text><path class="l " d="M126 248L126 91"/><path class="h " d="M126.0 89.5L122.3 99.2L129.7 99.2Z"/><text x="223.2" y="30" class="x m">4 做完 ①</text><path class="l " d="M176.4 56L176.4 43"/><path class="h " d="M176.4 41.5L172.7 51.2L180.1 51.2Z"/><text x="306" y="78" class="x m">0 做完 ②</text><path class="l " d="M270 42L270 55"/><path class="h " d="M270.0 56.5L273.7 46.8L266.3 46.8Z"/><path class="l " d="M342 90L342 247"/><path class="h " d="M342.0 248.5L345.7 238.8L338.3 238.8Z"/><text x="403.2" y="174" class="x m">1 开始</text><path class="l " d="M378 248L378 187"/><path class="h " d="M378.0 185.5L374.3 195.2L381.7 195.2Z"/><text x="475.2" y="126" class="x m">2 做完 ③</text><path class="l " d="M428.4 152L428.4 139"/><path class="h " d="M428.4 137.5L424.7 147.2L432.1 147.2Z"/><text x="558" y="174" class="x m">1 做完 ④</text><path class="l " d="M522 138L522 151"/><path class="h " d="M522.0 152.5L525.7 142.8L518.3 142.8Z"/><path class="l " d="M594 186L594 247"/><path class="h " d="M594.0 248.5L597.7 238.8L590.3 238.8Z"/><text x="673.2" y="222" class="x m">3 做完 ⑤</text><path class="l " d="M630 248L630 235"/><path class="h " d="M630.0 233.5L626.3 243.2L633.7 243.2Z"/><text x="0" y="323" class="mu s">从上到下按处理优先级排。谁先被响应看硬件（0 先、1 先），</text><text x="0" y="343" class="mu s">谁能插队看屏蔽字：4 插了 0 的队，2 插了 1 的队。</text>
+</svg>
+</div>
+<figcaption>
+把上面六步画成时间线，时间从左往右走
+</figcaption>
+</figure>
 <p>实际<strong>完成</strong>的先后是 4、0、2、1、3，正好是想要的处理优先级。响应优先级决定谁先被“接进来”，屏蔽字决定接进来以后谁能“插队”。</p>
 </div>
 <div class="ex"><h4>跟着算一遍：2023 作业 4.1</h4><p>某中断系统有 4 个中断源 I1、I2、I3、I4，对应的中断屏蔽位为 0111，<strong>0 代表对应中断被屏蔽，1 代表可以响应</strong>。中断优先级为 1 &gt; 3 &gt; 2 &gt; 4。如果四个中断同时发生，CPU 需要响应的下一个中断是：A. I1　B. I2　C. I3　D. I4</p>
@@ -10241,6 +10411,16 @@ csrrc x0, mstatus, t0   # mstatus 的第 3 位清 0，其他位不动</code></pr
 <li><strong>medeleg</strong>（Machine Exception Delegation）：每一位对应一类<strong>同步异常</strong>。例如 medeleg[15] 置 1，就把 store page fault 委托给 S 模式。</li>
 </ul>
 <p>记法：i 是 interrupt，e 是 exception。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="用户程序缺页时，委托前后走的路" viewBox="0 0 720 250" style="max-width:720px;min-width:604px">
+<rect x="0" y="32" width="170" height="46" rx="6" class="bx"/><rect x="0" y="96" width="170" height="46" rx="6" class="bx"/><rect x="0" y="160" width="170" height="46" rx="6" class="bx"/><rect x="370" y="32" width="170" height="46" rx="6" class="bx"/><rect x="370" y="96" width="170" height="46" rx="6" class="bx"/><rect x="370" y="160" width="170" height="46" rx="6" class="bx"/><text x="0" y="17" class="bo s">不委托</text><text x="85" y="60" class=" m">M：底层软件</text><text x="85" y="124" class=" m">S：操作系统</text><text x="85" y="188" class=" m">U：用户程序</text><text x="370" y="17" class="bo s">委托给 S</text><text x="455" y="60" class=" m">M：底层软件</text><text x="455" y="124" class=" m">S：操作系统</text><text x="455" y="188" class=" m">U：用户程序</text><path class="l rd2" d="M172 183L290 183L290 46L174 46"/><path class="h rd2" d="M172.5 46.0L182.2 49.7L182.2 42.3Z"/><text x="206" y="177" class="x rt m">① 缺页</text><path class="l rd2" d="M172 62L230 62L230 110L174 110"/><path class="h rd2" d="M172.5 110.0L182.2 113.7L182.2 106.3Z"/><text x="236" y="95" class="x rt s">② 转交</text><path class="l gg" d="M542 183L600 183L600 119L544 119"/><path class="h gg" d="M542.5 119.0L552.2 122.7L552.2 115.3Z"/><text x="608" y="157" class="gt s">一步到位</text><text x="0" y="245" class="x mu s">多绕一道 M</text><text x="370" y="245" class="x mu s">medeleg 对应的位事先置 1，用 sepc、stvec 那一套</text>
+</svg>
+</div>
+<figcaption>
+用户程序缺页时，委托前后走的路
+</figcaption>
+</figure>
 <h4>S 模式有自己的一套寄存器</h4>
 <p>被委托的异常进入 S 模式时，用的是 S 模式自己的一套 CSR，名字把开头的 m 换成 s：<strong>sepc、scause、stval、stvec、sscratch、sstatus</strong>，以及 sie、sip。作用和 M 模式的那套一一对应。sstatus 里相应的字段叫 SIE、SPIE、SPP。从 S 模式的处理程序返回用 <strong>sret</strong> 指令。<span class="cite">（35 p63）</span></p>
 <p>硬件进入 S 模式处理程序时做的事，和进入 M 模式时一模一样，只是寄存器换了一套：<span class="cite">（35 p64）</span></p>
@@ -10347,6 +10527,16 @@ csrrc x0, mstatus, t0   # mstatus 的第 3 位清 0，其他位不动</code></pr
 <li>异常信息跟着这条指令，随流水线一段一段<strong>往后流动</strong>。</li>
 <li><strong>第一个到达 WB 阶段的异常</strong>才真正生效：清空流水线，把信息写进 mepc、mcause 这些真正的 CSR，把 PC 改成异常入口地址，关中断，进入处理程序。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="还是刚才那两条指令，换成“先记下来”的做法" viewBox="0 0 720 206" style="max-width:720px;min-width:604px">
+<rect x="110" y="28" width="100" height="46" rx="0" class="e"/><rect x="210" y="28" width="100" height="46" rx="0" class="e"/><rect x="310" y="28" width="100" height="46" rx="0" class="e"/><rect x="110" y="74" width="100" height="46" rx="0" class="e"/><rect x="210" y="74" width="100" height="46" rx="0" class="e"/><rect x="410" y="74" width="100" height="46" rx="0" class="e"/><rect x="510" y="74" width="100" height="46" rx="0" class="e"/><rect x="110" y="120" width="100" height="46" rx="0" class="e"/><rect x="210" y="120" width="100" height="46" rx="0" class="e"/><rect x="310" y="120" width="100" height="46" rx="0" class="bx"/><rect x="410" y="120" width="100" height="46" rx="0" class="e"/><rect x="510" y="120" width="100" height="46" rx="0" class="e"/><rect x="410" y="28" width="100" height="46" rx="0" class="y"/><rect x="510" y="28" width="100" height="46" rx="0" class="rr"/><rect x="310" y="74" width="100" height="46" rx="0" class="y"/><text x="160" y="19" class="mu m">1</text><text x="260" y="19" class="mu m">2</text><text x="360" y="19" class="mu m">3</text><text x="460" y="19" class="mu m">4</text><text x="560" y="19" class="mu m">5</text><text x="0" y="56" class=" s">lw</text><text x="160" y="56" class="n m">IF</text><text x="260" y="56" class="n m">ID</text><text x="360" y="56" class="n m">EX</text><text x="460" y="47.5" class="n m">MEM 缺页</text><text x="460" y="64.5" class="n m">记下</text><text x="560" y="47.5" class="n m">WB</text><text x="560" y="64.5" class="n m">报告它</text><text x="0" y="102" class=" s">非法指令</text><text x="260" y="102" class="n m">IF</text><text x="360" y="93.5" class="n m">ID 非法</text><text x="360" y="110.5" class="n m">记下</text><text x="460" y="102" class="n m">气泡</text><text x="560" y="102" class="n m">气泡</text><text x="0" y="148" class=" s">下一条</text><text x="360" y="148" class="n m">IF</text><text x="460" y="148" class="n m">气泡</text><text x="560" y="148" class="n m">气泡</text><text x="0" y="197" class="mu s">第 3 周期先发现的是后一条的错，但先到 WB 的是 lw，所以报告 lw 的缺页。</text>
+</svg>
+</div>
+<figcaption>
+还是刚才那两条指令，换成“先记下来”的做法
+</figcaption>
+</figure>
 <p>为什么这样就精确了？指令是按程序的顺序一条跟着一条流过各个阶段的，所以最先到达 WB 的带异常的指令，一定是程序顺序里最靠前的那一条。上面的例子里，<code>lw</code> 比非法指令先到 WB，所以报告的是 <code>lw</code> 的缺页。而当 <code>lw</code> 带着异常走到 WB 时，排在它前面的指令都已经走出了流水线，正常执行完了；排在它后面的都变成了气泡，什么也没改。三条要求全部满足。</p>
 
 <div class="ex"><h4>跟着算一遍：2019 期末填空</h4><p>指令序列：</p>
@@ -10492,6 +10682,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li><strong>扇区</strong>：每条磁道再切成一段一段的弧，每段叫一个扇区。扇区是磁盘读写的<strong>最小单位</strong>，传统大小是 512 字节。要读 1 个字节，也得把它所在的整个扇区读出来。</li>
 <li><strong>柱面</strong>：各个盘面上半径相同的那些磁道合起来，像一个圆筒，叫一个柱面。因为所有磁头是一起移动的，磁头停在某处时，它们各自对着的磁道正好属于同一个柱面。</li>
 </ul>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="从上往下看一个盘面，再从侧面看整摞盘" viewBox="0 0 720 290" style="max-width:720px;min-width:604px">
+<rect x="228" y="138" width="24" height="14" rx="3" class="y"/><path class="l th" d="M265 145L264.524 155.894L263.101 166.706L260.741 177.352L257.462 187.753L253.288 197.827L248.253 207.5L242.394 216.697L235.756 225.348L228.388 233.388L220.348 240.756L211.697 247.394L202.5 253.253L192.827 258.288L182.753 262.462L172.352 265.741L161.706 268.101L150.894 269.524L140 270L129.106 269.524L118.294 268.101L107.648 265.741L97.2475 262.462L87.1727 258.288L77.5 253.253L68.3029 247.394L59.6515 240.756L51.6117 233.388L44.2444 225.348L37.606 216.697L31.7468 207.5L26.7115 197.827L22.5384 187.753L19.2593 177.352L16.899 166.706L15.4757 155.894L15 145L15.4757 134.106L16.899 123.294L19.2593 112.648L22.5384 102.247L26.7115 92.1727L31.7468 82.5L37.606 73.3029L44.2444 64.6515L51.6117 56.6117L59.6515 49.2444L68.3029 42.606L77.5 36.7468L87.1727 31.7115L97.2475 27.5384L107.648 24.2593L118.294 21.899L129.106 20.4757L140 20L150.894 20.4757L161.706 21.899L172.352 24.2593L182.753 27.5384L192.827 31.7115L202.5 36.7468L211.697 42.606L220.348 49.2444L228.388 56.6117L235.756 64.6515L242.394 73.3029L248.253 82.5L253.288 92.1727L257.462 102.247L260.741 112.648L263.101 123.294L264.524 134.106L265 145"/><path class="l bb tk" d="M240 145L239.619 153.716L238.481 162.365L236.593 170.882L233.969 179.202L230.631 187.262L226.603 195L221.915 202.358L216.604 209.279L210.711 215.711L204.279 221.604L197.358 226.915L190 231.603L182.262 235.631L174.202 238.969L165.882 241.593L157.365 243.481L148.716 244.619L140 245L131.284 244.619L122.635 243.481L114.118 241.593L105.798 238.969L97.7382 235.631L90 231.603L82.6424 226.915L75.7212 221.604L69.2893 215.711L63.3956 209.279L58.0848 202.358L53.3975 195L49.3692 187.262L46.0307 179.202L43.4074 170.882L41.5192 162.365L40.3805 153.716L40 145L40.3805 136.284L41.5192 127.635L43.4074 119.118L46.0307 110.798L49.3692 102.738L53.3975 95L58.0848 87.6424L63.3956 80.7212L69.2893 74.2893L75.7212 68.3956L82.6424 63.0848L90 58.3975L97.7382 54.3692L105.798 51.0307L114.118 48.4074L122.635 46.5192L131.284 45.3805L140 45L148.716 45.3805L157.365 46.5192L165.882 48.4074L174.202 51.0307L182.262 54.3692L190 58.3975L197.358 63.0848L204.279 68.3956L210.711 74.2893L216.604 80.7212L221.915 87.6424L226.603 95L230.631 102.738L233.969 110.798L236.593 119.118L238.481 127.635L239.619 136.284L240 145"/><path class="l th" d="M215 145L214.715 151.537L213.861 158.024L212.444 164.411L210.477 170.652L207.973 176.696L204.952 182.5L201.436 188.018L197.453 193.209L193.033 198.033L188.209 202.453L183.018 206.436L177.5 209.952L171.696 212.973L165.652 215.477L159.411 217.444L153.024 218.861L146.537 219.715L140 220L133.463 219.715L126.976 218.861L120.589 217.444L114.348 215.477L108.304 212.973L102.5 209.952L96.9818 206.436L91.7909 202.453L86.967 198.033L82.5467 193.209L78.5636 188.018L75.0481 182.5L72.0269 176.696L69.5231 170.652L67.5556 164.411L66.1394 158.024L65.2854 151.537L65 145L65.2854 138.463L66.1394 131.976L67.5556 125.589L69.5231 119.348L72.0269 113.304L75.0481 107.5L78.5636 101.982L82.5467 96.7909L86.967 91.967L91.7909 87.5467L96.9818 83.5636L102.5 80.0481L108.304 77.0269L114.348 74.5231L120.589 72.5556L126.976 71.1394L133.463 70.2854L140 70L146.537 70.2854L153.024 71.1394L159.411 72.5556L165.652 74.5231L171.696 77.0269L177.5 80.0481L183.018 83.5636L188.209 87.5467L193.033 91.967L197.453 96.7909L201.436 101.982L204.952 107.5L207.973 113.304L210.477 119.348L212.444 125.589L213.861 131.976L214.715 138.463L215 145"/><path class="l th" d="M190 145L189.81 149.358L189.24 153.682L188.296 157.941L186.985 162.101L185.315 166.131L183.301 170L180.958 173.679L178.302 177.139L175.355 180.355L172.139 183.302L168.679 185.958L165 188.301L161.131 190.315L157.101 191.985L152.941 193.296L148.682 194.24L144.358 194.81L140 195L135.642 194.81L131.318 194.24L127.059 193.296L122.899 191.985L118.869 190.315L115 188.301L111.321 185.958L107.861 183.302L104.645 180.355L101.698 177.139L99.0424 173.679L96.6987 170L94.6846 166.131L93.0154 162.101L91.7037 157.941L90.7596 153.682L90.1903 149.358L90 145L90.1903 140.642L90.7596 136.318L91.7037 132.059L93.0154 127.899L94.6846 123.869L96.6987 120L99.0424 116.321L101.698 112.861L104.645 109.645L107.861 106.698L111.321 104.042L115 101.699L118.869 99.6846L122.899 98.0154L127.059 96.7037L131.318 95.7596L135.642 95.1903L140 95L144.358 95.1903L148.682 95.7596L152.941 96.7037L157.101 98.0154L161.131 99.6846L165 101.699L168.679 104.042L172.139 106.698L175.355 109.645L178.302 112.861L180.958 116.321L183.301 120L185.315 123.869L186.985 127.899L188.296 132.059L189.24 136.318L189.81 140.642L190 145"/><path class="l " d="M152 145L151.954 146.046L151.818 147.084L151.591 148.106L151.276 149.104L150.876 150.071L150.392 151L149.83 151.883L149.193 152.713L148.485 153.485L147.713 154.193L146.883 154.83L146 155.392L145.071 155.876L144.104 156.276L143.106 156.591L142.084 156.818L141.046 156.954L140 157L138.954 156.954L137.916 156.818L136.894 156.591L135.896 156.276L134.929 155.876L134 155.392L133.117 154.83L132.287 154.193L131.515 153.485L130.807 152.713L130.17 151.883L129.608 151L129.124 150.071L128.724 149.104L128.409 148.106L128.182 147.084L128.046 146.046L128 145L128.046 143.954L128.182 142.916L128.409 141.894L128.724 140.896L129.124 139.929L129.608 139L130.17 138.117L130.807 137.287L131.515 136.515L132.287 135.807L133.117 135.17L134 134.608L134.929 134.124L135.896 133.724L136.894 133.409L137.916 133.182L138.954 133.046L140 133L141.046 133.046L142.084 133.182L143.106 133.409L144.104 133.724L145.071 134.124L146 134.608L146.883 135.17L147.713 135.807L148.485 136.515L149.193 137.287L149.83 138.117L150.392 139L150.876 139.929L151.276 140.896L151.591 141.894L151.818 142.916L151.954 143.954L152 145"/><path class="l rd2 tk" d="M190 58.3975L197.358 63.0848L204.279 68.3956L210.711 74.2893L216.604 80.7212L221.915 87.6424L226.603 95L230.631 102.738L233.969 110.798"/><path class="l " d="M60.8465 31.957L51.2953 39.2859L42.4193 47.4193L34.2859 56.2953L26.957 65.8465L20.4885 76L14.9295 86.6787L10.3224 97.8012L6.70224 109.283"/><path class="h " d="M6.3 110.7L12.7 102.5L5.7 100.3Z"/><path class="l tk" d="M240 145L300 145"/><text x="18" y="27" class=" m">转</text><text x="268" y="75" class="x rt s">扇区：一段弧，512 字节</text><path class="l rd2" d="M264 74L220 81"/><path class="h rd2" d="M218.5 81.2L228.7 83.3L227.5 76.1Z"/><text x="268" y="109" class="x bt s">磁道：一整圈</text><path class="l bb" d="M264 108L238 119"/><path class="h bb" d="M236.6 119.6L247.0 119.2L244.1 112.4Z"/><text x="290" y="169" class="x s">磁头，只能沿半径移动</text><text x="590" y="17" class="bo m">侧面看：一摞盘</text><path class="l th" d="M700 60L699.581 61.9174L698.329 63.8203L696.252 65.694L693.366 67.5244L689.694 69.2976L685.263 71L680.107 72.6187L674.265 74.1413L667.782 75.5563L660.707 76.853L653.093 78.0213L645 79.0526L636.488 79.9388L627.622 80.6732L618.47 81.2504L609.101 81.6658L599.587 81.9163L590 82L580.413 81.9163L570.899 81.6658L561.53 81.2504L552.378 80.6732L543.512 79.9388L535 79.0526L526.907 78.0213L519.293 76.853L512.218 75.5563L505.735 74.1413L499.893 72.6187L494.737 71L490.306 69.2976L486.634 67.5244L483.748 65.694L481.671 63.8203L480.419 61.9174L480 60L480.419 58.0826L481.671 56.1797L483.748 54.306L486.634 52.4756L490.306 50.7024L494.737 49L499.893 47.3813L505.735 45.8587L512.218 44.4437L519.293 43.147L526.907 41.9787L535 40.9474L543.512 40.0612L552.378 39.3268L561.53 38.7496L570.899 38.3342L580.413 38.0837L590 38L599.587 38.0837L609.101 38.3342L618.47 38.7496L627.622 39.3268L636.488 40.0612L645 40.9474L653.093 41.9787L660.707 43.147L667.782 44.4437L674.265 45.8587L680.107 47.3813L685.263 49L689.694 50.7024L693.366 52.4756L696.252 54.306L698.329 56.1797L699.581 58.0826L700 60"/><path class="l bb tk" d="M656 60L655.749 61.133L654.997 62.2574L653.751 63.3646L652.02 64.4463L649.816 65.494L647.158 66.5L644.064 67.4565L640.559 68.3562L636.669 69.1924L632.424 69.9586L627.856 70.649L623 71.2583L617.893 71.782L612.573 72.216L607.082 72.557L601.461 72.8025L595.752 72.9505L590 73L584.248 72.9505L578.539 72.8025L572.918 72.557L567.427 72.216L562.107 71.782L557 71.2583L552.144 70.649L547.576 69.9586L543.331 69.1924L539.441 68.3562L535.936 67.4565L532.842 66.5L530.184 65.494L527.98 64.4463L526.249 63.3646L525.003 62.2574L524.251 61.133L524 60L524.251 58.867L525.003 57.7426L526.249 56.6354L527.98 55.5537L530.184 54.506L532.842 53.5L535.936 52.5435L539.441 51.6438L543.331 50.8076L547.576 50.0414L552.144 49.351L557 48.7417L562.107 48.218L567.427 47.784L572.918 47.443L578.539 47.1975L584.248 47.0495L590 47L595.752 47.0495L601.461 47.1975L607.082 47.443L612.573 47.784L617.893 48.218L623 48.7417L627.856 49.351L632.424 50.0414L636.669 50.8076L640.559 51.6438L644.064 52.5435L647.158 53.5L649.816 54.506L652.02 55.5537L653.751 56.6354L654.997 57.7426L655.749 58.867L656 60"/><path class="l th" d="M700 120L699.581 121.917L698.329 123.82L696.252 125.694L693.366 127.524L689.694 129.298L685.263 131L680.107 132.619L674.265 134.141L667.782 135.556L660.707 136.853L653.093 138.021L645 139.053L636.488 139.939L627.622 140.673L618.47 141.25L609.101 141.666L599.587 141.916L590 142L580.413 141.916L570.899 141.666L561.53 141.25L552.378 140.673L543.512 139.939L535 139.053L526.907 138.021L519.293 136.853L512.218 135.556L505.735 134.141L499.893 132.619L494.737 131L490.306 129.298L486.634 127.524L483.748 125.694L481.671 123.82L480.419 121.917L480 120L480.419 118.083L481.671 116.18L483.748 114.306L486.634 112.476L490.306 110.702L494.737 109L499.893 107.381L505.735 105.859L512.218 104.444L519.293 103.147L526.907 101.979L535 100.947L543.512 100.061L552.378 99.3268L561.53 98.7496L570.899 98.3342L580.413 98.0837L590 98L599.587 98.0837L609.101 98.3342L618.47 98.7496L627.622 99.3268L636.488 100.061L645 100.947L653.093 101.979L660.707 103.147L667.782 104.444L674.265 105.859L680.107 107.381L685.263 109L689.694 110.702L693.366 112.476L696.252 114.306L698.329 116.18L699.581 118.083L700 120"/><path class="l bb tk" d="M656 120L655.749 121.133L654.997 122.257L653.751 123.365L652.02 124.446L649.816 125.494L647.158 126.5L644.064 127.456L640.559 128.356L636.669 129.192L632.424 129.959L627.856 130.649L623 131.258L617.893 131.782L612.573 132.216L607.082 132.557L601.461 132.803L595.752 132.951L590 133L584.248 132.951L578.539 132.803L572.918 132.557L567.427 132.216L562.107 131.782L557 131.258L552.144 130.649L547.576 129.959L543.331 129.192L539.441 128.356L535.936 127.456L532.842 126.5L530.184 125.494L527.98 124.446L526.249 123.365L525.003 122.257L524.251 121.133L524 120L524.251 118.867L525.003 117.743L526.249 116.635L527.98 115.554L530.184 114.506L532.842 113.5L535.936 112.544L539.441 111.644L543.331 110.808L547.576 110.041L552.144 109.351L557 108.742L562.107 108.218L567.427 107.784L572.918 107.443L578.539 107.197L584.248 107.049L590 107L595.752 107.049L601.461 107.197L607.082 107.443L612.573 107.784L617.893 108.218L623 108.742L627.856 109.351L632.424 110.041L636.669 110.808L640.559 111.644L644.064 112.544L647.158 113.5L649.816 114.506L652.02 115.554L653.751 116.635L654.997 117.743L655.749 118.867L656 120"/><path class="l th" d="M700 180L699.581 181.917L698.329 183.82L696.252 185.694L693.366 187.524L689.694 189.298L685.263 191L680.107 192.619L674.265 194.141L667.782 195.556L660.707 196.853L653.093 198.021L645 199.053L636.488 199.939L627.622 200.673L618.47 201.25L609.101 201.666L599.587 201.916L590 202L580.413 201.916L570.899 201.666L561.53 201.25L552.378 200.673L543.512 199.939L535 199.053L526.907 198.021L519.293 196.853L512.218 195.556L505.735 194.141L499.893 192.619L494.737 191L490.306 189.298L486.634 187.524L483.748 185.694L481.671 183.82L480.419 181.917L480 180L480.419 178.083L481.671 176.18L483.748 174.306L486.634 172.476L490.306 170.702L494.737 169L499.893 167.381L505.735 165.859L512.218 164.444L519.293 163.147L526.907 161.979L535 160.947L543.512 160.061L552.378 159.327L561.53 158.75L570.899 158.334L580.413 158.084L590 158L599.587 158.084L609.101 158.334L618.47 158.75L627.622 159.327L636.488 160.061L645 160.947L653.093 161.979L660.707 163.147L667.782 164.444L674.265 165.859L680.107 167.381L685.263 169L689.694 170.702L693.366 172.476L696.252 174.306L698.329 176.18L699.581 178.083L700 180"/><path class="l bb tk" d="M656 180L655.749 181.133L654.997 182.257L653.751 183.365L652.02 184.446L649.816 185.494L647.158 186.5L644.064 187.456L640.559 188.356L636.669 189.192L632.424 189.959L627.856 190.649L623 191.258L617.893 191.782L612.573 192.216L607.082 192.557L601.461 192.803L595.752 192.951L590 193L584.248 192.951L578.539 192.803L572.918 192.557L567.427 192.216L562.107 191.782L557 191.258L552.144 190.649L547.576 189.959L543.331 189.192L539.441 188.356L535.936 187.456L532.842 186.5L530.184 185.494L527.98 184.446L526.249 183.365L525.003 182.257L524.251 181.133L524 180L524.251 178.867L525.003 177.743L526.249 176.635L527.98 175.554L530.184 174.506L532.842 173.5L535.936 172.544L539.441 171.644L543.331 170.808L547.576 170.041L552.144 169.351L557 168.742L562.107 168.218L567.427 167.784L572.918 167.443L578.539 167.197L584.248 167.049L590 167L595.752 167.049L601.461 167.197L607.082 167.443L612.573 167.784L617.893 168.218L623 168.742L627.856 169.351L632.424 170.041L636.669 170.808L640.559 171.644L644.064 172.544L647.158 173.5L649.816 174.506L652.02 175.554L653.751 176.635L654.997 177.743L655.749 178.867L656 180"/><path class="l bb" d="M524 60L524 180"/><path class="l bb" d="M656 60L656 180"/><path class="l tk" d="M590 38L590 212"/><text x="590" y="241" class="x bt m">同一半径的磁道合成一个柱面，</text><text x="590" y="261" class="x bt m">换磁头就行，不用再寻道</text>
+</svg>
+</div>
+<figcaption>
+从上往下看一个盘面，再从侧面看整摞盘
+</figcaption>
+</figure>
 <p>柱面这个概念有实际用处：同一个柱面里的数据，不用移动磁头就能全部读到，只要换一个磁头工作就行。</p>
 <p>早期的硬盘每条磁道的扇区数相同。外圈磁道比内圈长，这样做外圈就浪费了。后来改成外圈磁道多分一些扇区，容量就上去了。<span class="cite">（36 p32）</span></p>
 
@@ -10559,6 +10759,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p><strong>读 1 页（8 KB，16 个连续扇区）</strong></p>
 <p>传输时间 ＝ 8 KB ÷ 5 MB/s ＝ 8÷5000 秒 ＝ 1.6 ms。</p>
 <p>访问时间 ＝ 12＋5.6＋1.6＋2 ＝ <strong>21.2 ms</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="两次读盘的时间，按比例画出来（单位 ms）" viewBox="0 0 720 206" style="max-width:720px;min-width:604px">
+<rect x="532.5" y="34" width="50" height="40" rx="0" class="e"/><rect x="570" y="110" width="50" height="40" rx="0" class="e"/><rect x="90" y="34" width="300" height="40" rx="0" class="bl"/><rect x="390" y="34" width="140" height="40" rx="0" class="y"/><rect x="530" y="34" width="2.5" height="40" rx="0" class="rr"/><rect x="90" y="110" width="300" height="40" rx="0" class="bl"/><rect x="390" y="110" width="140" height="40" rx="0" class="y"/><rect x="530" y="110" width="40" height="40" rx="0" class="rr"/><text x="0" y="50.5" class=" s">1 个扇区</text><text x="0" y="67.5" class=" s">0.5 KB</text><text x="240" y="59" class="x m">寻道 12</text><text x="460" y="59" class="x m">转半圈 5.6</text><text x="557.5" y="59" class="x m">控制 2</text><text x="594.5" y="59" class="bo s">19.7 ms</text><text x="531.25" y="27" class="x rt m">传输 0.1</text><text x="0" y="126.5" class=" s">1 页</text><text x="0" y="143.5" class=" s">8 KB</text><text x="240" y="135" class="x m">寻道 12</text><text x="460" y="135" class="x m">转半圈 5.6</text><text x="595" y="135" class="x m">控制 2</text><text x="632" y="135" class="bo s">21.2 ms</text><text x="550" y="103" class="x rt m">传输 1.6</text><text x="0" y="197" class="mu s">数据多了 15 倍，时间只多 1.5 ms，因为前两段和读多少无关。</text>
+</svg>
+</div>
+<figcaption>
+两次读盘的时间，按比例画出来（单位 ms）
+</figcaption>
+</figure>
 <p>对比一下：数据量是 16 倍，时间只多了 1.5 ms。因为寻道和旋转这两项和读多少数据无关，是每次访问的固定开销，而且占了绝大部分。</p>
 </div>
 <h4>从这个例子得出的两条结论</h4>
@@ -10640,6 +10850,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li>写要写两份，所以<strong>写性能不比单盘好</strong>。</li>
 <li>一半的空间用来放副本，空间利用率只有 50%，成本高。</li>
 </ul>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="4 块盘，两种放法" viewBox="0 0 720 216" style="max-width:720px;min-width:604px">
+<rect x="0" y="88" width="78" height="34" rx="0" class="bx"/><rect x="0" y="122" width="78" height="34" rx="0" class="bx"/><rect x="86" y="88" width="78" height="34" rx="0" class="bx"/><rect x="86" y="122" width="78" height="34" rx="0" class="bx"/><rect x="172" y="88" width="78" height="34" rx="0" class="bx"/><rect x="172" y="122" width="78" height="34" rx="0" class="bx"/><rect x="258" y="88" width="78" height="34" rx="0" class="bx"/><rect x="258" y="122" width="78" height="34" rx="0" class="bx"/><rect x="375" y="88" width="78" height="34" rx="0" class="bx"/><rect x="375" y="122" width="78" height="34" rx="0" class="bx"/><rect x="461" y="88" width="78" height="34" rx="0" class="bx"/><rect x="461" y="122" width="78" height="34" rx="0" class="bx"/><rect x="547" y="54" width="78" height="34" rx="0" class="bx"/><rect x="547" y="88" width="78" height="34" rx="0" class="bx"/><rect x="547" y="122" width="78" height="34" rx="0" class="bx"/><rect x="633" y="54" width="78" height="34" rx="0" class="bx"/><rect x="633" y="88" width="78" height="34" rx="0" class="bx"/><rect x="633" y="122" width="78" height="34" rx="0" class="bx"/><rect x="0" y="54" width="78" height="34" rx="0" class="bl"/><rect x="86" y="54" width="78" height="34" rx="0" class="bl"/><rect x="172" y="54" width="78" height="34" rx="0" class="bl"/><rect x="258" y="54" width="78" height="34" rx="0" class="bl"/><rect x="375" y="54" width="78" height="34" rx="0" class="bl"/><rect x="461" y="54" width="78" height="34" rx="0" class="g"/><text x="0" y="17" class="bo s">RAID 0：轮流发牌</text><text x="39" y="45" class="x mu m">盘 1</text><text x="39" y="76" class="n x m">条带 0</text><text x="39" y="110" class="n x m">条带 4</text><text x="39" y="144" class="n x m">条带 8</text><text x="125" y="45" class="x mu m">盘 2</text><text x="125" y="76" class="n x m">条带 1</text><text x="125" y="110" class="n x m">条带 5</text><text x="125" y="144" class="n x m">条带 9</text><text x="211" y="45" class="x mu m">盘 3</text><text x="211" y="76" class="n x m">条带 2</text><text x="211" y="110" class="n x m">条带 6</text><text x="211" y="144" class="n x m">条带 10</text><text x="297" y="45" class="x mu m">盘 4</text><text x="297" y="76" class="n x m">条带 3</text><text x="297" y="110" class="n x m">条带 7</text><text x="297" y="144" class="n x m">条带 11</text><text x="375" y="17" class="bo s">RAID 1：两两一样</text><text x="414" y="45" class="x mu m">盘 1</text><text x="414" y="76" class="n x m">条带 0</text><text x="414" y="110" class="n x m">条带 2</text><text x="414" y="144" class="n x m">条带 4</text><text x="500" y="45" class="x mu m">盘 1 的镜像</text><text x="500" y="76" class="n x m">条带 0</text><text x="500" y="110" class="n x m">条带 2</text><text x="500" y="144" class="n x m">条带 4</text><text x="586" y="45" class="x mu m">盘 2</text><text x="586" y="76" class="n x m">条带 1</text><text x="586" y="110" class="n x m">条带 3</text><text x="586" y="144" class="n x m">条带 5</text><text x="672" y="45" class="x mu m">盘 2 的镜像</text><text x="672" y="76" class="n x m">条带 1</text><text x="672" y="110" class="n x m">条带 3</text><text x="672" y="144" class="n x m">条带 5</text><text x="0" y="185" class="x s">读条带 0 到 3：4 块盘同时动手。</text><text x="0" y="205" class="x rt s">坏任何一块，数据就残缺。</text><text x="375" y="185" class="x s">写条带 0：两块都写。读它：挑一块读。</text><text x="375" y="205" class="x gt s">坏一块，另一块上有全份。</text>
+</svg>
+</div>
+<figcaption>
+4 块盘，两种放法
+</figcaption>
+</figure>
 </article><article id="p-disk-6" data-id="disk-6" data-kind="learn" data-ch="disk" data-t="RAID（下）：用校验代替副本，RAID 2 到 RAID 6" class="u-d" hidden><h1 tabindex=-1>RAID（下）：用校验代替副本，RAID 2 到 RAID 6<i class="key">常考</i></h1>
 <p>RAID 1 的冗余太奢侈了，要搭上一半的盘。后面这些级别想的是同一个问题：能不能用更少的额外空间，也做到坏一块盘不丢数据？答案是用校验。</p>
 <h4>校验是怎么把数据算回来的</h4>
@@ -10649,6 +10869,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p>现在 D1 所在的盘坏了。把剩下的三样东西异或起来：</p>
 <p>D0 ⊕ D2 ⊕ P ＝ D0 ⊕ D2 ⊕ (D0 ⊕ D1 ⊕ D2) ＝ D1</p>
 <p>D0 和 D0 抵消，D2 和 D2 抵消，剩下的正好是丢失的 D1。用具体的数试一下：D0＝1010，D1＝0110，D2＝1100，则 P＝0000。丢了 D1 后，1010 ⊕ 1100 ⊕ 0000 ＝ 0110，算回来了。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="D1 所在的盘坏了，用剩下三块盘算回来" viewBox="0 0 720 190" style="max-width:720px;min-width:604px">
+<rect x="15" y="28" width="90" height="44" rx="8" class="bx"/><rect x="255" y="28" width="90" height="44" rx="8" class="bx"/><rect x="135" y="28" width="90" height="44" rx="8" class="rr"/><rect x="375" y="28" width="90" height="44" rx="8" class="y"/><rect x="566" y="80" width="140" height="48" rx="8" class="g"/><text x="60" y="17" class="bo m">D0</text><text x="60" y="55" class="n m">1010</text><text x="180" y="17" class="bo m">D1</text><text x="180" y="55" class="n rt m">坏了</text><text x="300" y="17" class="bo m">D2</text><text x="300" y="55" class="n m">1100</text><text x="420" y="17" class="bo m">P</text><text x="420" y="55" class="n m">0000</text><path class="l " d="M60 74L60 104"/><path class="l " d="M300 74L300 104"/><path class="l " d="M420 74L420 104"/><path class="l " d="M60 104L560 104"/><path class="h " d="M561.5 104.0L551.8 100.3L551.8 107.7Z"/><text x="300" y="127" class="n m">1010 ⊕ 1100 ⊕ 0000</text><text x="636" y="109" class=" m">0110，正是 D1</text><text x="0" y="171" class="mu s">同一位上剩下的 1 有奇数个，丢的那位就是 1；有偶数个，就是 0。</text>
+</svg>
+</div>
+<figcaption>
+D1 所在的盘坏了，用剩下三块盘算回来
+</figcaption>
+</figure>
 <p>所以不管有多少块数据盘，只要多加<strong>一块</strong>校验盘，就能在坏掉任意一块盘时恢复。</p>
 
 <details class="think"><summary><b>想一想</b>内存里用一位奇偶校验只能发现错误、不能纠正，为什么磁盘用同样的一位校验就能恢复数据？</summary><div><p>区别在于知不知道错在哪。内存里某一位翻了，校验只能告诉你“这一组里有错”，不知道是哪一位，所以没法改。磁盘整块坏掉时，控制器清楚地知道是哪块盘坏了，缺的是哪一份数据，用其余的盘异或一下就能补出来。</p>
@@ -10749,6 +10979,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 </tbody>
 </table></div>
 <p>这样写不同行的数据时，要改的校验块在不同的盘上，可以同时进行，瓶颈就没有了。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="同时写条带 0 和条带 5，两种布局的差别" viewBox="0 0 720 250" style="max-width:720px;min-width:604px">
+<rect x="0" y="90" width="60" height="36" rx="0" class="bx"/><rect x="0" y="126" width="60" height="36" rx="0" class="bx"/><rect x="67" y="54" width="60" height="36" rx="0" class="bx"/><rect x="67" y="126" width="60" height="36" rx="0" class="bx"/><rect x="134" y="54" width="60" height="36" rx="0" class="bx"/><rect x="134" y="90" width="60" height="36" rx="0" class="bx"/><rect x="134" y="126" width="60" height="36" rx="0" class="bx"/><rect x="201" y="54" width="60" height="36" rx="0" class="bx"/><rect x="201" y="90" width="60" height="36" rx="0" class="bx"/><rect x="201" y="126" width="60" height="36" rx="0" class="bx"/><rect x="268" y="126" width="60" height="36" rx="0" class="bx"/><rect x="375" y="90" width="60" height="36" rx="0" class="bx"/><rect x="375" y="126" width="60" height="36" rx="0" class="bx"/><rect x="442" y="54" width="60" height="36" rx="0" class="bx"/><rect x="442" y="126" width="60" height="36" rx="0" class="bx"/><rect x="509" y="54" width="60" height="36" rx="0" class="bx"/><rect x="509" y="90" width="60" height="36" rx="0" class="bx"/><rect x="509" y="126" width="60" height="36" rx="0" class="bx"/><rect x="576" y="54" width="60" height="36" rx="0" class="bx"/><rect x="576" y="126" width="60" height="36" rx="0" class="bx"/><rect x="643" y="90" width="60" height="36" rx="0" class="bx"/><rect x="643" y="126" width="60" height="36" rx="0" class="bx"/><rect x="0" y="54" width="60" height="36" rx="0" class="bl"/><rect x="67" y="90" width="60" height="36" rx="0" class="rr"/><rect x="268" y="54" width="60" height="36" rx="0" class="bl"/><rect x="268" y="90" width="60" height="36" rx="0" class="rr"/><rect x="375" y="54" width="60" height="36" rx="0" class="bl"/><rect x="442" y="90" width="60" height="36" rx="0" class="rr"/><rect x="576" y="90" width="60" height="36" rx="0" class="rr"/><rect x="643" y="54" width="60" height="36" rx="0" class="bl"/><text x="0" y="17" class="bo s">RAID 4：校验挤在一块盘</text><text x="30" y="45" class="x mu m">盘 1</text><text x="30" y="77" class="n x m">0</text><text x="30" y="113" class="n x m">4</text><text x="30" y="149" class="n x m">8</text><text x="97" y="45" class="x mu m">盘 2</text><text x="97" y="77" class="n x m">1</text><text x="97" y="113" class="n x m">5</text><text x="97" y="149" class="n x m">9</text><text x="164" y="45" class="x mu m">盘 3</text><text x="164" y="77" class="n x m">2</text><text x="164" y="113" class="n x m">6</text><text x="164" y="149" class="n x m">10</text><text x="231" y="45" class="x mu m">盘 4</text><text x="231" y="77" class="n x m">3</text><text x="231" y="113" class="n x m">7</text><text x="231" y="149" class="n x m">11</text><text x="298" y="45" class="x mu m">盘 5</text><text x="298" y="77" class="n x m">P(0–3)</text><text x="298" y="113" class="n x m">P(4–7)</text><text x="298" y="149" class="n x m">P(8–11)</text><text x="375" y="17" class="bo s">RAID 5：校验轮流放</text><text x="405" y="45" class="x mu m">盘 1</text><text x="405" y="77" class="n x m">0</text><text x="405" y="113" class="n x m">4</text><text x="405" y="149" class="n x m">8</text><text x="472" y="45" class="x mu m">盘 2</text><text x="472" y="77" class="n x m">1</text><text x="472" y="113" class="n x m">5</text><text x="472" y="149" class="n x m">9</text><text x="539" y="45" class="x mu m">盘 3</text><text x="539" y="77" class="n x m">2</text><text x="539" y="113" class="n x m">6</text><text x="539" y="149" class="n x m">P(8–11)</text><text x="606" y="45" class="x mu m">盘 4</text><text x="606" y="77" class="n x m">3</text><text x="606" y="113" class="n x m">P(4–7)</text><text x="606" y="149" class="n x m">10</text><text x="673" y="45" class="x mu m">盘 5</text><text x="673" y="77" class="n x m">P(0–3)</text><text x="673" y="113" class="n x m">7</text><text x="673" y="149" class="n x m">11</text><text x="0" y="187" class=" s">两个请求要同时写条带 0（蓝）和条带 5（红）。</text><text x="0" y="217" class="rt s">两个校验都在盘 5，只能排队。</text><text x="375" y="217" class="gt s">用到盘 1、5 和盘 2、4，互不相干。</text><text x="0" y="245" class="mu x s">写一个条带，同一行的校验也要跟着改。</text>
+</svg>
+</div>
+<figcaption>
+同时写条带 0 和条带 5，两种布局的差别
+</figcaption>
+</figure>
 <p>容量上，N 块盘里相当于有一块盘的空间用来放校验，能用的是 N−1 块。可以坏任意一块盘。</p>
 <p>代价是盘坏了以后的修复比较费事：新盘上的每一个块，都要把其余所有盘上同一行的块读出来异或才能得到。</p>
 <p>RAID 5 是实际中最常用的级别。</p>
@@ -10756,6 +10996,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p>RAID 5 只能应付坏一块盘。如果修复期间又坏了一块，数据就丢了。RAID 6 在每一行里放<strong>两个</strong>用不同方法算出来的校验块，同样分散在各盘上，于是任意两块盘同时坏掉也能恢复。<span class="cite">（36 p57–58）</span></p>
 <p>容量上，N 块盘能用的是 N−2 块。写的时候要更新两个校验，比 RAID 5 更慢。</p>
 <p>题目里常写成“RAID 6（4＋2）”，意思是每一行有 4 个数据块配 2 个校验块，共 6 块盘。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="一种 RAID 6（4＋2）的布局，每一行的校验块换位置" viewBox="0 0 560 160" style="max-width:560px;min-width:470px">
+<rect x="0" y="24" width="80" height="34" rx="0" class="bx"/><rect x="0" y="58" width="80" height="34" rx="0" class="bx"/><rect x="0" y="92" width="80" height="34" rx="0" class="bx"/><rect x="90" y="24" width="80" height="34" rx="0" class="bx"/><rect x="90" y="58" width="80" height="34" rx="0" class="bx"/><rect x="180" y="24" width="80" height="34" rx="0" class="bx"/><rect x="270" y="24" width="80" height="34" rx="0" class="bx"/><rect x="270" y="92" width="80" height="34" rx="0" class="bx"/><rect x="360" y="58" width="80" height="34" rx="0" class="bx"/><rect x="360" y="92" width="80" height="34" rx="0" class="bx"/><rect x="450" y="58" width="80" height="34" rx="0" class="bx"/><rect x="450" y="92" width="80" height="34" rx="0" class="bx"/><rect x="90" y="92" width="80" height="34" rx="0" class="y"/><rect x="180" y="58" width="80" height="34" rx="0" class="y"/><rect x="180" y="92" width="80" height="34" rx="0" class="bl"/><rect x="270" y="58" width="80" height="34" rx="0" class="bl"/><rect x="360" y="24" width="80" height="34" rx="0" class="y"/><rect x="450" y="24" width="80" height="34" rx="0" class="bl"/><text x="40" y="15" class="x mu m">盘 1</text><text x="40" y="46" class="n x m">0</text><text x="40" y="80" class="n x m">4</text><text x="40" y="114" class="n x m">8</text><text x="130" y="15" class="x mu m">盘 2</text><text x="130" y="46" class="n x m">1</text><text x="130" y="80" class="n x m">5</text><text x="130" y="114" class="n x m">P</text><text x="220" y="15" class="x mu m">盘 3</text><text x="220" y="46" class="n x m">2</text><text x="220" y="80" class="n x m">P</text><text x="220" y="114" class="n x m">Q</text><text x="310" y="15" class="x mu m">盘 4</text><text x="310" y="46" class="n x m">3</text><text x="310" y="80" class="n x m">Q</text><text x="310" y="114" class="n x m">9</text><text x="400" y="15" class="x mu m">盘 5</text><text x="400" y="46" class="n x m">P</text><text x="400" y="80" class="n x m">6</text><text x="400" y="114" class="n x m">10</text><text x="490" y="15" class="x mu m">盘 6</text><text x="490" y="46" class="n x m">Q</text><text x="490" y="80" class="n x m">7</text><text x="490" y="114" class="n x m">11</text><text x="0" y="153" class="mu x s">每行 4 个数据块、2 个校验块（P 和 Q）。坏任意两块盘，每行还剩 4 块，够算回来。</text>
+</svg>
+</div>
+<figcaption>
+一种 RAID 6（4＋2）的布局，每一行的校验块换位置
+</figcaption>
+</figure>
 <h4>放在一起</h4>
 <div class="scroll"><table>
 <thead>
@@ -10903,6 +11153,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li>把整个块擦除。</li>
 </ol>
 <p>这个块里的所有页就都变回空白可用了。垃圾回收的开销 ＝ 擦除的开销 ＋ 搬动有效页的开销。所以挑块的时候，有效页越少的块越划算。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="改写 B，再做一次垃圾回收。为了画得下，这里一块只有 4 页" viewBox="0 0 730 290" style="max-width:730px;min-width:613px">
+<rect x="0" y="54" width="100" height="36" rx="0" class="bx"/><rect x="0" y="90" width="100" height="36" rx="0" class="bx"/><rect x="0" y="126" width="100" height="36" rx="0" class="bx"/><rect x="0" y="162" width="100" height="36" rx="0" class="e"/><rect x="110" y="54" width="100" height="36" rx="0" class="e"/><rect x="110" y="90" width="100" height="36" rx="0" class="e"/><rect x="110" y="126" width="100" height="36" rx="0" class="e"/><rect x="110" y="162" width="100" height="36" rx="0" class="e"/><rect x="250" y="54" width="100" height="36" rx="0" class="bx"/><rect x="250" y="126" width="100" height="36" rx="0" class="bx"/><rect x="250" y="162" width="100" height="36" rx="0" class="e"/><rect x="360" y="90" width="100" height="36" rx="0" class="e"/><rect x="360" y="126" width="100" height="36" rx="0" class="e"/><rect x="360" y="162" width="100" height="36" rx="0" class="e"/><rect x="500" y="54" width="100" height="36" rx="0" class="e"/><rect x="500" y="90" width="100" height="36" rx="0" class="e"/><rect x="500" y="126" width="100" height="36" rx="0" class="e"/><rect x="500" y="162" width="100" height="36" rx="0" class="e"/><rect x="610" y="54" width="100" height="36" rx="0" class="bx"/><rect x="610" y="162" width="100" height="36" rx="0" class="e"/><rect x="250" y="90" width="100" height="36" rx="0" class="rr"/><rect x="360" y="54" width="100" height="36" rx="0" class="bl"/><rect x="610" y="90" width="100" height="36" rx="0" class="bl"/><rect x="610" y="126" width="100" height="36" rx="0" class="bl"/><text x="0" y="17" class="bo s">① 开始</text><text x="50" y="45" class="mu x m">块 1</text><text x="160" y="45" class="mu x m">块 2</text><text x="50" y="77" class="n m">A</text><text x="50" y="113" class="n m">B</text><text x="50" y="149" class="n m">C</text><text x="50" y="185" class="mu x m">空</text><text x="160" y="77" class="mu x m">空</text><text x="160" y="113" class="mu x m">空</text><text x="160" y="149" class="mu x m">空</text><text x="160" y="185" class="mu x m">空</text><text x="0" y="227" class="x s">B → 块 1 第 1 页</text><text x="250" y="17" class="bo s">② 改写 B</text><text x="300" y="45" class="mu x m">块 1</text><text x="410" y="45" class="mu x m">块 2</text><text x="300" y="77" class="n m">A</text><text x="300" y="113" class="n m">B（无效）</text><text x="300" y="149" class="n m">C</text><text x="300" y="185" class="mu x m">空</text><text x="410" y="77" class="n m">B 新</text><text x="410" y="113" class="mu x m">空</text><text x="410" y="149" class="mu x m">空</text><text x="410" y="185" class="mu x m">空</text><text x="250" y="227" class="x s">B → 块 2 第 0 页</text><text x="500" y="17" class="bo s">③ 垃圾回收</text><text x="550" y="45" class="mu x m">块 1</text><text x="660" y="45" class="mu x m">块 2</text><text x="550" y="77" class="mu x m">空</text><text x="550" y="113" class="mu x m">空</text><text x="550" y="149" class="mu x m">空</text><text x="550" y="185" class="mu x m">空</text><text x="660" y="77" class="n m">B 新</text><text x="660" y="113" class="n m">A</text><text x="660" y="149" class="n m">C</text><text x="660" y="185" class="mu x m">空</text><text x="500" y="227" class="x s">A、C 也搬到块 2</text><text x="0" y="255" class="mu s">改一页只动一页，旧的先标成无效。攒多了，把块 1 里还有用的搬走，</text><text x="0" y="277" class="mu s">再整块擦掉。映射表跟着改，操作系统看到的地址一直没变。</text>
+</svg>
+</div>
+<figcaption>
+改写 B，再做一次垃圾回收。为了画得下，这里一块只有 4 页
+</figcaption>
+</figure>
 <p><strong>磨损均衡</strong>。如果总是反复擦写某几个块，它们会先坏掉，盘的可用容量就少了。FTL 要想办法让各个块被擦的次数尽量接近，延长整块盘的寿命。有两种策略：</p>
 <ul>
 <li><strong>动态磨损均衡</strong>：在分配空白块的时候，优先挑擦除次数少的块来用。</li>
@@ -10976,6 +11236,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 </ol>
 <p>第 2、3 步是一个循环，CPU 在里面反复查询，所以这种方式也叫<strong>轮询</strong>。输入也一样：反复读状态，直到设备说“数据来了”，再把数据读走。</p>
 <p>实验里往串口打印字符的那段汇编就是这么写的：先循环读状态寄存器，等到“发送缓冲空”那一位变成 1，再把字符写进数据寄存器。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="轮询时 CPU 和设备各在做什么" viewBox="0 0 720 140" style="max-width:720px;min-width:604px">
+<rect x="64" y="20.5" width="656" height="1" rx="4" class="e"/><rect x="64" y="4" width="41" height="34" rx="3" class="bx"/><rect x="64" y="70.5" width="656" height="1" rx="4" class="e"/><rect x="105" y="4" width="41" height="34" rx="3" class="rr"/><rect x="146" y="4" width="41" height="34" rx="3" class="rr"/><rect x="187" y="4" width="41" height="34" rx="3" class="rr"/><rect x="228" y="4" width="41" height="34" rx="3" class="rr"/><rect x="269" y="4" width="41" height="34" rx="3" class="rr"/><rect x="310" y="4" width="41" height="34" rx="3" class="g"/><rect x="351" y="4" width="41" height="34" rx="3" class="rr"/><rect x="392" y="4" width="41" height="34" rx="3" class="rr"/><rect x="433" y="4" width="41" height="34" rx="3" class="rr"/><rect x="474" y="4" width="41" height="34" rx="3" class="rr"/><rect x="515" y="4" width="41" height="34" rx="3" class="rr"/><rect x="556" y="4" width="41" height="34" rx="3" class="g"/><rect x="105" y="54" width="205" height="34" rx="3" class="bl"/><rect x="351" y="54" width="205" height="34" rx="3" class="bl"/><text x="0" y="26" class=" s">CPU</text><text x="84.5" y="26" class="x m">启动</text><text x="125.5" y="26" class="x m">问</text><text x="166.5" y="26" class="x m">问</text><text x="207.5" y="26" class="x m">问</text><text x="248.5" y="26" class="x m">问</text><text x="289.5" y="26" class="x m">问</text><text x="330.5" y="26" class="x m">搬</text><text x="371.5" y="26" class="x m">问</text><text x="412.5" y="26" class="x m">问</text><text x="453.5" y="26" class="x m">问</text><text x="494.5" y="26" class="x m">问</text><text x="535.5" y="26" class="x m">问</text><text x="576.5" y="26" class="x m">搬</text><text x="0" y="76" class=" s">设备</text><text x="207.5" y="76" class="x m">准备第 1 个数据</text><text x="453.5" y="76" class="x m">准备第 2 个数据</text><text x="0" y="127" class="mu s">CPU 一直在问“好了没有”，一件正事也没干。</text>
+</svg>
+</div>
+<figcaption>
+轮询时 CPU 和设备各在做什么
+</figcaption>
+</figure>
 <h4>好在哪，差在哪</h4>
 <p>好处是硬件最简单，除了接口那几个寄存器什么都不需要，成本低。什么时候查、查哪个设备，完全由程序决定。</p>
 <p>坏处是严重占用 CPU。设备慢的话，CPU 绝大部分时间在空转着查状态，别的什么也干不了。打个比方：水壶放在炉子上，你站在旁边每隔一秒掀一下盖子看开了没有。</p>
@@ -10986,6 +11256,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p><strong>中断方式</strong>就是这样。CPU 启动设备以后回去继续执行原来的程序，设备自己忙自己的。设备准备好了，向 CPU 发一个<strong>中断请求</strong>信号。CPU 收到后暂停手头的程序，转去执行一段专门处理这个设备的程序，叫<strong>中断服务程序</strong>，在里面把数据取走或送出。办完再回到刚才被打断的地方接着执行。<span class="cite">（41 p40）</span></p>
 <p>这样 CPU 和设备就能同时工作了：设备准备数据的漫长时间里，CPU 在干正事。</p>
 <p>“异常和中断”一章已经讲过 CPU 内部怎么响应中断（保存 mepc、查 mtvec、mret 返回）。这里从设备的角度再看一遍完整过程。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="中断方式传两个数据" viewBox="0 0 720 140" style="max-width:720px;min-width:604px">
+<rect x="64" y="20.5" width="656" height="1" rx="4" class="e"/><rect x="64" y="4" width="41" height="34" rx="3" class="bx"/><rect x="105" y="4" width="205" height="34" rx="3" class="e"/><rect x="392" y="4" width="164" height="34" rx="3" class="e"/><rect x="64" y="70.5" width="656" height="1" rx="4" class="e"/><rect x="310" y="4" width="82" height="34" rx="3" class="g"/><rect x="556" y="4" width="82" height="34" rx="3" class="g"/><rect x="105" y="54" width="205" height="34" rx="3" class="bl"/><rect x="351" y="54" width="205" height="34" rx="3" class="bl"/><text x="0" y="26" class=" s">CPU</text><text x="84.5" y="26" class="x m">启动</text><text x="207.5" y="26" class="x m">跑别的程序</text><text x="351" y="26" class="x m">中断：搬</text><text x="474" y="26" class="x m">跑别的程序</text><text x="597" y="26" class="x m">中断：搬</text><text x="0" y="76" class=" s">设备</text><text x="207.5" y="76" class="x m">准备第 1 个数据</text><text x="453.5" y="76" class="x m">准备第 2 个数据</text><text x="0" y="127" class="mu s">等的时间省下来了。可是每个数据都要中断一次，搬运还是 CPU 动手。</text>
+</svg>
+</div>
+<figcaption>
+中断方式传两个数据
+</figcaption>
+</figure>
 <h4>几个名词</h4>
 <ul>
 <li><strong>中断源</strong>：能发出中断请求的东西。来自外部设备的叫外中断，CPU 执行指令时自己出的事（除零、非法指令、缺页）叫异常。<span class="cite">（41 p41）</span></li>
@@ -11143,12 +11423,32 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p><strong>后处理（CPU 执行中断服务程序来做）</strong></p>
 <p>WC 减到 0，说明整块数据传完了。DMA 控制器向 CPU 发一个<strong>中断请求</strong>。CPU 在中断服务程序里做收尾：检查传送有没有出错，决定要不要接着传下一块。</p>
 <p>所以整块数据只打扰 CPU 两次：开头一次，结尾一次。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="DMA 传 5 个数据" viewBox="0 0 720 190" style="max-width:720px;min-width:604px">
+<rect x="64" y="20.5" width="656" height="1" rx="4" class="e"/><rect x="121.4" y="4" width="475.6" height="34" rx="3" class="e"/><rect x="64" y="70.5" width="656" height="1" rx="4" class="e"/><rect x="64" y="120.5" width="656" height="1" rx="4" class="e"/><rect x="64" y="4" width="57.4" height="34" rx="3" class="y"/><rect x="597" y="4" width="82" height="34" rx="3" class="g"/><rect x="187" y="54" width="41" height="34" rx="3" class="bl"/><rect x="269" y="54" width="41" height="34" rx="3" class="bl"/><rect x="351" y="54" width="41" height="34" rx="3" class="bl"/><rect x="433" y="54" width="41" height="34" rx="3" class="bl"/><rect x="515" y="54" width="41" height="34" rx="3" class="bl"/><rect x="121.4" y="104" width="434.6" height="34" rx="3" class="bl"/><text x="0" y="26" class=" s">CPU</text><text x="92.7" y="26" class="x m">交代任务</text><text x="359.2" y="26" class="x m">一直跑别的程序</text><text x="638" y="26" class="x m">中断：验收</text><text x="0" y="76" class=" s">DMA</text><text x="207.5" y="76" class="x m">搬</text><text x="289.5" y="76" class="x m">搬</text><text x="371.5" y="76" class="x m">搬</text><text x="453.5" y="76" class="x m">搬</text><text x="535.5" y="76" class="x m">搬</text><text x="0" y="126" class=" s">设备</text><text x="338.7" y="126" class="x m">一个接一个地送出数据</text><text x="0" y="177" class="mu s">整块传完才中断一次。CPU 只在一头一尾出面。</text>
+</svg>
+</div>
+<figcaption>
+DMA 传 5 个数据
+</figcaption>
+</figure>
 <h4>总线只有一条，DMA 和 CPU 怎么分</h4>
 <p>DMA 控制器往内存写数据要用总线，CPU 访问内存也要用同一条总线。有三种分法：<span class="cite">（41 p53）</span></p>
 <p><strong>独占方式（停止 CPU 访存）</strong>。DMA 一开始传就把总线占住，整块数据传完才还。这期间 CPU 完全不能访问内存，基本处于停顿。控制最简单，但 CPU 被耽误得最多。</p>
 <p><strong>周期挪用（周期窃取）</strong>。设备每准备好一个数据，DMA 控制器只借用<strong>一个</strong>总线周期，传完这一个数据马上归还。其余时间总线归 CPU。如果 DMA 要用总线时 CPU 正好也要访存，<strong>让 DMA 先用</strong>。原因是设备的数据等不起：磁盘在不停地转，下一个数据马上就到，接口里的缓冲寄存器再不腾出来就被覆盖了。CPU 晚一个周期访存只是慢一点点，不会出错。</p>
 <p>这是最常用的方式。</p>
 <p><strong>DMA 与 CPU 交替访存</strong>。把每个 CPU 周期分成两半，前一半固定给 DMA 用，后一半给 CPU 用。两边各用各的，不需要申请和归还总线。前提是 CPU 的周期比内存的存取时间长得多，分成两半还够用。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="三种分法，每个时刻谁在用总线" viewBox="0 0 720 226" style="max-width:720px;min-width:604px">
+<rect x="84" y="8" width="34" height="36" rx="0" class="e"/><rect x="118" y="8" width="34" height="36" rx="0" class="e"/><rect x="356" y="8" width="34" height="36" rx="0" class="e"/><rect x="390" y="8" width="34" height="36" rx="0" class="e"/><rect x="424" y="8" width="34" height="36" rx="0" class="e"/><rect x="458" y="8" width="34" height="36" rx="0" class="e"/><rect x="84" y="68" width="34" height="36" rx="0" class="e"/><rect x="118" y="68" width="34" height="36" rx="0" class="e"/><rect x="186" y="68" width="34" height="36" rx="0" class="e"/><rect x="220" y="68" width="34" height="36" rx="0" class="e"/><rect x="288" y="68" width="34" height="36" rx="0" class="e"/><rect x="322" y="68" width="34" height="36" rx="0" class="e"/><rect x="390" y="68" width="34" height="36" rx="0" class="e"/><rect x="424" y="68" width="34" height="36" rx="0" class="e"/><rect x="118" y="128" width="34" height="36" rx="0" class="e"/><rect x="186" y="128" width="34" height="36" rx="0" class="e"/><rect x="254" y="128" width="34" height="36" rx="0" class="e"/><rect x="322" y="128" width="34" height="36" rx="0" class="e"/><rect x="390" y="128" width="34" height="36" rx="0" class="e"/><rect x="458" y="128" width="34" height="36" rx="0" class="e"/><rect x="152" y="8" width="34" height="36" rx="0" class="bl"/><rect x="186" y="8" width="34" height="36" rx="0" class="bl"/><rect x="220" y="8" width="34" height="36" rx="0" class="bl"/><rect x="254" y="8" width="34" height="36" rx="0" class="bl"/><rect x="288" y="8" width="34" height="36" rx="0" class="bl"/><rect x="322" y="8" width="34" height="36" rx="0" class="bl"/><rect x="152" y="68" width="34" height="36" rx="0" class="bl"/><rect x="254" y="68" width="34" height="36" rx="0" class="bl"/><rect x="356" y="68" width="34" height="36" rx="0" class="bl"/><rect x="458" y="68" width="34" height="36" rx="0" class="bl"/><rect x="84" y="128" width="34" height="36" rx="0" class="bl"/><rect x="152" y="128" width="34" height="36" rx="0" class="bl"/><rect x="220" y="128" width="34" height="36" rx="0" class="bl"/><rect x="288" y="128" width="34" height="36" rx="0" class="bl"/><rect x="356" y="128" width="34" height="36" rx="0" class="bl"/><rect x="424" y="128" width="34" height="36" rx="0" class="bl"/><text x="0" y="31" class="bo s">独占</text><text x="101" y="31" class="x mu m">CPU</text><text x="135" y="31" class="x mu m">CPU</text><text x="169" y="31" class="x m">DMA</text><text x="203" y="31" class="x m">DMA</text><text x="237" y="31" class="x m">DMA</text><text x="271" y="31" class="x m">DMA</text><text x="305" y="31" class="x m">DMA</text><text x="339" y="31" class="x m">DMA</text><text x="373" y="31" class="x mu m">CPU</text><text x="407" y="31" class="x mu m">CPU</text><text x="441" y="31" class="x mu m">CPU</text><text x="475" y="31" class="x mu m">CPU</text><text x="504" y="31" class="x s">传完才还，CPU 访存全停</text><text x="0" y="91" class="bo s">周期挪用</text><text x="101" y="91" class="x mu m">CPU</text><text x="135" y="91" class="x mu m">CPU</text><text x="169" y="91" class="x m">DMA</text><text x="203" y="91" class="x mu m">CPU</text><text x="237" y="91" class="x mu m">CPU</text><text x="271" y="91" class="x m">DMA</text><text x="305" y="91" class="x mu m">CPU</text><text x="339" y="91" class="x mu m">CPU</text><text x="373" y="91" class="x m">DMA</text><text x="407" y="91" class="x mu m">CPU</text><text x="441" y="91" class="x mu m">CPU</text><text x="475" y="91" class="x m">DMA</text><text x="504" y="91" class="x s">来一个数据借一拍，最常用</text><text x="0" y="151" class="bo s">交替访存</text><text x="101" y="151" class="x m">DMA</text><text x="135" y="151" class="x mu m">CPU</text><text x="169" y="151" class="x m">DMA</text><text x="203" y="151" class="x mu m">CPU</text><text x="237" y="151" class="x m">DMA</text><text x="271" y="151" class="x mu m">CPU</text><text x="305" y="151" class="x m">DMA</text><text x="339" y="151" class="x mu m">CPU</text><text x="373" y="151" class="x m">DMA</text><text x="407" y="151" class="x mu m">CPU</text><text x="441" y="151" class="x m">DMA</text><text x="475" y="151" class="x mu m">CPU</text><text x="504" y="151" class="x s">每拍对半分，不用申请</text><text x="0" y="205" class="mu s">每一格是一个总线周期（交替访存那行是半个），写的是谁在用总线。</text>
+</svg>
+</div>
+<figcaption>
+三种分法，每个时刻谁在用总线
+</figcaption>
+</figure>
 
 <details class="think"><summary><b>想一想</b>周期挪用方式下，一块数据传送的过程中，CPU 能不能访问内存？</summary><div><p>能。DMA 控制器只在每个数据准备好的那一刻借走一个总线周期，其余时间总线都在 CPU 手里，CPU 照常访存。只有独占方式下，整块传送期间 CPU 才不能访问内存。</p>
 <p>这是 2025 年作业的考点：“在每个数据块的传送过程中，CPU 不可以访问主存储器”是错误的说法。</p>
@@ -11201,6 +11501,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 </tr>
 </tbody>
 </table></div>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="数据从设备到内存，走的路不一样" viewBox="0 0 720 196" style="max-width:720px;min-width:604px">
+<rect x="0" y="90" width="80" height="44" rx="4" class="bx"/><rect x="250" y="90" width="80" height="44" rx="4" class="bx"/><rect x="385" y="90" width="80" height="44" rx="4" class="bx"/><rect x="635" y="90" width="80" height="44" rx="4" class="bx"/><rect x="510" y="34" width="80" height="44" rx="4" class="e"/><rect x="125" y="34" width="80" height="44" rx="4" class="rr"/><rect x="495" y="90" width="110" height="44" rx="4" class="bl"/><text x="0" y="17" class="bo s">中断方式：数据要过 CPU 的手</text><text x="40" y="117" class=" m">设备</text><text x="290" y="117" class=" m">内存</text><text x="165" y="61" class=" m">CPU</text><path class="l rd2" d="M40 88L40 56L121 56"/><path class="h rd2" d="M122.5 56.0L112.8 52.3L112.8 59.7Z"/><path class="l rd2" d="M207 56L290 56L290 86"/><path class="h rd2" d="M290.0 87.5L293.7 77.8L286.3 77.8Z"/><text x="62" y="45" class="x rt m">① 读</text><text x="262" y="45" class="x rt m">② 写</text><text x="385" y="17" class="bo s">DMA 方式：数据直接进内存</text><text x="425" y="117" class=" m">设备</text><text x="675" y="117" class=" m">内存</text><text x="550" y="61" class="mu m">CPU</text><text x="550" y="117" class="x m">DMA 控制器</text><path class="l bb" d="M467 112L491 112"/><path class="h bb" d="M492.5 112.0L482.8 108.3L482.8 115.7Z"/><path class="l bb" d="M607 112L631 112"/><path class="h bb" d="M632.5 112.0L622.8 108.3L622.8 115.7Z"/><text x="0" y="171" class="mu x s">每个数据执行几十上百条指令。</text><text x="385" y="171" class="mu x s">CPU 不碰数据，只被借走几个总线周期。</text>
+</svg>
+</div>
+<figcaption>
+数据从设备到内存，走的路不一样
+</figcaption>
+</figure>
 <p>DMA 方式里也有中断，但那是在整块传完以后用来通知 CPU 的，不是用来传数据的。</p>
 <p>DMA 的局限：一个 DMA 控制器通常只服务一个设备，设备多了成本高；它只管传数据，设备出错等复杂情况还是要 CPU 来处理。<span class="cite">（41 p54）</span></p>
 </article><article id="p-io-5" data-id="io-5" data-kind="learn" data-ch="io" data-t="通道和外围处理机" class="u-d" hidden><h1 tabindex=-1>通道和外围处理机</h1>
@@ -11315,6 +11625,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p><strong>单总线</strong>：CPU、内存、所有设备挂在同一条总线上。简单便宜，但是慢，因为内存这样的快设备要迁就慢设备，而且线很长。<span class="cite">（42 p31）</span></p>
 <p><strong>双总线</strong>：CPU 和内存之间单独用一条又短又快的总线，叫<strong>处理器-主存总线</strong>。各种设备挂在另外的 <strong>I/O 总线</strong>上，I/O 总线再通过适配器接到处理器-主存总线。这样 CPU 访问内存不受慢设备拖累。<span class="cite">（42 p32）</span></p>
 <p><strong>三总线</strong>：在两者之间再加一层<strong>主板总线</strong>（也叫底板总线）。处理器-主存总线只接 CPU 和内存；主板总线接在它上面；几条不同的 I/O 总线再通过适配器接在主板总线上。处理器-主存总线上的负载更轻，可以做得更快。<span class="cite">（42 p33）</span></p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="三种结构" viewBox="0 0 740 330" style="max-width:740px;min-width:621px">
+<rect x="0" y="32" width="52" height="30" rx="4" class="bx"/><rect x="58" y="32" width="52" height="30" rx="4" class="bx"/><rect x="116" y="32" width="52" height="30" rx="4" class="bx"/><rect x="174" y="32" width="52" height="30" rx="4" class="bx"/><rect x="290" y="32" width="56" height="30" rx="4" class="bx"/><rect x="356" y="32" width="56" height="30" rx="4" class="bx"/><rect x="300" y="208" width="56" height="30" rx="4" class="bx"/><rect x="366" y="208" width="56" height="30" rx="4" class="bx"/><rect x="530" y="32" width="56" height="30" rx="4" class="bx"/><rect x="596" y="32" width="56" height="30" rx="4" class="bx"/><rect x="556" y="282" width="56" height="30" rx="4" class="bx"/><rect x="656" y="282" width="56" height="30" rx="4" class="bx"/><rect x="396" y="112" width="64" height="28" rx="4" class="y"/><rect x="644" y="112" width="64" height="28" rx="4" class="y"/><rect x="552" y="196" width="64" height="28" rx="4" class="y"/><rect x="652" y="196" width="64" height="28" rx="4" class="y"/><text x="0" y="17" class="bo s">单总线</text><path class="l  tk" d="M0 80L230 80"/><text x="0" y="101" class="x mu s">所有东西一条线</text><text x="26" y="52" class="x m">CPU</text><path class="l " d="M26 62L26 79"/><text x="84" y="52" class="x m">内存</text><path class="l " d="M84 62L84 79"/><text x="142" y="52" class="x m">磁盘</text><path class="l " d="M142 62L142 79"/><text x="200" y="52" class="x m">键盘</text><path class="l " d="M200 62L200 79"/><text x="290" y="17" class="bo s">双总线</text><path class="l rd2 tk" d="M290 80L440 80"/><text x="290" y="101" class="x mu s">处理器-主存总线</text><text x="318" y="52" class="x m">CPU</text><path class="l " d="M318 62L318 79"/><text x="384" y="52" class="x m">内存</text><path class="l " d="M384 62L384 79"/><text x="428" y="131" class="x m">适配器</text><path class="l " d="M428 81L428 111"/><path class="l " d="M428 141L428 165"/><path class="l bb tk" d="M300 166L460 166"/><text x="300" y="187" class="x mu s">I/O 总线</text><text x="328" y="228" class="x m">磁盘</text><text x="394" y="228" class="x m">键盘</text><path class="l " d="M349 206L349 167"/><path class="l " d="M415 206L415 167"/><text x="530" y="17" class="bo s">三总线</text><path class="l rd2 tk" d="M530 80L670 80"/><text x="530" y="101" class="x mu s">处理器-主存总线</text><text x="558" y="52" class="x m">CPU</text><path class="l " d="M558 62L558 79"/><text x="624" y="52" class="x m">内存</text><path class="l " d="M624 62L624 79"/><text x="676" y="131" class="x m">适配器</text><path class="l " d="M662 81L662 111"/><path class="l " d="M676 141L676 163"/><path class="l gg tk" d="M530 164L720 164"/><text x="530" y="185" class="x mu s">主板总线</text><text x="584" y="215" class="x m">适配器</text><path class="l " d="M592 194L592 165"/><path class="l " d="M592 225L592 245"/><path class="l bb tk" d="M538 246L626 246"/><text x="538" y="267" class="x mu s">USB 总线</text><text x="584" y="302" class="x m">键盘</text><path class="l " d="M610 280L610 247"/><text x="684" y="215" class="x m">适配器</text><path class="l " d="M692 194L692 165"/><path class="l " d="M692 225L692 245"/><path class="l bb tk" d="M638 246L726 246"/><text x="638" y="267" class="x mu s">SATA 总线</text><text x="684" y="302" class="x m">磁盘</text><path class="l " d="M710 280L710 247"/><text x="0" y="212" class="mu x s">越往右，CPU 和内存那条</text><text x="0" y="227" class="mu x s">线越短越清静，慢设备</text><text x="0" y="242" class="mu x s">离它越远。</text>
+</svg>
+</div>
+<figcaption>
+三种结构
+</figcaption>
+</figure>
 <p>三类总线的特点：<span class="cite">（42 p37）</span></p>
 <div class="scroll"><table>
 <thead>
@@ -11380,6 +11700,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p>好处：快，仲裁器一步就能决定；优先级策略可以灵活设计，照顾到公平。</p>
 <p>坏处：线多。N 个设备需要 N 条请求线和 N 条授权线，仲裁器也复杂。</p>
 <p>几乎所有的处理器-主存总线和高速 I/O 总线都用这种方式。PCI 总线就是：每个设备一对 REQ# 和 GNT# 信号线。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="设备 2 和设备 3 同时要用总线" viewBox="0 0 730 290" style="max-width:730px;min-width:613px">
+<rect x="112" y="60" width="66" height="60" rx="4" class="e"/><rect x="610" y="48" width="104" height="40" rx="4" class="e"/><rect x="0" y="60" width="70" height="90" rx="4" class="y"/><rect x="196" y="60" width="66" height="60" rx="4" class="g"/><rect x="280" y="60" width="66" height="60" rx="4" class="rr"/><rect x="400" y="48" width="76" height="140" rx="4" class="y"/><rect x="610" y="98" width="104" height="40" rx="4" class="rr"/><rect x="610" y="148" width="104" height="40" rx="4" class="g"/><text x="0" y="17" class="bo s">菊花链：授权像接力</text><text x="35" y="110" class="x m">仲裁器</text><text x="145" y="87.5" class="x m">设备 1</text><text x="145" y="102.5" class="x m">没申请</text><text x="229" y="87.5" class="x m">设备 2</text><text x="229" y="102.5" class="x m">要用</text><text x="313" y="87.5" class="x m">设备 3</text><text x="313" y="102.5" class="x m">也要用</text><path class="l gg" d="M72 90L110 90"/><path class="h gg" d="M111.5 90.0L101.8 86.3L101.8 93.7Z"/><path class="l gg" d="M180 90L194 90"/><path class="h gg" d="M195.5 90.0L185.8 86.3L185.8 93.7Z"/><path class="l th" d="M264 90L278 90"/><text x="91" y="79" class="x gt m">授权</text><text x="271" y="95" class="x rt m">✕</text><path class="l " d="M313 122L313 138L74 138"/><path class="h " d="M72.5 138.0L82.2 141.7L82.2 134.3Z"/><path class="l " d="M229 122L229 138"/><path class="l th" d="M145 122L145 138"/><text x="200" y="161" class="x mu m">共用一条请求线</text><text x="0" y="205" class="x s">授权到设备 2 就被截住，设备 3 收不到。</text><text x="0" y="227" class="x rt s">离仲裁器近的永远优先。</text><text x="400" y="17" class="bo s">集中平行：各走各的线</text><text x="438" y="115.5" class="x m">仲裁器</text><text x="438" y="130.5" class="x m">按规则挑</text><text x="662" y="73" class="x m">设备 1</text><path class="l th" d="M608 60L480 60"/><path class="h th" d="M478.5 60.0L488.2 63.7L488.2 56.3Z"/><path class="l th" d="M480 77L606 77"/><path class="h th" d="M607.5 77.0L597.8 73.3L597.8 80.7Z"/><text x="662" y="123" class="x m">设备 2，要用</text><path class="l " d="M608 110L480 110"/><path class="h " d="M478.5 110.0L488.2 113.7L488.2 106.3Z"/><path class="l th" d="M480 127L606 127"/><path class="h th" d="M607.5 127.0L597.8 123.3L597.8 130.7Z"/><text x="662" y="173" class="x m">设备 3，要用</text><path class="l " d="M608 160L480 160"/><path class="h " d="M478.5 160.0L488.2 163.7L488.2 156.3Z"/><path class="l gg" d="M480 177L606 177"/><path class="h gg" d="M607.5 177.0L597.8 173.3L597.8 180.7Z"/><text x="545" y="35" class="x mu m">请求→仲裁器，授权→设备</text><text x="400" y="227" class="x s">仲裁器可以先给设备 3，谁先谁后它说了算。</text><text x="400" y="249" class="x mu s">代价：每个设备要多拉两根线。</text>
+</svg>
+</div>
+<figcaption>
+设备 2 和设备 3 同时要用总线
+</figcaption>
+</figure>
 <h4>自我选择（分布式）</h4>
 <p>没有仲裁器。每个设备有一个代表优先级的编号。想用总线的设备把自己的编号放到一组公共的仲裁线上。各设备观察线上的结果，就能知道申请者里谁的编号最大。发现有比自己优先级高的，就自己退出；优先级最高的那个留下来使用总线。<span class="cite">（42 p45）</span></p>
 <p>需要额外的一组仲裁线，线数决定了能挂多少设备。</p>
@@ -11433,6 +11763,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p>仲裁解决了“谁来用”。接下来的问题是：主设备把地址放上总线后，从设备什么时候去读？从设备把数据放上总线后，主设备怎么知道数据已经稳定可以取了？双方得有个约定。这叫总线的<strong>定时</strong>，有两种约定方式。</p>
 <h4>同步总线：大家看同一个钟</h4>
 <p>控制线里有一条<strong>时钟线</strong>，所有设备都接着它。约定好每件事发生在第几个时钟周期：比如第 1 个周期主设备发地址和读命令，第 2 个周期从设备把数据放上来，主设备在这个周期结束时取走。<span class="cite">（42 p48–51）</span></p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="同步总线读一次数据，从设备多要了一拍" viewBox="0 0 720 226" style="max-width:720px;min-width:604px">
+<rect x="250" y="122" width="150" height="34" rx="3" class="e"/><rect x="100" y="74" width="150" height="34" rx="3" class="bl"/><rect x="400" y="122" width="150" height="34" rx="3" class="g"/><text x="0" y="29" class=" s">时钟</text><path class="l " d="M100 36L100 10L175 10L175 36L250 36L250 10L325 10L325 36L400 36L400 10L475 10L475 36L550 36L550 10L625 10L625 36L700 36"/><text x="175" y="55" class="x mu m">第 1 拍</text><text x="325" y="55" class="x mu m">第 2 拍</text><text x="475" y="55" class="x mu m">第 3 拍</text><text x="625" y="55" class="x mu m">第 4 拍</text><text x="0" y="96" class=" s">主设备</text><text x="175" y="96" class="x m">地址 ＋ 读命令</text><text x="0" y="144" class=" s">从设备</text><text x="325" y="144" class="x mu m">还没好，Wait</text><text x="475" y="144" class="x m">数据</text><path class="l rd2" d="M550 112L550 160"/><text x="560" y="144" class="x rt s">主设备在这里取走</text><text x="0" y="191" class="mu s">谁都不用回话，只看第几拍。慢了也只能整拍整拍地等。</text><text x="0" y="215" class="mu s">不用等的时候，数据在第 2 拍就放上来。</text>
+</svg>
+</div>
+<figcaption>
+同步总线读一次数据，从设备多要了一拍
+</figcaption>
+</figure>
 <p>好处：不需要来回确认，逻辑简单，速度快。</p>
 <p>限制有两条：</p>
 <ul>
@@ -11522,6 +11862,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p><strong>一、增加总线宽度</strong>。数据线从 32 根加到 64 根，一个周期传的数据就多一倍。代价是线多了，成本高。</p>
 <p><strong>二、分别设置地址线和数据线</strong>。地址和数据共用一组线时，要先传地址再传数据，占两个周期。分开以后可以同时传，省掉一个周期。代价同样是线多。</p>
 <p><strong>三、成组传送</strong>。普通的事务是“给一个地址，传一个数据”。成组传送是一次事务只给出<strong>起始地址</strong>，后面连续传多个数据，地址由双方各自依次加 1。省掉了后面每个数据的地址传送，也省掉了多次申请总线的开销。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="三种传法各花几拍" viewBox="0 0 720 216" style="max-width:720px;min-width:604px">
+<rect x="130" y="6" width="64" height="32" rx="0" class="y"/><rect x="194" y="6" width="64" height="32" rx="0" class="bl"/><rect x="258" y="6" width="64" height="32" rx="0" class="y"/><rect x="322" y="6" width="64" height="32" rx="0" class="bl"/><rect x="386" y="6" width="64" height="32" rx="0" class="y"/><rect x="450" y="6" width="64" height="32" rx="0" class="bl"/><rect x="514" y="6" width="64" height="32" rx="0" class="y"/><rect x="578" y="6" width="64" height="32" rx="0" class="bl"/><rect x="130" y="60" width="64" height="32" rx="0" class="y"/><rect x="194" y="60" width="64" height="32" rx="0" class="y"/><rect x="258" y="60" width="64" height="32" rx="0" class="y"/><rect x="322" y="60" width="64" height="32" rx="0" class="y"/><rect x="130" y="92" width="64" height="32" rx="0" class="bl"/><rect x="194" y="92" width="64" height="32" rx="0" class="bl"/><rect x="258" y="92" width="64" height="32" rx="0" class="bl"/><rect x="322" y="92" width="64" height="32" rx="0" class="bl"/><rect x="130" y="146" width="64" height="32" rx="0" class="y"/><rect x="194" y="146" width="64" height="32" rx="0" class="bl"/><rect x="258" y="146" width="64" height="32" rx="0" class="bl"/><rect x="322" y="146" width="64" height="32" rx="0" class="bl"/><rect x="386" y="146" width="64" height="32" rx="0" class="bl"/><text x="0" y="27" class=" s">一组线，单个传</text><text x="162" y="27" class="x m">地址 0</text><text x="226" y="27" class="x m">数据 0</text><text x="290" y="27" class="x m">地址 1</text><text x="354" y="27" class="x m">数据 1</text><text x="418" y="27" class="x m">地址 2</text><text x="482" y="27" class="x m">数据 2</text><text x="546" y="27" class="x m">地址 3</text><text x="610" y="27" class="x m">数据 3</text><text x="652" y="27" class="bo s">8 拍</text><text x="0" y="97" class=" s">地址、数据分开</text><text x="162" y="81" class="x m">0</text><text x="226" y="81" class="x m">1</text><text x="290" y="81" class="x m">2</text><text x="354" y="81" class="x m">3</text><text x="396" y="97" class="bo s">4 拍</text><text x="0" y="113" class=" s"></text><text x="162" y="113" class="x m">0</text><text x="226" y="113" class="x m">1</text><text x="290" y="113" class="x m">2</text><text x="354" y="113" class="x m">3</text><text x="396" y="113" class="bo s"></text><text x="0" y="167" class=" s">一组线，成组传</text><text x="162" y="167" class="x m">地址 0</text><text x="226" y="167" class="x m">数据 0</text><text x="290" y="167" class="x m">数据 1</text><text x="354" y="167" class="x m">数据 2</text><text x="418" y="167" class="x m">数据 3</text><text x="460" y="167" class="bo s">5 拍</text><text x="0" y="209" class="mu s">同样传 4 个连续的数据。黄色是地址，蓝色是数据。</text>
+</svg>
+</div>
+<figcaption>
+三种传法各花几拍
+</figcaption>
+</figure>
 <p>成组传送和 Cache 配合得很好：Cache 缺失时要从内存调入一整块，正好是连续的几个字。</p>
 <p>它的代价是控制更复杂，而且一次事务占用总线的时间变长，别的设备等得更久。</p>
 <h4>多个主设备时，提高事务数的三种办法</h4>
@@ -11621,6 +11971,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li><strong>状态寄存器</strong>：反映设备和接口当前的状态，供 CPU 读取。</li>
 <li><strong>中断电路</strong>：在需要时向 CPU 发中断请求。</li>
 </ul>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="接口夹在总线和设备中间" viewBox="0 0 720 260" style="max-width:720px;min-width:604px">
+<rect x="0" y="10" width="80" height="210" rx="6" class="bx"/><rect x="190" y="0" width="300" height="232" rx="10" class="e"/><rect x="620" y="10" width="90" height="210" rx="6" class="bx"/><rect x="210" y="110" width="260" height="32" rx="4" class="bx"/><rect x="210" y="148" width="260" height="32" rx="4" class="bx"/><rect x="210" y="34" width="260" height="32" rx="4" class="y"/><rect x="210" y="72" width="260" height="32" rx="4" class="bl"/><rect x="210" y="186" width="260" height="32" rx="4" class="rr"/><text x="40" y="111.5" class="bo m">总线</text><text x="40" y="128.5" class="bo m">和 CPU</text><text x="340" y="21" class="bo m">接口</text><text x="665" y="120" class="bo m">设备</text><text x="340" y="55" class="x m">设备识别：地址是找我吗</text><path class="l " d="M84 50L206 50"/><path class="h " d="M207.5 50.0L197.8 46.3L197.8 53.7Z"/><text x="145" y="44" class="x mu m">地址</text><text x="340" y="93" class="x m">数据寄存器</text><path class="l " d="M206 88L84 88"/><path class="h " d="M82.5 88.0L92.2 91.7L92.2 84.3Z"/><path class="h " d="M207.5 88.0L197.8 84.3L197.8 91.7Z"/><text x="145" y="82" class="x mu m">数据</text><path class="l " d="M616 88L474 88"/><path class="h " d="M472.5 88.0L482.2 91.7L482.2 84.3Z"/><path class="h " d="M617.5 88.0L607.8 84.3L607.8 91.7Z"/><text x="545" y="82" class="x mu m">数据</text><text x="340" y="131" class="x m">控制寄存器</text><path class="l " d="M84 126L206 126"/><path class="h " d="M207.5 126.0L197.8 122.3L197.8 129.7Z"/><text x="145" y="120" class="x mu m">命令</text><path class="l " d="M474 126L616 126"/><path class="h " d="M617.5 126.0L607.8 122.3L607.8 129.7Z"/><text x="545" y="120" class="x mu m">启动、停止</text><text x="340" y="169" class="x m">状态寄存器</text><path class="l " d="M206 164L84 164"/><path class="h " d="M82.5 164.0L92.2 167.7L92.2 160.3Z"/><text x="145" y="158" class="x mu m">状态</text><path class="l " d="M616 164L474 164"/><path class="h " d="M472.5 164.0L482.2 167.7L482.2 160.3Z"/><text x="545" y="158" class="x mu m">忙、好了、出错</text><text x="340" y="207" class="x m">中断电路</text><path class="l " d="M206 202L84 202"/><path class="h " d="M82.5 202.0L92.2 205.7L92.2 198.3Z"/><text x="145" y="196" class="x mu m">中断请求</text>
+</svg>
+</div>
+<figcaption>
+接口夹在总线和设备中间
+</figcaption>
+</figure>
 <p>上一章说 CPU 通过读写接口里的寄存器来和设备打交道，指的就是这里的数据、控制、状态三种寄存器。</p>
 <h4>通用可编程接口</h4>
 <p>早期每种设备要专门设计一块接口电路。后来出现了<strong>通用可编程接口</strong>芯片：</p>
@@ -11642,6 +12002,15 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li><strong>半双工</strong>：两个方向都能传，但同一时刻只能有一方在发。像对讲机，一方说完另一方才能说。</li>
 <li><strong>全双工</strong>：两个方向可以同时传。双方各有自己的发送部件和接收部件，用两根数据线，一根管去，一根管来。像打电话。实验里用的串口就是全双工的。</li>
 </ul>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label viewBox="0 0 720 110" style="max-width:720px;min-width:604px">
+<rect x="0" y="28" width="44" height="48" rx="4" class="bx"/><rect x="150" y="28" width="44" height="48" rx="4" class="bx"/><rect x="250" y="28" width="44" height="48" rx="4" class="bx"/><rect x="400" y="28" width="44" height="48" rx="4" class="bx"/><rect x="500" y="28" width="44" height="48" rx="4" class="bx"/><rect x="650" y="28" width="44" height="48" rx="4" class="bx"/><text x="0" y="15" class="bo s">单工</text><text x="22" y="57" class=" m">甲</text><text x="172" y="57" class=" m">乙</text><path class="l bb" d="M46 52L147 52"/><path class="h bb" d="M148.5 52.0L138.8 48.3L138.8 55.7Z"/><text x="0" y="101" class="x mu s">只有一个方向</text><text x="250" y="15" class="bo s">半双工</text><text x="272" y="57" class=" m">甲</text><text x="422" y="57" class=" m">乙</text><path class="l bb" d="M296 52L397 52"/><path class="h bb" d="M398.5 52.0L388.8 48.3L388.8 55.7Z"/><path class="h bb" d="M294.5 52.0L304.2 55.7L304.2 48.3Z"/><text x="250" y="101" class="x mu s">轮流，同一时刻一个方向</text><text x="500" y="15" class="bo s">全双工</text><text x="522" y="57" class=" m">甲</text><text x="672" y="57" class=" m">乙</text><path class="l bb" d="M546 42L647 42"/><path class="h bb" d="M648.5 42.0L638.8 38.3L638.8 45.7Z"/><path class="l gg" d="M647 62L546 62"/><path class="h gg" d="M544.5 62.0L554.2 65.7L554.2 58.3Z"/><text x="500" y="101" class="x mu s">两根线，同时来去</text>
+</svg>
+</div>
+<figcaption>
+</figcaption>
+</figure>
 <h4>同步和异步</h4>
 <p>只有一根数据线，接收方看到的是一个随时间高高低低变化的电平。它必须知道每一位从什么时刻开始、持续多久，才能在正确的时刻去读。发送方和接收方怎么对齐节奏，有两种办法：</p>
 <p><strong>同步传送</strong>：除了数据线，再加一根时钟线，或者用别的办法把时钟信息一起送过去。发送方每发一位，时钟跳一下，接收方跟着时钟的边沿去读数据。SPI、I2C 这些接口是这样的。</p>
@@ -11726,6 +12095,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li>发现变成 0 了，可能是起始位开始了。从这时起数 8 小格，来到这一位的正中间，再看一次。如果还是 0，就确认是真的起始位；如果变回了 1，说明刚才只是干扰，不理它。这叫检测假启动。</li>
 <li>确认以后，每数 16 小格采样一次。因为是从起始位的中间开始数的，以后每次都正好落在各个数据位的<strong>正中间</strong>。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="每一小格是波特率的 1/16" viewBox="0 0 720 224" style="max-width:720px;min-width:604px">
+<path class="l tk" d="M20 40L90 40L90 90L240.4 90L240.4 40L390.8 40L390.8 90L691.6 90"/><text x="165.2" y="25" class="x m">起始位</text><text x="315.6" y="25" class="x m">D0 ＝ 1</text><text x="466" y="25" class="x m">D1 ＝ 0</text><text x="616.4" y="25" class="x m">D2 ＝ 0</text><path class="l th" d="M90 104L90 120"/><path class="l th" d="M99.4 104L99.4 112"/><path class="l th" d="M108.8 104L108.8 112"/><path class="l th" d="M118.2 104L118.2 112"/><path class="l th" d="M127.6 104L127.6 112"/><path class="l th" d="M137 104L137 112"/><path class="l th" d="M146.4 104L146.4 112"/><path class="l th" d="M155.8 104L155.8 112"/><path class="l th" d="M165.2 104L165.2 120"/><path class="l th" d="M174.6 104L174.6 112"/><path class="l th" d="M184 104L184 112"/><path class="l th" d="M193.4 104L193.4 112"/><path class="l th" d="M202.8 104L202.8 112"/><path class="l th" d="M212.2 104L212.2 112"/><path class="l th" d="M221.6 104L221.6 112"/><path class="l th" d="M231 104L231 112"/><path class="l th" d="M240.4 104L240.4 120"/><path class="l th" d="M249.8 104L249.8 112"/><path class="l th" d="M259.2 104L259.2 112"/><path class="l th" d="M268.6 104L268.6 112"/><path class="l th" d="M278 104L278 112"/><path class="l th" d="M287.4 104L287.4 112"/><path class="l th" d="M296.8 104L296.8 112"/><path class="l th" d="M306.2 104L306.2 112"/><path class="l th" d="M315.6 104L315.6 120"/><path class="l th" d="M325 104L325 112"/><path class="l th" d="M334.4 104L334.4 112"/><path class="l th" d="M343.8 104L343.8 112"/><path class="l th" d="M353.2 104L353.2 112"/><path class="l th" d="M362.6 104L362.6 112"/><path class="l th" d="M372 104L372 112"/><path class="l th" d="M381.4 104L381.4 112"/><path class="l th" d="M390.8 104L390.8 120"/><path class="l th" d="M400.2 104L400.2 112"/><path class="l th" d="M409.6 104L409.6 112"/><path class="l th" d="M419 104L419 112"/><path class="l th" d="M428.4 104L428.4 112"/><path class="l th" d="M437.8 104L437.8 112"/><path class="l th" d="M447.2 104L447.2 112"/><path class="l th" d="M456.6 104L456.6 112"/><path class="l th" d="M466 104L466 120"/><path class="l th" d="M475.4 104L475.4 112"/><path class="l th" d="M484.8 104L484.8 112"/><path class="l th" d="M494.2 104L494.2 112"/><path class="l th" d="M503.6 104L503.6 112"/><path class="l th" d="M513 104L513 112"/><path class="l th" d="M522.4 104L522.4 112"/><path class="l th" d="M531.8 104L531.8 112"/><path class="l th" d="M541.2 104L541.2 120"/><path class="l th" d="M550.6 104L550.6 112"/><path class="l th" d="M560 104L560 112"/><path class="l th" d="M569.4 104L569.4 112"/><path class="l th" d="M578.8 104L578.8 112"/><path class="l th" d="M588.2 104L588.2 112"/><path class="l th" d="M597.6 104L597.6 112"/><path class="l th" d="M607 104L607 112"/><path class="l th" d="M616.4 104L616.4 120"/><path class="l th" d="M625.8 104L625.8 112"/><path class="l th" d="M635.2 104L635.2 112"/><path class="l th" d="M644.6 104L644.6 112"/><path class="l th" d="M654 104L654 112"/><path class="l th" d="M663.4 104L663.4 112"/><path class="l th" d="M672.8 104L672.8 112"/><path class="l th" d="M682.2 104L682.2 112"/><path class="l th" d="M691.6 104L691.6 120"/><path class="l rd2" d="M165.2 166L165.2 96"/><path class="h rd2" d="M165.2 94.5L161.5 104.2L168.9 104.2Z"/><path class="l rd2" d="M315.6 166L315.6 46"/><path class="h rd2" d="M315.6 44.5L311.9 54.2L319.3 54.2Z"/><path class="l rd2" d="M466 166L466 96"/><path class="h rd2" d="M466.0 94.5L462.3 104.2L469.7 104.2Z"/><path class="l rd2" d="M616.4 166L616.4 96"/><path class="h rd2" d="M616.4 94.5L612.7 104.2L620.1 104.2Z"/><text x="127.6" y="141" class="x bt m">8 格</text><path class="l bb" d="M90 148L165.2 148"/><path class="l bb" d="M169.2 148L311.6 148"/><text x="240.4" y="139" class="x bt m">16 格</text><path class="l bb" d="M319.6 148L462 148"/><text x="390.8" y="139" class="x bt m">16 格</text><path class="l bb" d="M470 148L612.4 148"/><text x="541.2" y="139" class="x bt m">16 格</text><text x="20" y="65" class="x mu s">空闲</text><text x="0" y="191" class="mu s">红箭头是采样的时刻。先数半位走到起始位的正中间，以后每次数一整位，</text><text x="0" y="212" class="mu s">就总是落在每一位的正中间。</text>
+</svg>
+</div>
+<figcaption>
+每一小格是波特率的 1/16
+</figcaption>
+</figure>
 <p>在正中间采样的好处是离两边的跳变最远，即使双方的时钟略有快慢，也不容易读到相邻的位上去。一帧只有十来位，误差来不及积累到半位那么多，一帧就结束了，下一帧又从新的起始位重新对齐。</p>
 <p>这也解释了为什么异步通信要把数据切成一帧一帧，而且每帧这么短。</p>
 <h4>波特率是怎么产生的</h4>
@@ -11791,6 +12170,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li>异步、因子 16：D1D0 ＝ 10</li>
 </ul>
 <p>拼起来是 0100 1110，即 <strong>0x4E</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="方式字 0x4E" viewBox="0 0 560 122" style="max-width:560px;min-width:470px">
+<rect x="124" y="40" width="62" height="34" rx="0" class="e"/><rect x="186" y="40" width="62" height="34" rx="0" class="e"/><rect x="0" y="40" width="62" height="34" rx="0" class="y"/><rect x="62" y="40" width="62" height="34" rx="0" class="y"/><rect x="248" y="40" width="62" height="34" rx="0" class="bl"/><rect x="310" y="40" width="62" height="34" rx="0" class="bl"/><rect x="372" y="40" width="62" height="34" rx="0" class="g"/><rect x="434" y="40" width="62" height="34" rx="0" class="g"/><text x="31" y="62" class="n m">0</text><text x="93" y="62" class="n m">1</text><text x="62" y="29" class="bo m">停止位 1 位</text><text x="155" y="62" class="n m">0</text><text x="217" y="62" class="n m">0</text><text x="186" y="29" class="bo m">无校验</text><text x="279" y="62" class="n m">1</text><text x="341" y="62" class="n m">1</text><text x="310" y="29" class="bo m">8 位数据</text><text x="403" y="62" class="n m">1</text><text x="465" y="62" class="n m">0</text><text x="434" y="29" class="bo m">异步，因子 16</text><path class="l th" d="M2 80L2 85L246 85L246 80"/><text x="124" y="103" class="n mu m">4</text><path class="l th" d="M250 80L250 85L494 85L494 80"/><text x="372" y="103" class="n mu m">E</text>
+</svg>
+</div>
+<figcaption>
+方式字 0x4E
+</figcaption>
+</figure>
 <p>如果改成偶校验，D5D4 变成 11，方式字是 0111 1110，即 0x7E。</p>
 <p>波特率因子是 16，想得到 9600 的波特率，供给芯片的收发时钟应该是 9600×16 ＝ 153600 Hz，即 153.6 kHz。</p>
 </div>
@@ -11889,6 +12278,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li>主机收到并校验无误，回一个<strong>握手包</strong> ACK，表示“收到了”。</li>
 </ol>
 <p>写操作类似：主机发令牌包 OUT，接着发数据包，设备回 ACK。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="左边是连接成的树，右边是一次读操作的三个包" viewBox="0 0 720 250" style="max-width:720px;min-width:604px">
+<rect x="280" y="30" width="90" height="40" rx="4" class="bx"/><rect x="280" y="154" width="90" height="40" rx="4" class="bx"/><rect x="400" y="56" width="76" height="36" rx="4" class="bx"/><rect x="400" y="112" width="76" height="36" rx="4" class="bx"/><rect x="0" y="86" width="90" height="48" rx="4" class="y"/><rect x="130" y="86" width="100" height="48" rx="4" class="bl"/><rect x="280" y="92" width="90" height="40" rx="4" class="bl"/><text x="45" y="115" class="bo m">主机</text><text x="180" y="115" class="x m">根集线器</text><text x="325" y="55" class="x m">键盘</text><text x="325" y="117" class="x m">集线器</text><text x="325" y="179" class="x m">U 盘</text><path class="l " d="M92 110L128 110"/><path class="l " d="M232 110L256 110L256 50L278 50"/><path class="l " d="M232 110L256 110L256 112L278 112"/><path class="l " d="M232 110L256 110L256 174L278 174"/><text x="438" y="79" class="x m">鼠标</text><path class="l " d="M372 112L386 112L386 74L398 74"/><text x="438" y="135" class="x m">摄像头</text><path class="l " d="M372 112L386 112L386 130L398 130"/><text x="0" y="219" class="x yt s">主机是唯一的主设备</text><text x="0" y="239" class="x mu s">所以不需要仲裁。</text><text x="540" y="17" class="bo s">读一次数据</text><text x="560" y="45" class="x m">主机</text><text x="700" y="45" class="x m">设备</text><path class="l th" d="M560 54L560 206"/><path class="l th" d="M700 54L700 206"/><path class="l bb" d="M563 84L697 84"/><path class="h bb" d="M698.5 84.0L688.8 80.3L688.8 87.7Z"/><text x="630" y="76" class="x m">IN：地址 5，发给我</text><path class="l gg" d="M697 134L563 134"/><path class="h gg" d="M561.5 134.0L571.2 137.7L571.2 130.3Z"/><text x="630" y="126" class="x m">DATA：数据 ＋ 校验码</text><path class="l bb" d="M563 184L697 184"/><path class="h bb" d="M698.5 184.0L688.8 180.3L688.8 187.7Z"/><text x="630" y="176" class="x m">ACK：收到了</text>
+</svg>
+</div>
+<figcaption>
+左边是连接成的树，右边是一次读操作的三个包
+</figcaption>
+</figure>
 <p>三类包的名字知道就行：令牌包（SOF、IN、OUT、SETUP），数据包，握手包（ACK 表示正确收到，NAK 表示暂时没法收发，STALL 表示出错）。</p>
 </article><article id="p-dev-5" data-id="dev-5" data-kind="learn" data-ch="dev" data-t="输入设备：键盘和鼠标" class="u-d" hidden><h1 tabindex=-1>输入设备：键盘和鼠标</h1>
 <h4>外部设备要完成的事</h4>
@@ -11918,6 +12317,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <li>向行线送 1011（第 1 行为 0）。被按下的键把第 2 列和第 1 行接通，第 2 列被拉成 0，列线读到 1101。</li>
 <li>读到的值不是全 1，而且只有一位是 0，在第 2 列。所以被按下的是第 1 行第 2 列的键。</li>
 </ul>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="轮到第 1 行的那一刻" viewBox="0 0 720 300" style="max-width:720px;min-width:604px">
+<rect x="255" y="107" width="22" height="22" rx="11" class="y"/><path class="l " d="M150 36L150 268"/><text x="150" y="289" class="n m">1</text><text x="150" y="27" class="x mu m">列 0</text><path class="l " d="M208 36L208 268"/><text x="208" y="289" class="n m">1</text><text x="208" y="27" class="x mu m">列 1</text><path class="l rd2 tk" d="M266 36L266 268"/><text x="266" y="289" class="n rt m">0</text><text x="266" y="27" class="x mu m">列 2</text><path class="l " d="M324 36L324 268"/><text x="324" y="289" class="n m">1</text><text x="324" y="27" class="x mu m">列 3</text><path class="l " d="M110 60L348 60"/><text x="96" y="65" class="n m">1</text><text x="0" y="65" class="x mu s">行 0</text><path class="l rd2 tk" d="M110 118L348 118"/><text x="96" y="123" class="n rt m">0</text><text x="0" y="123" class="x mu s">行 1</text><path class="l " d="M110 176L348 176"/><text x="96" y="181" class="n m">1</text><text x="0" y="181" class="x mu s">行 2</text><path class="l " d="M110 234L348 234"/><text x="96" y="239" class="n m">1</text><text x="0" y="239" class="x mu s">行 3</text><text x="52" y="21" class="x m">送出</text><text x="50" y="289" class="x m">读回</text><text x="390" y="85" class="bo s">现在轮到第 1 行送 0：1011。</text><text x="390" y="113" class=" s">第 2 列的键按下了，把这一列和第 1 行接通，</text><text x="390" y="141" class=" s">这一列也被拉成 0，读回 1101。</text><text x="390" y="169" class=" s">0 所在的行和列一交叉，</text><text x="390" y="197" class="bo s">就是第 1 行第 2 列的键。</text>
+</svg>
+</div>
+<figcaption>
+轮到第 1 行的那一刻
+</figcaption>
+</figure>
 </div>
 <p>实际使用中还有两个问题要处理：</p>
 <ul>
@@ -11961,6 +12370,16 @@ RV.X            # 一条非法指令，紧跟在 j 后面</code></pre>
 <p><strong>第一步，一帧的数据量。</strong> 800×600×3 ＝ 1440000 字节。</p>
 <p><strong>第二步，刷新需要的带宽。</strong> 1440000×60 ＝ 86400000 字节每秒，即 86.4 MB/s（按 1 MB ＝ 10<sup>6</sup> 字节）。</p>
 <p><strong>第三步，考虑占比。</strong> 刷新只能用总带宽的一半，所以总带宽 ＝ 86.4÷0.5 ＝ <strong>172.8 MB/s</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="显存带宽分成两半" viewBox="0 0 720 214" style="max-width:720px;min-width:604px">
+<rect x="330" y="20" width="150" height="104" rx="8" class="bx"/><rect x="440" y="130" width="250" height="36" rx="0" class="e"/><rect x="0" y="40" width="160" height="70" rx="8" class="bl"/><rect x="190" y="130" width="250" height="36" rx="0" class="bl"/><text x="80" y="71.5" class=" m">显存</text><text x="80" y="88.5" class=" m">一幅画 1.44 MB</text><text x="405" y="68.5" class=" m">屏幕</text><text x="405" y="85.5" class=" m">800 × 600</text><path class="l bb" d="M162 75L326 75"/><path class="h bb" d="M327.5 75.0L317.8 71.3L317.8 78.7Z"/><text x="244" y="63" class="x bt m">每秒读 60 遍</text><text x="244" y="97" class="n x m">86.4 MB/s</text><text x="0" y="153" class=" s">显存总带宽 172.8 MB/s</text><text x="315" y="153" class="x m">刷新 50%：86.4</text><text x="565" y="153" class="x m">留给 CPU 写新画面</text><text x="0" y="201" class="mu s">刷新要用掉 86.4，只占一半，所以总带宽是 86.4 ÷ 0.5。</text>
+</svg>
+</div>
+<figcaption>
+显存带宽分成两半
+</figcaption>
+</figure>
 <p>另外一半带宽是留给 CPU 往显存里写新画面用的。这一步最容易错：占比是 50%，要除以 0.5，不是乘。</p>
 </div>
 <p>2020 年期末的大题也是这个算法，数字换成 1920×1080、每像素 3 字节、每秒 60 帧，结果是 1920×1080×3×60 ＝ 373248000 字节每秒，约 373 MB/s。</p>
