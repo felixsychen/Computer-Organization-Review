@@ -130,11 +130,18 @@ article h4{font-size:18.5px;margin:30px 0 6px;line-height:1.4}article .ex h4,art
 .tool .ops{margin:12px 0 6px}.tool .ops button{min-height:40px;padding:2px 14px;font-size:14.5px}.tool button:disabled{opacity:.4;cursor:default}
 /* 原题图 */
 .fgd{position:absolute;width:0;height:0;overflow:hidden}.of{margin:16px 0}.of svg{display:block;width:100%;min-width:720px;height:auto;fill:currentColor}.of-vc svg,.of-sm svg,.of-seg5 svg{min-width:0;max-width:600px}.of text,.fgd text{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700}.rd{fill:var(--red)}.of figcaption{font-size:14.5px;line-height:1.6;color:var(--mute);margin-top:8px}.of path[class^=h-]{fill:none;stroke-width:9;stroke-opacity:.5;stroke-linejoin:round;stroke-linecap:round}.h-a{stroke:light-dark(#1f6bff,#5f93ff)}.h-p{stroke:light-dark(#ff9500,#ffab2e)}.h-c{stroke:var(--red)}
-td:empty{min-width:2.8em;height:1.9em;background:linear-gradient(var(--rule),var(--rule)) no-repeat 0 50%/calc(100% - 8px) 1.7em}
+.fill td:empty{min-width:2.8em;height:1.9em;background:linear-gradient(var(--rule),var(--rule)) no-repeat 0 50%/calc(100% - 8px) 1.7em}
 .rec{margin-top:28px;font-size:15px;color:var(--mute)}
 #p-ref-sync textarea{display:block;width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,Menlo,monospace;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--soft);color:inherit;resize:vertical;word-break:break-all}.sy-b{display:flex;gap:10px;flex-wrap:wrap}.sy-b button,.sy-f{font:inherit;padding:8px 16px;min-height:44px;box-sizing:border-box;border:1px solid var(--rule);border-radius:8px;background:var(--soft);color:inherit;cursor:pointer;display:inline-flex;align-items:center}.sy-f input{position:absolute;width:1px;height:1px;opacity:0}.sy-f:focus-within{outline:2px solid;outline-offset:2px}.sy-m:empty{display:none}.sy-m.bad{color:var(--red)}
 
 #p-ref-sync textarea+.sy-b{margin-top:10px}@media(max-width:700px){.of:not(.of-vc,.of-sm,.of-seg5) figcaption::after{content:"（左右滑动看全图）"}}
+/* 讲解图 */
+.gf{margin:18px 0 20px}.gf svg{display:block;width:100%;height:auto;overflow:visible}.gf figcaption{font-size:14.5px;line-height:1.6;color:var(--mute);margin-top:8px;max-width:44em}
+.gf text{font:15px Figtree,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;fill:var(--ink)}.gf .m{text-anchor:middle}.gf .s{text-anchor:start}.gf text.e{text-anchor:end}.gf .x{font-size:13.5px}.gf .bo{font-weight:700}.gf .mu{fill:var(--mute)}.gf .gt{fill:var(--green)}.gf .rt{fill:var(--red)}.gf .bt{fill:var(--blue)}.gf .yt{fill:light-dark(#8a5a00,#ffc13d)}.gf .n{font-variant-numeric:tabular-nums;font-weight:600}
+.gf rect{fill:var(--bg);stroke:light-dark(#8d95a0,#5d6673);stroke-width:1.3}.gf rect.e{fill:var(--soft);stroke:var(--rule)}.gf rect.g{fill:light-dark(#d5f1e2,#14402f);stroke:var(--green)}.gf rect.rr{fill:light-dark(#fde0de,#4a1f1d);stroke:var(--red)}.gf rect.bl{fill:light-dark(#dce8ff,#1d3157);stroke:var(--blue)}.gf rect.y{fill:light-dark(#ffefc7,#43350f);stroke:light-dark(#b87f00,#ffc13d)}
+.gf .l{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}.gf .h{fill:var(--ink)}.gf .l.gg{stroke:var(--green)}.gf .h.gg{fill:var(--green)}.gf .l.rd2{stroke:var(--red)}.gf .h.rd2{fill:var(--red)}.gf .l.bb{stroke:var(--blue)}.gf .h.bb{fill:var(--blue)}.gf .l.am{stroke:light-dark(#b87f00,#ffc13d)}.gf .l.am2{stroke:var(--ink)}.gf .h.am{fill:light-dark(#b87f00,#ffc13d)}.gf .l.th{stroke:light-dark(#8d95a0,#6d7683);stroke-width:1.1}.gf .l.th2{stroke:light-dark(#8d95a0,#6d7683)}.gf .h.th2{fill:light-dark(#8d95a0,#6d7683)}.gf .l.tk{stroke-width:2.8}
+.m3m{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:520px}.m3m button{min-width:0;min-height:38px;padding:0;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}.m3m button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}.m3c{margin-top:18px;max-width:620px}.m3c p{margin:6px 0 0;font-size:15px}.m3r{display:flex;gap:7px;margin-top:6px}.m3g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;flex:1 1 0;min-width:0;border:1.5px solid var(--rule);border-radius:6px;padding:3px}.m3g i{grid-row:1;min-width:0;height:34px;line-height:34px;text-align:center;font-style:normal;font-weight:700;background:var(--soft);border-radius:3px}.m3g i.on{background:light-dark(#dce8ff,#1d3157);color:var(--blue);outline:1.5px solid var(--blue)}.m3g small{grid-row:2;grid-column:1;white-space:nowrap;text-align:center;font-size:12.5px;color:var(--mute)}
+.rp{border-collapse:separate;border-spacing:3px}.rp td,.rp th{min-width:38px!important;text-align:center;padding:6px 4px!important;border:0!important}.rp td{background:var(--soft);border-radius:4px;height:36px}.rp tr>th:first-child{text-align:left;min-width:48px!important;font:14px Figtree,"PingFang SC",sans-serif;color:var(--mute)}.rp td.r-h{background:light-dark(#d5f1e2,#14402f);color:var(--green);font-weight:700}.rp td.r-m{background:light-dark(#fde0de,#4a1f1d);color:var(--red);font-weight:700}.rp td.r-o,.rp td:empty{background:none}.tool h5{margin:16px 0 4px;font-size:15.5px}
 </style></head><body>
 <a class="skip" href="#home" id="skip">跳到正文</a>
 <header class="top"><button type="button" id="menu" aria-expanded="false" aria-controls="side">目录</button><a class="logo" href="#home">计组复习</a><nav aria-label="主导航"><a href="#home" data-m="home">首页</a><a href="#big-1" data-m="learn">学</a><a href="#drill" data-m="drill">练</a><a href="#ref-exam" data-m="ref">查</a></nav><button type="button" id="sb">搜索<kbd>/</kbd></button></header>
@@ -4337,7 +4344,7 @@ addi x10, x10, -273     # x10 = 0x12346000 - 273 = 0x12345EEF</code></pre>
 </figcaption>
 </figure>
 <p>请完成控制信号表：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>指令</th>
@@ -5926,7 +5933,7 @@ I6: SW  R9, 16(R2)</code></pre>
 <p>请给出下面两种情况时，每个段间寄存器的 stall 和 bubble 信号值，写成“stall/bubble”。例子：IF 段访存未完成，EX 段未跳转，MEM 段不访存。</p>
 <p>a）IF 和 MEM 段访存均未完成，EX 段发生跳转</p>
 <p>b）IF 段访存完成，EX 段发生跳转，MEM 段发生异常</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>stall/bubble</th>
@@ -6501,6 +6508,16 @@ for (j = 0; j &lt; N; j++)
 <h4>定义</h4>
 <p><strong>Cache</strong>（高速缓冲存储器，简称缓存）是放在 CPU 和主存之间的一个小存储器，用速度快的 SRAM 做成，里面存着主存中最近被频繁访问的那部分内容的副本。<span class="cite">（32 p25）</span></p>
 <p>CPU 要读某个地址时，先看 Cache 里有没有。有，直接从 Cache 拿，一两个周期就拿到。没有，才去主存取，同时把取来的内容在 Cache 里存一份，下次就快了。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="一次读的两种结局。缺失时搬回来的是一整块，不只是你要的那几个字节" viewBox="0 0 700 270" style="max-width:700px;min-width:588px">
+<rect x="0" y="40" width="90" height="64" rx="4" class="bx"/><rect x="600" y="40" width="100" height="64" rx="4" class="e"/><rect x="0" y="165" width="90" height="64" rx="4" class="bx"/><rect x="600" y="165" width="100" height="64" rx="4" class="bx"/><rect x="270" y="40" width="130" height="64" rx="4" class="g"/><rect x="270" y="165" width="130" height="64" rx="4" class="rr"/><text x="45" y="77" class="bo m">CPU</text><text x="335" y="68.5" class=" m">Cache</text><text x="335" y="85.5" class=" m">里有</text><text x="650" y="77" class="mu m">主存</text><path class="l gg" d="M92 58L266 58"/><path class="h gg" d="M267.5 58.0L257.8 54.3L257.8 61.7Z"/><text x="180" y="49" class=" m">① 我要地址 4</text><path class="l gg" d="M266 88L92 88"/><path class="h gg" d="M90.5 88.0L100.2 91.7L100.2 84.3Z"/><text x="180" y="108" class=" m">② 直接给你</text><text x="45" y="202" class="bo m">CPU</text><text x="335" y="193.5" class=" m">Cache</text><text x="335" y="210.5" class=" m">里没有</text><text x="650" y="202" class=" m">主存</text><path class="l rd2" d="M92 183L266 183"/><path class="h rd2" d="M267.5 183.0L257.8 179.3L257.8 186.7Z"/><text x="180" y="174" class=" m">① 我要地址 100</text><path class="l rd2" d="M266 213L92 213"/><path class="h rd2" d="M90.5 213.0L100.2 216.7L100.2 209.3Z"/><text x="180" y="233" class=" m">④ 再把要的给 CPU</text><path class="l rd2" d="M402 183L596 183"/><path class="h rd2" d="M597.5 183.0L587.8 179.3L587.8 186.7Z"/><text x="500" y="174" class=" m">② 去主存要</text><path class="l rd2" d="M596 213L402 213"/><path class="h rd2" d="M400.5 213.0L410.2 216.7L410.2 209.3Z"/><text x="500" y="233" class=" m">③ 搬来一整块，存下</text><text x="0" y="23" class="bo gt s">命中：1 到 4 个周期</text><text x="0" y="148" class="bo rt s">缺失：十几到几十个周期</text>
+</svg>
+</div>
+<figcaption>
+一次读的两种结局。缺失时搬回来的是一整块，不只是你要的那几个字节
+</figcaption>
+</figure>
 <p>上一章讲的局部性原理保证了这个办法有效：程序短时间内反复访问的就是那么一小片，所以大多数时候都能在 Cache 里找到。</p>
 <h4>两个特点</h4>
 <ul>
@@ -6535,6 +6552,16 @@ for (j = 0; j &lt; N; j++)
 <div class="ex"><h4>跟着算一遍：2019 期末填空、2023 作业</h4><p>某计算机的内存系统中，Cache 命中时访问时间为 20 ns，缺失时访问时间为 100 ns。CPU 执行一段程序共访问内存 5000 次，其中缺失 450 次。求命中率和平均访问时间。</p>
 <p>命中率 ＝ (5000−450)÷5000 ＝ 4550÷5000 ＝ <strong>91%</strong>。缺失率 9%。</p>
 <p>平均访问时间 ＝ 0.91×20 ＋ 0.09×100 ＝ 18.2＋9 ＝ <strong>27.2 ns</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="缺失只占 9% 的次数，却花掉了三分之一的时间" viewBox="0 0 700 178" style="max-width:700px;min-width:588px">
+<rect x="110" y="24" width="509.6" height="42" rx="4" class="g"/><rect x="619.6" y="24" width="50.4" height="42" rx="4" class="rr"/><rect x="110" y="97" width="374.706" height="42" rx="4" class="g"/><rect x="484.706" y="97" width="185.294" height="42" rx="4" class="rr"/><text x="0" y="50" class=" s">100 次访问</text><text x="364.8" y="50" class=" m">命中 91 次</text><text x="644.8" y="50" class=" m">9 次</text><text x="0" y="123" class=" s">花的时间</text><text x="297.353" y="123" class=" m">91 × 20 ＝ 1820 ns</text><text x="577.353" y="123" class=" m">9 × 100 ＝ 900 ns</text><path class="l th" d="M619.6 68L484.706 95"/><path class="l th" d="M670 68L670 95"/><text x="110" y="168" class=" s">合计 2720 ns，平均每次 27.2 ns</text>
+</svg>
+</div>
+<figcaption>
+缺失只占 9% 的次数，却花掉了三分之一的时间
+</figcaption>
+</figure>
 <p>也可以按总时间算：(4550×20＋450×100)÷5000 ＝ 136000÷5000 ＝ 27.2 ns。这是 2023 年作业参考答案的写法。</p>
 </div>
 <h4>另一种写法，别混</h4>
@@ -6593,6 +6620,16 @@ for (j = 0; j &lt; N; j++)
 <p>假设 Cache 有 8 行。直接映射的规则是：</p>
 <p><strong>行号 ＝ 块号 ÷ Cache 行数 的余数</strong></p>
 <p>第 0 块放第 0 行，第 1 块放第 1 行……第 7 块放第 7 行，第 8 块又回到第 0 行，第 9 块放第 1 行。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="把主存的块按 8 个一排摆好，同一列的块都归 Cache 的同一行" viewBox="0 0 700 330" style="max-width:700px;min-width:588px">
+<rect x="130" y="27" width="66" height="36" rx="0" class="bx"/><rect x="262" y="27" width="66" height="36" rx="0" class="bx"/><rect x="328" y="27" width="66" height="36" rx="0" class="bx"/><rect x="394" y="27" width="66" height="36" rx="0" class="bx"/><rect x="460" y="27" width="66" height="36" rx="0" class="bx"/><rect x="526" y="27" width="66" height="36" rx="0" class="bx"/><rect x="592" y="27" width="66" height="36" rx="0" class="bx"/><rect x="130" y="140" width="66" height="36" rx="0" class="e"/><rect x="262" y="140" width="66" height="36" rx="0" class="e"/><rect x="328" y="140" width="66" height="36" rx="0" class="e"/><rect x="394" y="140" width="66" height="36" rx="0" class="e"/><rect x="460" y="140" width="66" height="36" rx="0" class="e"/><rect x="526" y="140" width="66" height="36" rx="0" class="e"/><rect x="592" y="140" width="66" height="36" rx="0" class="e"/><rect x="130" y="180" width="66" height="36" rx="0" class="e"/><rect x="262" y="180" width="66" height="36" rx="0" class="e"/><rect x="328" y="180" width="66" height="36" rx="0" class="e"/><rect x="394" y="180" width="66" height="36" rx="0" class="e"/><rect x="460" y="180" width="66" height="36" rx="0" class="e"/><rect x="526" y="180" width="66" height="36" rx="0" class="e"/><rect x="592" y="180" width="66" height="36" rx="0" class="e"/><rect x="130" y="220" width="66" height="36" rx="0" class="e"/><rect x="262" y="220" width="66" height="36" rx="0" class="e"/><rect x="328" y="220" width="66" height="36" rx="0" class="e"/><rect x="394" y="220" width="66" height="36" rx="0" class="e"/><rect x="460" y="220" width="66" height="36" rx="0" class="e"/><rect x="526" y="220" width="66" height="36" rx="0" class="e"/><rect x="592" y="220" width="66" height="36" rx="0" class="e"/><rect x="130" y="260" width="66" height="36" rx="0" class="e"/><rect x="262" y="260" width="66" height="36" rx="0" class="e"/><rect x="328" y="260" width="66" height="36" rx="0" class="e"/><rect x="394" y="260" width="66" height="36" rx="0" class="e"/><rect x="460" y="260" width="66" height="36" rx="0" class="e"/><rect x="526" y="260" width="66" height="36" rx="0" class="e"/><rect x="592" y="260" width="66" height="36" rx="0" class="e"/><rect x="196" y="27" width="66" height="36" rx="0" class="bl"/><rect x="196" y="140" width="66" height="36" rx="0" class="bl"/><rect x="196" y="180" width="66" height="36" rx="0" class="bl"/><rect x="196" y="220" width="66" height="36" rx="0" class="bl"/><rect x="196" y="260" width="66" height="36" rx="0" class="bl"/><text x="0" y="50" class="bo s">Cache</text><text x="163" y="19" class="mu m">第 0 行</text><text x="229" y="19" class="mu m">第 1 行</text><text x="295" y="19" class="mu m">第 2 行</text><text x="361" y="19" class="mu m">第 3 行</text><text x="427" y="19" class="mu m">第 4 行</text><text x="493" y="19" class="mu m">第 5 行</text><text x="559" y="19" class="mu m">第 6 行</text><text x="625" y="19" class="mu m">第 7 行</text><text x="229" y="50" class="n m">？</text><text x="0" y="105" class="bo s">主存的块</text><text x="0" y="125" class="mu x s">（按 8 个一排）</text><text x="163" y="163" class="n m">0</text><text x="229" y="163" class="n m">1</text><text x="295" y="163" class="n m">2</text><text x="361" y="163" class="n m">3</text><text x="427" y="163" class="n m">4</text><text x="493" y="163" class="n m">5</text><text x="559" y="163" class="n m">6</text><text x="625" y="163" class="n m">7</text><text x="0" y="163" class=" s">tag ＝ 0</text><text x="163" y="203" class="n m">8</text><text x="229" y="203" class="n m">9</text><text x="295" y="203" class="n m">10</text><text x="361" y="203" class="n m">11</text><text x="427" y="203" class="n m">12</text><text x="493" y="203" class="n m">13</text><text x="559" y="203" class="n m">14</text><text x="625" y="203" class="n m">15</text><text x="0" y="203" class=" s">tag ＝ 1</text><text x="163" y="243" class="n m">16</text><text x="229" y="243" class="n m">17</text><text x="295" y="243" class="n m">18</text><text x="361" y="243" class="n m">19</text><text x="427" y="243" class="n m">20</text><text x="493" y="243" class="n m">21</text><text x="559" y="243" class="n m">22</text><text x="625" y="243" class="n m">23</text><text x="0" y="243" class=" s">tag ＝ 2</text><text x="163" y="283" class="n m">24</text><text x="229" y="283" class="n m">25</text><text x="295" y="283" class="n m">26</text><text x="361" y="283" class="n m">27</text><text x="427" y="283" class="n m">28</text><text x="493" y="283" class="n m">29</text><text x="559" y="283" class="n m">30</text><text x="625" y="283" class="n m">31</text><text x="0" y="283" class=" s">tag ＝ 3</text><path class="l bb" d="M229 138L229 67"/><path class="h bb" d="M229.0 65.5L225.3 75.2L232.7 75.2Z"/><text x="272" y="105" class="bt s">第 1、9、17、25 块都只能放第 1 行</text><text x="0" y="323" class="mu s">列号 ＝ 块号 ÷ 8 的余数 ＝ 行号；排号 ＝ 块号 ÷ 8 的商 ＝ tag</text>
+</svg>
+</div>
+<figcaption>
+把主存的块按 8 个一排摆好，同一列的块都归 Cache 的同一行
+</figcaption>
+</figure>
 <p>行数也是 2 的幂，8 ＝ 2<sup>3</sup>，所以这个余数就是块号的<strong>最低 3 位</strong>。这几位叫<strong>索引</strong>（index）。</p>
 <h4>第三步：怎么知道那一行里放的是谁</h4>
 <p>第 0 块、第 8 块、第 16 块……都对应第 0 行。现在第 0 行里有内容，它是其中哪一块的？</p>
@@ -6632,6 +6669,16 @@ for (j = 0; j &lt; N; j++)
 <li>两个条件都满足就是命中，再用 offset 从这一行的数据里挑出要的字节；</li>
 <li>否则是缺失：去主存把这一整块取来，放进这一行（原来的内容被覆盖），把 tag 改成新的，有效位置 1。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="读地址 148 的全过程。Cache 有 8 行，每块 16 字节，里面已经装了第 8、9、2 块" viewBox="0 0 720 400" style="max-width:720px;min-width:604px">
+<rect x="290" y="18" width="40" height="36" rx="0" class="e"/><rect x="330" y="18" width="40" height="36" rx="0" class="e"/><rect x="370" y="18" width="40" height="36" rx="0" class="e"/><rect x="410" y="18" width="40" height="36" rx="0" class="e"/><rect x="120" y="128" width="50" height="27" rx="0" class="bx"/><rect x="170" y="128" width="60" height="27" rx="0" class="bx"/><rect x="230" y="128" width="200" height="27" rx="0" class="bx"/><rect x="120" y="182" width="50" height="27" rx="0" class="bx"/><rect x="170" y="182" width="60" height="27" rx="0" class="bx"/><rect x="230" y="182" width="200" height="27" rx="0" class="bx"/><rect x="120" y="209" width="50" height="27" rx="0" class="e"/><rect x="170" y="209" width="60" height="27" rx="0" class="e"/><rect x="230" y="209" width="200" height="27" rx="0" class="e"/><rect x="120" y="236" width="50" height="27" rx="0" class="e"/><rect x="170" y="236" width="60" height="27" rx="0" class="e"/><rect x="230" y="236" width="200" height="27" rx="0" class="e"/><rect x="120" y="263" width="50" height="27" rx="0" class="e"/><rect x="170" y="263" width="60" height="27" rx="0" class="e"/><rect x="230" y="263" width="200" height="27" rx="0" class="e"/><rect x="120" y="290" width="50" height="27" rx="0" class="e"/><rect x="170" y="290" width="60" height="27" rx="0" class="e"/><rect x="230" y="290" width="200" height="27" rx="0" class="e"/><rect x="120" y="317" width="50" height="27" rx="0" class="e"/><rect x="170" y="317" width="60" height="27" rx="0" class="e"/><rect x="230" y="317" width="200" height="27" rx="0" class="e"/><rect x="130" y="18" width="40" height="36" rx="0" class="y"/><rect x="170" y="18" width="40" height="36" rx="0" class="bl"/><rect x="210" y="18" width="40" height="36" rx="0" class="bl"/><rect x="250" y="18" width="40" height="36" rx="0" class="bl"/><rect x="120" y="155" width="50" height="27" rx="0" class="bl"/><rect x="170" y="155" width="60" height="27" rx="0" class="y"/><rect x="230" y="155" width="200" height="27" rx="0" class="bl"/><rect x="480" y="184" width="160" height="64" rx="8" class="g"/><rect x="480" y="290" width="160" height="44" rx="8" class="g"/><text x="0" y="40" class="bo s">地址 148</text><text x="150" y="41" class="n m">1</text><text x="190" y="41" class="n m">0</text><text x="230" y="41" class="n m">0</text><text x="270" y="41" class="n m">1</text><text x="310" y="41" class="n m">0</text><text x="350" y="41" class="n m">1</text><text x="390" y="41" class="n m">0</text><text x="430" y="41" class="n m">0</text><text x="150" y="75" class="yt m">tag ＝ 1</text><text x="235" y="75" class="bt m">index ＝ 1</text><text x="370" y="75" class="mu m">offset ＝ 4</text><text x="95" y="120" class="mu m">行</text><text x="145" y="120" class="mu m">有效</text><text x="200" y="120" class="mu m">tag</text><text x="330" y="120" class="mu m">数据（16 字节一块）</text><text x="95" y="146.5" class="n m">0</text><text x="145" y="146.5" class="n m">1</text><text x="200" y="146.5" class="n m">1</text><text x="330" y="146.5" class=" m">第 8 块：128–143</text><text x="95" y="173.5" class="n m">1</text><text x="145" y="173.5" class="n m">1</text><text x="200" y="173.5" class="n m">1</text><text x="330" y="173.5" class=" m">第 9 块：144–159</text><text x="95" y="200.5" class="n m">2</text><text x="145" y="200.5" class="n m">1</text><text x="200" y="200.5" class="n m">0</text><text x="330" y="200.5" class=" m">第 2 块：32–47</text><text x="95" y="227.5" class="n m">3</text><text x="145" y="227.5" class="n m">0</text><text x="95" y="254.5" class="n m">4</text><text x="145" y="254.5" class="n m">0</text><text x="95" y="281.5" class="n m">5</text><text x="145" y="281.5" class="n m">0</text><text x="95" y="308.5" class="n m">6</text><text x="145" y="308.5" class="n m">0</text><text x="95" y="335.5" class="n m">7</text><text x="145" y="335.5" class="n m">0</text><path class="l bb" d="M235 80L235 92L30 92L30 168.5L82 168.5"/><path class="h bb" d="M83.5 168.5L73.8 164.8L73.8 172.2Z"/><text x="0" y="210.5" class="x bt s">① 用 index</text><text x="0" y="225.5" class="x bt s">选出第 1 行</text><path class="l am" d="M150 80L150 102L560 102L560 180"/><path class="h am" d="M560.0 181.5L563.7 171.8L556.3 171.8Z"/><text x="560" y="212.5" class=" m">② tag 相等？</text><text x="560" y="229.5" class=" m">1 ＝ 1，是</text><path class="l th" d="M200 180L200 184"/><path class="l am" d="M432 168.5L456 168.5L456 216L478 216"/><path class="h am" d="M479.5 216.0L469.8 212.3L469.8 219.7Z"/><path class="l gg" d="M560 250L560 288"/><path class="h gg" d="M560.0 289.5L563.7 279.8L556.3 279.8Z"/><text x="560" y="317" class="x m">③ 有效且相等：命中</text><path class="l gg" d="M560 336L560 362"/><path class="h gg" d="M560.0 363.5L563.7 353.8L556.3 353.8Z"/><text x="560" y="385" class="x m">④ 用 offset 取出第 4 个字节，交给 CPU</text>
+</svg>
+</div>
+<figcaption>
+读地址 148 的全过程。Cache 有 8 行，每块 16 字节，里面已经装了第 8、9、2 块
+</figcaption>
+</figure>
 
 <div class="ex"><h4>跟着算一遍：课件的硬件图<span class="cite">（32 p34）</span></h4><p>主存 4 GB，Cache 的数据容量 4 KB，块大小 4 字节，直接映射。tag、index、offset 各几位？</p>
 <p>主存 4 GB ＝ 2<sup>32</sup> 字节，所以地址是 32 位。</p>
@@ -6747,6 +6794,16 @@ for (j = 0; j &lt; N; j++)
 </tr>
 </tbody>
 </table></div>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="同样的 9 次访问，画成每一行的变化" viewBox="0 0 682 246" style="max-width:682px;min-width:572px">
+<rect x="152" y="48" width="66" height="38" rx="0" class="bx"/><rect x="218" y="48" width="66" height="38" rx="0" class="bx"/><rect x="416" y="48" width="66" height="38" rx="0" class="bx"/><rect x="482" y="48" width="66" height="38" rx="0" class="bx"/><rect x="614" y="48" width="66" height="38" rx="0" class="bx"/><rect x="86" y="86" width="66" height="38" rx="0" class="e"/><rect x="218" y="86" width="66" height="38" rx="0" class="bx"/><rect x="284" y="86" width="66" height="38" rx="0" class="bx"/><rect x="350" y="86" width="66" height="38" rx="0" class="bx"/><rect x="416" y="86" width="66" height="38" rx="0" class="bx"/><rect x="482" y="86" width="66" height="38" rx="0" class="bx"/><rect x="548" y="86" width="66" height="38" rx="0" class="bx"/><rect x="86" y="124" width="66" height="38" rx="0" class="e"/><rect x="152" y="124" width="66" height="38" rx="0" class="e"/><rect x="284" y="124" width="66" height="38" rx="0" class="bx"/><rect x="350" y="124" width="66" height="38" rx="0" class="bx"/><rect x="548" y="124" width="66" height="38" rx="0" class="bx"/><rect x="614" y="124" width="66" height="38" rx="0" class="bx"/><rect x="86" y="162" width="66" height="38" rx="0" class="e"/><rect x="152" y="162" width="66" height="38" rx="0" class="e"/><rect x="218" y="162" width="66" height="38" rx="0" class="e"/><rect x="284" y="162" width="66" height="38" rx="0" class="e"/><rect x="350" y="162" width="66" height="38" rx="0" class="e"/><rect x="416" y="162" width="66" height="38" rx="0" class="e"/><rect x="482" y="162" width="66" height="38" rx="0" class="e"/><rect x="548" y="162" width="66" height="38" rx="0" class="e"/><rect x="614" y="162" width="66" height="38" rx="0" class="e"/><rect x="86" y="48" width="66" height="38" rx="0" class="rr"/><rect x="284" y="48" width="66" height="38" rx="0" class="g"/><rect x="350" y="48" width="66" height="38" rx="0" class="g"/><rect x="548" y="48" width="66" height="38" rx="0" class="rr"/><rect x="152" y="86" width="66" height="38" rx="0" class="rr"/><rect x="614" y="86" width="66" height="38" rx="0" class="rr"/><rect x="218" y="124" width="66" height="38" rx="0" class="rr"/><rect x="416" y="124" width="66" height="38" rx="0" class="g"/><rect x="482" y="124" width="66" height="38" rx="0" class="g"/><text x="119" y="17" class="n bo m">0</text><text x="119" y="37" class="mu x m">块 0</text><text x="185" y="17" class="n bo m">16</text><text x="185" y="37" class="mu x m">块 1</text><text x="251" y="17" class="n bo m">32</text><text x="251" y="37" class="mu x m">块 2</text><text x="317" y="17" class="n bo m">4</text><text x="317" y="37" class="mu x m">块 0</text><text x="383" y="17" class="n bo m">8</text><text x="383" y="37" class="mu x m">块 0</text><text x="449" y="17" class="n bo m">36</text><text x="449" y="37" class="mu x m">块 2</text><text x="515" y="17" class="n bo m">32</text><text x="515" y="37" class="mu x m">块 2</text><text x="581" y="17" class="n bo m">128</text><text x="581" y="37" class="mu x m">块 8</text><text x="647" y="17" class="n bo m">148</text><text x="647" y="37" class="mu x m">块 9</text><text x="0" y="17" class=" s">读地址</text><text x="0" y="37" class="mu x s">第几块</text><text x="0" y="72" class=" s">第 0 行</text><text x="119" y="72" class="n m">0</text><text x="185" y="72" class="n m">0</text><text x="251" y="72" class="n m">0</text><text x="317" y="72" class="n m">0</text><text x="383" y="72" class="n m">0</text><text x="449" y="72" class="n m">0</text><text x="515" y="72" class="n m">0</text><text x="581" y="72" class="n m">8</text><text x="647" y="72" class="n m">8</text><text x="0" y="110" class=" s">第 1 行</text><text x="185" y="110" class="n m">1</text><text x="251" y="110" class="n m">1</text><text x="317" y="110" class="n m">1</text><text x="383" y="110" class="n m">1</text><text x="449" y="110" class="n m">1</text><text x="515" y="110" class="n m">1</text><text x="581" y="110" class="n m">1</text><text x="647" y="110" class="n m">9</text><text x="0" y="148" class=" s">第 2 行</text><text x="251" y="148" class="n m">2</text><text x="317" y="148" class="n m">2</text><text x="383" y="148" class="n m">2</text><text x="449" y="148" class="n m">2</text><text x="515" y="148" class="n m">2</text><text x="581" y="148" class="n m">2</text><text x="647" y="148" class="n m">2</text><text x="0" y="186" class=" s">3 到 7 行</text><text x="0" y="231" class="mu s">格子里写的是这一行装着第几块。红色：缺失，刚装入；绿色：命中。</text>
+</svg>
+</div>
+<figcaption>
+同样的 9 次访问，画成每一行的变化
+</figcaption>
+</figure>
 <p>9 次访问命中 4 次，命中率 4÷9 ≈ 44%（课件写作 45%）。</p>
 <p>几处值得看：</p>
 <ul>
@@ -6786,6 +6843,16 @@ for (j = 0; j &lt; N; j++)
 <p>tag 就是完整的块号。</p>
 <h4>怎么找</h4>
 <p>不知道要找的块在哪一行，只能把地址的 tag 和<strong>每一行</strong>存的 tag 都比一遍。为了快，硬件上给每一行配一个比较器，所有行同时比。哪一行有效位为 1 且 tag 相等，就是命中那一行。这种“按内容找”的方式，就是上一章提到的关联访问。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="一个 4 行的全相联 Cache，每块 16 字节。地址的 tag 同时和 4 行比较" viewBox="0 0 700 250" style="max-width:700px;min-width:588px">
+<rect x="220" y="3" width="90" height="34" rx="0" class="e"/><rect x="90" y="76" width="80" height="34" rx="0" class="bx"/><rect x="170" y="76" width="130" height="34" rx="0" class="bx"/><rect x="90" y="118" width="80" height="34" rx="0" class="bx"/><rect x="170" y="118" width="130" height="34" rx="0" class="bx"/><rect x="90" y="202" width="80" height="34" rx="0" class="bx"/><rect x="170" y="202" width="130" height="34" rx="0" class="bx"/><rect x="100" y="3" width="120" height="34" rx="0" class="y"/><rect x="380" y="76" width="50" height="34" rx="17" class="rr"/><rect x="380" y="118" width="50" height="34" rx="17" class="rr"/><rect x="90" y="160" width="80" height="34" rx="0" class="y"/><rect x="170" y="160" width="130" height="34" rx="0" class="g"/><rect x="380" y="160" width="50" height="34" rx="17" class="g"/><rect x="380" y="202" width="50" height="34" rx="17" class="rr"/><text x="0" y="25" class="bo s">地址 148</text><text x="160" y="25" class=" m">tag ＝ 9</text><text x="265" y="25" class="x m">offset ＝ 4</text><text x="330" y="25" class="mu s">没有 index，不知道在哪一行，只好全部比一遍</text><path class="l am" d="M160 39L160 58L450 58L450 214"/><text x="0" y="98" class=" s">第 0 行</text><text x="130" y="98" class="n m">tag 0</text><text x="235" y="98" class=" m">第 0 块</text><path class="l th2" d="M302 93L376 93"/><path class="h th2" d="M377.5 93.0L367.8 89.3L367.8 96.7Z"/><text x="405" y="98" class="bo m">≠</text><path class="l am" d="M450 93L434 93"/><path class="h am" d="M432.5 93.0L442.2 96.7L442.2 89.3Z"/><text x="470" y="98" class="mu s">不是</text><text x="0" y="140" class=" s">第 1 行</text><text x="130" y="140" class="n m">tag 2</text><text x="235" y="140" class=" m">第 2 块</text><path class="l th2" d="M302 135L376 135"/><path class="h th2" d="M377.5 135.0L367.8 131.3L367.8 138.7Z"/><text x="405" y="140" class="bo m">≠</text><path class="l am" d="M450 135L434 135"/><path class="h am" d="M432.5 135.0L442.2 138.7L442.2 131.3Z"/><text x="470" y="140" class="mu s">不是</text><text x="0" y="182" class=" s">第 2 行</text><text x="130" y="182" class="n m">tag 9</text><text x="235" y="182" class=" m">第 9 块</text><path class="l th2" d="M302 177L376 177"/><path class="h th2" d="M377.5 177.0L367.8 173.3L367.8 180.7Z"/><text x="405" y="182" class="bo m">＝</text><path class="l am" d="M450 177L434 177"/><path class="h am" d="M432.5 177.0L442.2 180.7L442.2 173.3Z"/><text x="470" y="182" class="gt bo s">命中，就是这一行</text><text x="0" y="224" class=" s">第 3 行</text><text x="130" y="224" class="n m">tag 8</text><text x="235" y="224" class=" m">第 8 块</text><path class="l th2" d="M302 219L376 219"/><path class="h th2" d="M377.5 219.0L367.8 215.3L367.8 222.7Z"/><text x="405" y="224" class="bo m">≠</text><path class="l am" d="M450 219L434 219"/><path class="h am" d="M432.5 219.0L442.2 222.7L442.2 215.3Z"/><text x="470" y="224" class="mu s">不是</text>
+</svg>
+</div>
+<figcaption>
+一个 4 行的全相联 Cache，每块 16 字节。地址的 tag 同时和 4 行比较
+</figcaption>
+</figure>
 
 <div class="ex"><h4>跟着算一遍：课件的例子<span class="cite">（32 p31）</span></h4><p>主存 4 GB，Cache 4 KB，块大小 4 字节，全相联。tag 多少位？</p>
 <p>offset 2 位，没有 index，tag ＝ 32−2 ＝ <strong>30 位</strong>。</p>
@@ -6830,6 +6897,16 @@ for (j = 0; j &lt; N; j++)
 <li>有一行有效且 tag 相等，就是命中；</li>
 <li>都不相等就是缺失。这时如果组里有空行，把新块放进空行；如果 n 行都满了，要选一行换出去，怎么选下一页讲。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="2 路组相联，4 组，每块 16 字节。先选组，再同时比两路" viewBox="0 0 720 300" style="max-width:720px;min-width:604px">
+<rect x="252" y="13" width="38" height="34" rx="0" class="e"/><rect x="290" y="13" width="38" height="34" rx="0" class="e"/><rect x="328" y="13" width="38" height="34" rx="0" class="e"/><rect x="366" y="13" width="38" height="34" rx="0" class="e"/><rect x="100" y="160" width="80" height="34" rx="0" class="bx"/><rect x="180" y="160" width="120" height="34" rx="0" class="bx"/><rect x="320" y="160" width="80" height="34" rx="0" class="bx"/><rect x="400" y="160" width="120" height="34" rx="0" class="bx"/><rect x="100" y="194" width="80" height="34" rx="0" class="bx"/><rect x="180" y="194" width="120" height="34" rx="0" class="bx"/><rect x="320" y="194" width="80" height="34" rx="0" class="e"/><rect x="400" y="194" width="120" height="34" rx="0" class="e"/><rect x="100" y="228" width="80" height="34" rx="0" class="e"/><rect x="180" y="228" width="120" height="34" rx="0" class="e"/><rect x="320" y="228" width="80" height="34" rx="0" class="e"/><rect x="400" y="228" width="120" height="34" rx="0" class="e"/><rect x="100" y="13" width="38" height="34" rx="0" class="y"/><rect x="138" y="13" width="38" height="34" rx="0" class="y"/><rect x="176" y="13" width="38" height="34" rx="0" class="bl"/><rect x="214" y="13" width="38" height="34" rx="0" class="bl"/><rect x="100" y="126" width="80" height="34" rx="0" class="y"/><rect x="180" y="126" width="120" height="34" rx="0" class="bl"/><rect x="320" y="126" width="80" height="34" rx="0" class="y"/><rect x="400" y="126" width="120" height="34" rx="0" class="bl"/><rect x="560" y="110" width="150" height="34" rx="17" class="rr"/><rect x="560" y="152" width="150" height="34" rx="17" class="g"/><text x="0" y="35" class="bo s">地址 128</text><text x="119" y="35" class="n m">1</text><text x="157" y="35" class="n m">0</text><text x="195" y="35" class="n m">0</text><text x="233" y="35" class="n m">0</text><text x="271" y="35" class="n m">0</text><text x="309" y="35" class="n m">0</text><text x="347" y="35" class="n m">0</text><text x="385" y="35" class="n m">0</text><text x="138" y="67" class="yt m">tag ＝ 2</text><text x="214" y="67" class="bt m">组号 ＝ 0</text><text x="328" y="67" class="mu m">offset ＝ 0</text><text x="200" y="117" class="mu m">第 0 路</text><text x="420" y="117" class="mu m">第 1 路</text><text x="30" y="148" class=" s">第 0 组</text><text x="140" y="148" class="n m">tag 0</text><text x="240" y="148" class=" m">第 0 块</text><text x="360" y="148" class="n m">tag 2</text><text x="460" y="148" class=" m">第 8 块</text><text x="30" y="182" class=" s">第 1 组</text><text x="140" y="182" class="n m">tag 0</text><text x="240" y="182" class=" m">第 1 块</text><text x="360" y="182" class="n m">tag 2</text><text x="460" y="182" class=" m">第 9 块</text><text x="30" y="216" class=" s">第 2 组</text><text x="140" y="216" class="n m">tag 0</text><text x="240" y="216" class=" m">第 2 块</text><text x="460" y="216" class="mu m">空</text><text x="30" y="250" class=" s">第 3 组</text><text x="240" y="250" class="mu m">空</text><text x="460" y="250" class="mu m">空</text><path class="l bb" d="M214 72L214 90L14 90L14 143L26 143"/><path class="h bb" d="M27.5 143.0L17.8 139.3L17.8 146.7Z"/><text x="635" y="132" class="x m">第 0 路：2 ≠ 0</text><text x="635" y="174" class="x m">第 1 路：2 ＝ 2</text><path class="l th2" d="M524 143L540 143L540 127L556 127"/><path class="h th2" d="M557.5 127.0L547.8 123.3L547.8 130.7Z"/><path class="l th2" d="M524 143L540 143L540 169L556 169"/><path class="h th2" d="M557.5 169.0L547.8 165.3L547.8 172.7Z"/><path class="l gg" d="M635 188L635 214"/><path class="h gg" d="M635.0 215.5L638.7 205.8L631.3 205.8Z"/><text x="635" y="235" class="gt bo m">命中，取第 8 块</text><text x="0" y="289" class="mu s">只比第 0 组里的两个 tag，别的组完全不看。</text>
+</svg>
+</div>
+<figcaption>
+2 路组相联，4 组，每块 16 字节。先选组，再同时比两路
+</figcaption>
+</figure>
 
 <div class="ex"><h4>跟着算一遍：一个完整的切分例子</h4><p>32 位地址，Cache 数据容量 8 KB，块大小 64 字节，4 路组相联。问三段各几位，并切分地址 0x12345678。</p>
 <p><strong>位数</strong></p>
@@ -6842,6 +6919,16 @@ for (j = 0; j &lt; N; j++)
 <p><strong>切地址</strong></p>
 <p>0x12345678 展开成二进制：</p>
 <p><code>0001 0010 0011 0100 0101 0110 0111 1000</code></p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="上面是切法，下面是十六进制数字的边界，两者对不齐" viewBox="0 0 740 108" style="max-width:740px;min-width:621px">
+<rect x="598" y="38" width="23" height="34" rx="0" class="e"/><rect x="621" y="38" width="23" height="34" rx="0" class="e"/><rect x="644" y="38" width="23" height="34" rx="0" class="e"/><rect x="667" y="38" width="23" height="34" rx="0" class="e"/><rect x="690" y="38" width="23" height="34" rx="0" class="e"/><rect x="713" y="38" width="23" height="34" rx="0" class="e"/><rect x="0" y="38" width="23" height="34" rx="0" class="y"/><rect x="23" y="38" width="23" height="34" rx="0" class="y"/><rect x="46" y="38" width="23" height="34" rx="0" class="y"/><rect x="69" y="38" width="23" height="34" rx="0" class="y"/><rect x="92" y="38" width="23" height="34" rx="0" class="y"/><rect x="115" y="38" width="23" height="34" rx="0" class="y"/><rect x="138" y="38" width="23" height="34" rx="0" class="y"/><rect x="161" y="38" width="23" height="34" rx="0" class="y"/><rect x="184" y="38" width="23" height="34" rx="0" class="y"/><rect x="207" y="38" width="23" height="34" rx="0" class="y"/><rect x="230" y="38" width="23" height="34" rx="0" class="y"/><rect x="253" y="38" width="23" height="34" rx="0" class="y"/><rect x="276" y="38" width="23" height="34" rx="0" class="y"/><rect x="299" y="38" width="23" height="34" rx="0" class="y"/><rect x="322" y="38" width="23" height="34" rx="0" class="y"/><rect x="345" y="38" width="23" height="34" rx="0" class="y"/><rect x="368" y="38" width="23" height="34" rx="0" class="y"/><rect x="391" y="38" width="23" height="34" rx="0" class="y"/><rect x="414" y="38" width="23" height="34" rx="0" class="y"/><rect x="437" y="38" width="23" height="34" rx="0" class="y"/><rect x="460" y="38" width="23" height="34" rx="0" class="y"/><rect x="483" y="38" width="23" height="34" rx="0" class="bl"/><rect x="506" y="38" width="23" height="34" rx="0" class="bl"/><rect x="529" y="38" width="23" height="34" rx="0" class="bl"/><rect x="552" y="38" width="23" height="34" rx="0" class="bl"/><rect x="575" y="38" width="23" height="34" rx="0" class="bl"/><text x="11.5" y="60" class="n m">0</text><text x="34.5" y="60" class="n m">0</text><text x="57.5" y="60" class="n m">0</text><text x="80.5" y="60" class="n m">1</text><text x="103.5" y="60" class="n m">0</text><text x="126.5" y="60" class="n m">0</text><text x="149.5" y="60" class="n m">1</text><text x="172.5" y="60" class="n m">0</text><text x="195.5" y="60" class="n m">0</text><text x="218.5" y="60" class="n m">0</text><text x="241.5" y="60" class="n m">1</text><text x="264.5" y="60" class="n m">1</text><text x="287.5" y="60" class="n m">0</text><text x="310.5" y="60" class="n m">1</text><text x="333.5" y="60" class="n m">0</text><text x="356.5" y="60" class="n m">0</text><text x="379.5" y="60" class="n m">0</text><text x="402.5" y="60" class="n m">1</text><text x="425.5" y="60" class="n m">0</text><text x="448.5" y="60" class="n m">1</text><text x="471.5" y="60" class="n m">0</text><text x="241.5" y="27" class="bo m">tag（21 位）＝ 0x2468A</text><text x="494.5" y="60" class="n m">1</text><text x="517.5" y="60" class="n m">1</text><text x="540.5" y="60" class="n m">0</text><text x="563.5" y="60" class="n m">0</text><text x="586.5" y="60" class="n m">1</text><text x="540.5" y="27" class="bo m">组号 ＝ 25</text><text x="609.5" y="60" class="n m">1</text><text x="632.5" y="60" class="n m">1</text><text x="655.5" y="60" class="n m">1</text><text x="678.5" y="60" class="n m">0</text><text x="701.5" y="60" class="n m">0</text><text x="724.5" y="60" class="n m">0</text><text x="667" y="27" class="bo m">offset ＝ 56</text><path class="l th" d="M2 78L2 83L90 83L90 78"/><text x="46" y="101" class="n mu m">1</text><path class="l th" d="M94 78L94 83L182 83L182 78"/><text x="138" y="101" class="n mu m">2</text><path class="l th" d="M186 78L186 83L274 83L274 78"/><text x="230" y="101" class="n mu m">3</text><path class="l th" d="M278 78L278 83L366 83L366 78"/><text x="322" y="101" class="n mu m">4</text><path class="l th" d="M370 78L370 83L458 83L458 78"/><text x="414" y="101" class="n mu m">5</text><path class="l th" d="M462 78L462 83L550 83L550 78"/><text x="506" y="101" class="n mu m">6</text><path class="l th" d="M554 78L554 83L642 83L642 78"/><text x="598" y="101" class="n mu m">7</text><path class="l th" d="M646 78L646 83L734 83L734 78"/><text x="690" y="101" class="n mu m">8</text>
+</svg>
+</div>
+<figcaption>
+上面是切法，下面是十六进制数字的边界，两者对不齐
+</figcaption>
+</figure>
 <p>从右往左数：</p>
 <ul>
 <li>最低 6 位 <code>111000</code> ＝ 56，这是 offset。</li>
@@ -6971,6 +7058,16 @@ for (j = 0; j &lt; N; j++)
 </tr>
 </tbody>
 </table></div>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="这 13 次访问，画成每一路的变化" viewBox="0 0 782 322" style="max-width:782px;min-width:656px">
+<rect x="132" y="48" width="54" height="38" rx="0" class="bx"/><rect x="186" y="48" width="54" height="38" rx="0" class="bx"/><rect x="348" y="48" width="54" height="38" rx="0" class="bx"/><rect x="402" y="48" width="54" height="38" rx="0" class="bx"/><rect x="456" y="48" width="54" height="38" rx="0" class="bx"/><rect x="510" y="48" width="54" height="38" rx="0" class="bx"/><rect x="618" y="48" width="54" height="38" rx="0" class="bx"/><rect x="726" y="48" width="54" height="38" rx="0" class="bx"/><rect x="78" y="86" width="54" height="38" rx="0" class="e"/><rect x="132" y="86" width="54" height="38" rx="0" class="e"/><rect x="186" y="86" width="54" height="38" rx="0" class="e"/><rect x="240" y="86" width="54" height="38" rx="0" class="e"/><rect x="294" y="86" width="54" height="38" rx="0" class="e"/><rect x="348" y="86" width="54" height="38" rx="0" class="e"/><rect x="402" y="86" width="54" height="38" rx="0" class="e"/><rect x="510" y="86" width="54" height="38" rx="0" class="bx"/><rect x="564" y="86" width="54" height="38" rx="0" class="bx"/><rect x="672" y="86" width="54" height="38" rx="0" class="bx"/><rect x="78" y="124" width="54" height="38" rx="0" class="e"/><rect x="186" y="124" width="54" height="38" rx="0" class="bx"/><rect x="240" y="124" width="54" height="38" rx="0" class="bx"/><rect x="294" y="124" width="54" height="38" rx="0" class="bx"/><rect x="348" y="124" width="54" height="38" rx="0" class="bx"/><rect x="402" y="124" width="54" height="38" rx="0" class="bx"/><rect x="456" y="124" width="54" height="38" rx="0" class="bx"/><rect x="510" y="124" width="54" height="38" rx="0" class="bx"/><rect x="564" y="124" width="54" height="38" rx="0" class="bx"/><rect x="618" y="124" width="54" height="38" rx="0" class="bx"/><rect x="672" y="124" width="54" height="38" rx="0" class="bx"/><rect x="726" y="124" width="54" height="38" rx="0" class="bx"/><rect x="78" y="162" width="54" height="38" rx="0" class="e"/><rect x="132" y="162" width="54" height="38" rx="0" class="e"/><rect x="186" y="162" width="54" height="38" rx="0" class="e"/><rect x="240" y="162" width="54" height="38" rx="0" class="e"/><rect x="294" y="162" width="54" height="38" rx="0" class="e"/><rect x="348" y="162" width="54" height="38" rx="0" class="e"/><rect x="402" y="162" width="54" height="38" rx="0" class="e"/><rect x="456" y="162" width="54" height="38" rx="0" class="e"/><rect x="564" y="162" width="54" height="38" rx="0" class="bx"/><rect x="618" y="162" width="54" height="38" rx="0" class="bx"/><rect x="672" y="162" width="54" height="38" rx="0" class="bx"/><rect x="726" y="162" width="54" height="38" rx="0" class="bx"/><rect x="78" y="200" width="54" height="38" rx="0" class="e"/><rect x="132" y="200" width="54" height="38" rx="0" class="e"/><rect x="240" y="200" width="54" height="38" rx="0" class="bx"/><rect x="294" y="200" width="54" height="38" rx="0" class="bx"/><rect x="456" y="200" width="54" height="38" rx="0" class="bx"/><rect x="510" y="200" width="54" height="38" rx="0" class="bx"/><rect x="564" y="200" width="54" height="38" rx="0" class="bx"/><rect x="618" y="200" width="54" height="38" rx="0" class="bx"/><rect x="672" y="200" width="54" height="38" rx="0" class="bx"/><rect x="726" y="200" width="54" height="38" rx="0" class="bx"/><rect x="78" y="238" width="54" height="38" rx="0" class="e"/><rect x="132" y="238" width="54" height="38" rx="0" class="e"/><rect x="186" y="238" width="54" height="38" rx="0" class="e"/><rect x="240" y="238" width="54" height="38" rx="0" class="e"/><rect x="294" y="238" width="54" height="38" rx="0" class="e"/><rect x="348" y="238" width="54" height="38" rx="0" class="e"/><rect x="402" y="238" width="54" height="38" rx="0" class="e"/><rect x="456" y="238" width="54" height="38" rx="0" class="e"/><rect x="510" y="238" width="54" height="38" rx="0" class="e"/><rect x="564" y="238" width="54" height="38" rx="0" class="e"/><rect x="618" y="238" width="54" height="38" rx="0" class="e"/><rect x="672" y="238" width="54" height="38" rx="0" class="e"/><rect x="726" y="238" width="54" height="38" rx="0" class="e"/><rect x="78" y="48" width="54" height="38" rx="0" class="rr"/><rect x="240" y="48" width="54" height="38" rx="0" class="g"/><rect x="294" y="48" width="54" height="38" rx="0" class="g"/><rect x="564" y="48" width="54" height="38" rx="0" class="g"/><rect x="672" y="48" width="54" height="38" rx="0" class="g"/><rect x="456" y="86" width="54" height="38" rx="0" class="rr"/><rect x="618" y="86" width="54" height="38" rx="0" class="g"/><rect x="726" y="86" width="54" height="38" rx="0" class="g"/><rect x="132" y="124" width="54" height="38" rx="0" class="rr"/><rect x="510" y="162" width="54" height="38" rx="0" class="rr"/><rect x="186" y="200" width="54" height="38" rx="0" class="rr"/><rect x="348" y="200" width="54" height="38" rx="0" class="g"/><rect x="402" y="200" width="54" height="38" rx="0" class="g"/><text x="105" y="17" class="n bo m">0</text><text x="105" y="37" class="mu x m">块 0</text><text x="159" y="17" class="n bo m">16</text><text x="159" y="37" class="mu x m">块 1</text><text x="213" y="17" class="n bo m">32</text><text x="213" y="37" class="mu x m">块 2</text><text x="267" y="17" class="n bo m">4</text><text x="267" y="37" class="mu x m">块 0</text><text x="321" y="17" class="n bo m">8</text><text x="321" y="37" class="mu x m">块 0</text><text x="375" y="17" class="n bo m">36</text><text x="375" y="37" class="mu x m">块 2</text><text x="429" y="17" class="n bo m">32</text><text x="429" y="37" class="mu x m">块 2</text><text x="483" y="17" class="n bo m">128</text><text x="483" y="37" class="mu x m">块 8</text><text x="537" y="17" class="n bo m">148</text><text x="537" y="37" class="mu x m">块 9</text><text x="591" y="17" class="n bo m">0</text><text x="591" y="37" class="mu x m">块 0</text><text x="645" y="17" class="n bo m">128</text><text x="645" y="37" class="mu x m">块 8</text><text x="699" y="17" class="n bo m">4</text><text x="699" y="37" class="mu x m">块 0</text><text x="753" y="17" class="n bo m">132</text><text x="753" y="37" class="mu x m">块 8</text><text x="0" y="17" class=" s">读地址</text><text x="0" y="37" class="mu x s">第几块</text><text x="0" y="72" class=" s">组 0 路 0</text><text x="105" y="72" class="n m">0</text><text x="159" y="72" class="n m">0</text><text x="213" y="72" class="n m">0</text><text x="267" y="72" class="n m">0</text><text x="321" y="72" class="n m">0</text><text x="375" y="72" class="n m">0</text><text x="429" y="72" class="n m">0</text><text x="483" y="72" class="n m">0</text><text x="537" y="72" class="n m">0</text><text x="591" y="72" class="n m">0</text><text x="645" y="72" class="n m">0</text><text x="699" y="72" class="n m">0</text><text x="753" y="72" class="n m">0</text><text x="0" y="110" class=" s">组 0 路 1</text><text x="483" y="110" class="n m">8</text><text x="537" y="110" class="n m">8</text><text x="591" y="110" class="n m">8</text><text x="645" y="110" class="n m">8</text><text x="699" y="110" class="n m">8</text><text x="753" y="110" class="n m">8</text><text x="0" y="148" class=" s">组 1 路 0</text><text x="159" y="148" class="n m">1</text><text x="213" y="148" class="n m">1</text><text x="267" y="148" class="n m">1</text><text x="321" y="148" class="n m">1</text><text x="375" y="148" class="n m">1</text><text x="429" y="148" class="n m">1</text><text x="483" y="148" class="n m">1</text><text x="537" y="148" class="n m">1</text><text x="591" y="148" class="n m">1</text><text x="645" y="148" class="n m">1</text><text x="699" y="148" class="n m">1</text><text x="753" y="148" class="n m">1</text><text x="0" y="186" class=" s">组 1 路 1</text><text x="537" y="186" class="n m">9</text><text x="591" y="186" class="n m">9</text><text x="645" y="186" class="n m">9</text><text x="699" y="186" class="n m">9</text><text x="753" y="186" class="n m">9</text><text x="0" y="224" class=" s">组 2 路 0</text><text x="213" y="224" class="n m">2</text><text x="267" y="224" class="n m">2</text><text x="321" y="224" class="n m">2</text><text x="375" y="224" class="n m">2</text><text x="429" y="224" class="n m">2</text><text x="483" y="224" class="n m">2</text><text x="537" y="224" class="n m">2</text><text x="591" y="224" class="n m">2</text><text x="645" y="224" class="n m">2</text><text x="699" y="224" class="n m">2</text><text x="753" y="224" class="n m">2</text><text x="0" y="262" class=" s">组 2 路 1</text><text x="0" y="307" class="mu s">红色：缺失，刚装入；绿色：命中。第 3 组一直空着，没有画。第 0、8 块同在组 0，各占一路，互不打扰。</text>
+</svg>
+</div>
+<figcaption>
+这 13 次访问，画成每一路的变化
+</figcaption>
+</figure>
 <p>第 8 次访问 128 时，第 0 组还有一行空着，第 8 块放进去，<strong>第 0 块没有被挤走</strong>。所以后面再访问 0 和 128，两个都命中。</p>
 <p>如果是直接映射，第 10 到 13 次会全部缺失（0 和 128 来回互相挤）。总行数一样是 8 行，只是组织方式不同，结果差了这么多。</p>
 </div>
@@ -6980,6 +7077,10 @@ for (j = 0; j &lt; N; j++)
 <li>每组只有 1 行：组数 ＝ 行数，这就是<strong>直接映射</strong>。直接映射是 1 路组相联。</li>
 <li>所有行都在同一组：组数 ＝ 1，index 是 0 位，这就是<strong>全相联</strong>。</li>
 </ul>
+<p>点下面任意一个主存块，看它在三种方式里分别能放哪几行。Cache 都是 8 行。</p>
+<div id="map3" class="tool">
+
+</div>
 <p>所以公式只需要记组相联那一套，另外两种是它的特例。CSAPP 的记法是：Cache 有 S 组，每组 E 行，每行一块 B 字节，数据容量 C ＝ S×E×B。<span class="cite">（33 p21）</span></p>
 <h4>比较</h4>
 <p><span class="cite">（33 p23）</span></p>
@@ -7164,6 +7265,11 @@ for (j = 0; j &lt; N; j++)
 <p>FIFO 在第 5 步把刚刚用过的 1 换了出去，紧接着就吃了亏。这就是它一般不如 LRU 的原因。</p>
 <p>手算这类题的办法就是像上面这样，给每一组维护一个有顺序的列表。LRU：命中时把那一块挪到队尾，缺失时去掉队头、新块加到队尾。FIFO：命中时不动，缺失时去掉队头、新块加到队尾。</p>
 </div>
+<p>下面把两种策略摆在一起，可以换成别的访问序列试试。</p>
+<div id="rep" class="tool">
+
+</div>
+
 <div class="ex"><h4>跟着算一遍：2025 作业：先别急着模拟</h4><p>某 4 路组相联缓存，共有 64 个大小为 16 B 的缓存行，初始为空。访存序列：0x30、0x40、0x50、0x60、0x30、0x40、0x70、0x80、0x30、0x40。用 LRU 和用 FIFO，命中率各是多少？</p>
 <p>先算参数。64 行、4 路，所以有 16 组。块大小 16 ＝ 2<sup>4</sup>，offset 4 位。组数 16 ＝ 2<sup>4</sup>，index 4 位。</p>
 <p>这些地址的最低 4 位都是 0，接下来的 4 位就是十六进制的第二位数字：0x30 的组号是 3，0x40 是 4，0x50 是 5，0x60 是 6，0x70 是 7，0x80 是 8。</p>
@@ -7190,6 +7296,16 @@ for (j = 0; j &lt; N; j++)
 <li>脏位是 1（<strong>脏块</strong>）：必须先把它写回主存，否则改动就丢了；</li>
 <li>脏位是 0（<strong>干净块</strong>）：它和主存里的一模一样，直接丢弃就行，不用写。</li>
 </ul>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="块里原来的值是 5，连续写 6、7、8，然后这一行被换出" viewBox="0 0 720 338" style="max-width:720px;min-width:604px">
+<rect x="130" y="50" width="112" height="34" rx="0" class="e"/><rect x="578" y="50" width="112" height="34" rx="0" class="e"/><rect x="130" y="84" width="112" height="34" rx="0" class="e"/><rect x="578" y="84" width="112" height="34" rx="0" class="e"/><rect x="130" y="216" width="112" height="34" rx="0" class="e"/><rect x="578" y="216" width="112" height="34" rx="0" class="e"/><rect x="130" y="250" width="112" height="34" rx="0" class="e"/><rect x="354" y="250" width="112" height="34" rx="0" class="e"/><rect x="466" y="250" width="112" height="34" rx="0" class="e"/><rect x="578" y="250" width="112" height="34" rx="0" class="e"/><rect x="130" y="284" width="112" height="34" rx="0" class="e"/><rect x="242" y="284" width="112" height="34" rx="0" class="e"/><rect x="354" y="284" width="112" height="34" rx="0" class="e"/><rect x="466" y="284" width="112" height="34" rx="0" class="e"/><rect x="242" y="50" width="112" height="34" rx="0" class="bl"/><rect x="354" y="50" width="112" height="34" rx="0" class="bl"/><rect x="466" y="50" width="112" height="34" rx="0" class="bl"/><rect x="242" y="84" width="112" height="34" rx="0" class="rr"/><rect x="354" y="84" width="112" height="34" rx="0" class="rr"/><rect x="466" y="84" width="112" height="34" rx="0" class="rr"/><rect x="242" y="216" width="112" height="34" rx="0" class="bl"/><rect x="354" y="216" width="112" height="34" rx="0" class="bl"/><rect x="466" y="216" width="112" height="34" rx="0" class="bl"/><rect x="242" y="250" width="112" height="34" rx="0" class="y"/><rect x="578" y="284" width="112" height="34" rx="0" class="rr"/><text x="0" y="17" class="bo s">写直达：每次都把两边一起改</text><text x="186" y="41" class="mu m">开始</text><text x="298" y="41" class="mu m">写 6</text><text x="410" y="41" class="mu m">写 7</text><text x="522" y="41" class="mu m">写 8</text><text x="634" y="41" class="mu m">这一行被换出</text><text x="0" y="72" class=" s">Cache 里</text><text x="186" y="72" class="n m">5</text><text x="298" y="72" class="n m">6</text><text x="410" y="72" class="n m">7</text><text x="522" y="72" class="n m">8</text><text x="634" y="72" class="mu m">空</text><text x="0" y="106" class=" s">主存里</text><text x="186" y="106" class="n m">5</text><text x="298" y="106" class="n m">6</text><text x="410" y="106" class="n m">7</text><text x="522" y="106" class="n m">8</text><text x="634" y="106" class="n m">8</text><text x="0" y="139" class="mu s">写了主存 3 次。</text><text x="0" y="183" class="bo s">写回：先只改 Cache，走的时候再交账</text><text x="186" y="207" class="mu m">开始</text><text x="298" y="207" class="mu m">写 6</text><text x="410" y="207" class="mu m">写 7</text><text x="522" y="207" class="mu m">写 8</text><text x="634" y="207" class="mu m">这一行被换出</text><text x="0" y="238" class=" s">Cache 里</text><text x="186" y="238" class="n m">5</text><text x="298" y="238" class="n m">6</text><text x="410" y="238" class="n m">7</text><text x="522" y="238" class="n m">8</text><text x="634" y="238" class="mu m">空</text><text x="0" y="272" class=" s">脏位</text><text x="186" y="272" class="n m">0</text><text x="298" y="272" class="n m">1</text><text x="410" y="272" class="n m">1</text><text x="522" y="272" class="n m">1</text><text x="634" y="272" class="n m">—</text><text x="0" y="306" class=" s">主存里</text><text x="186" y="306" class="n m">5</text><text x="298" y="306" class="n m">5</text><text x="410" y="306" class="n m">5</text><text x="522" y="306" class="n m">5</text><text x="634" y="306" class="n m">8</text><text x="0" y="335" class="mu s">写了主存 1 次。中间那几步，主存里的 5 是过时的。</text>
+</svg>
+</div>
+<figcaption>
+块里原来的值是 5，连续写 6、7、8，然后这一行被换出
+</figcaption>
+</figure>
 <h4>写缺失：两种策略</h4>
 <p>要写的那一块不在 Cache 里，又有两种做法：</p>
 <p><strong>写分配</strong>（Write Allocate）：先把这一块从主存读进 Cache，然后按写命中处理。理由是空间局部性：写了这里，接下来多半还要读写这附近。</p>
@@ -7217,6 +7333,16 @@ for (j = 0; j &lt; N; j++)
 </tr>
 </tbody>
 </table></div>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="写操作的两个岔路口，以及常见的两种搭配" viewBox="0 0 720 232" style="max-width:720px;min-width:604px">
+<rect x="0" y="86" width="90" height="48" rx="8" class="bx"/><rect x="322" y="8" width="250" height="38" rx="8" class="bx"/><rect x="322" y="136" width="250" height="38" rx="8" class="bx"/><rect x="140" y="80" width="120" height="60" rx="30" class="y"/><rect x="322" y="54" width="250" height="38" rx="8" class="bl"/><rect x="322" y="182" width="250" height="38" rx="8" class="bl"/><text x="45" y="115" class=" m">CPU 要写</text><text x="200" y="106.5" class=" m">这一块在</text><text x="200" y="123.5" class=" m">Cache 里吗？</text><path class="l " d="M92 110L138 110"/><path class="h " d="M139.5 110.0L129.8 106.3L129.8 113.7Z"/><path class="l gg" d="M200 78L200 50L318 50"/><path class="h gg" d="M319.5 50.0L309.8 46.3L309.8 53.7Z"/><text x="255" y="41" class="gt m">在：写命中</text><path class="l rd2" d="M200 142L200 178L318 178"/><path class="h rd2" d="M319.5 178.0L309.8 174.3L309.8 181.7Z"/><text x="255" y="200" class="rt m">不在：写缺失</text><text x="447" y="32" class=" m">写直达：Cache 和主存都写</text><text x="447" y="78" class=" m">写回：只写 Cache，脏位置 1</text><text x="447" y="160" class=" m">非写分配：只写主存，不搬进来</text><text x="447" y="206" class=" m">写分配：先搬进 Cache，再写</text><path class="l th" d="M574 27L600 27L600 155L576 155"/><path class="l bb" d="M574 73L650 73L650 201L576 201"/><text x="608" y="117" class="mu x s">常搭配</text><text x="658" y="142" class="bt x s">常搭配</text>
+</svg>
+</div>
+<figcaption>
+写操作的两个岔路口，以及常见的两种搭配
+</figcaption>
+</figure>
 <p>这只是常见搭配，四种组合在原理上都可以存在。</p>
 
 <details class="think"><summary><b>想一想</b>2026 作业 4.2：某 Cache 采用写回策略，下面哪句话是错的？A. 需要脏位标记　B. 写操作只更新 Cache，不立即写入内存　C. 可以减少访存次数　D. 替换时只需要写回干净的块</summary><div><p><strong>D</strong> 错。替换时需要写回的是<strong>脏块</strong>。干净块和主存内容相同，直接丢弃。</p>
@@ -7230,6 +7356,16 @@ for (j = 0; j &lt; N; j++)
 <p><strong>冲突缺失</strong>（Conflict Miss）：Cache 整体上还装得下，但有太多块被映射到了<strong>同一组</strong>，这一组满了，而空闲的行在别的组里用不上。前面例子里 0 和 128 互相挤就是冲突缺失。直接映射时这个问题最突出。</p>
 <p><strong>无效缺失</strong>：这一块本来在 Cache 里，但被作废了。例如多核处理器里，别的核修改了这一块对应的数据，本核 Cache 里的那份就过时了，只能标为无效，再访问时就是缺失。后面 MESI 一页讲。</p>
 <p>前三类合称“3C”，是通用的分法；第四类是课件额外加的。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="左边是“有地方，不让放”，右边是“真的没地方”" viewBox="0 0 720 272" style="max-width:720px;min-width:604px">
+<rect x="446" y="60" width="80" height="34" rx="0" class="bx"/><rect x="66" y="100" width="80" height="34" rx="0" class="e"/><rect x="446" y="100" width="80" height="34" rx="0" class="bx"/><rect x="66" y="140" width="80" height="34" rx="0" class="e"/><rect x="446" y="140" width="80" height="34" rx="0" class="bx"/><rect x="66" y="180" width="80" height="34" rx="0" class="e"/><rect x="446" y="180" width="80" height="34" rx="0" class="bx"/><rect x="66" y="60" width="80" height="34" rx="0" class="rr"/><rect x="600" y="120" width="70" height="34" rx="0" class="rr"/><text x="0" y="17" class="bo s">冲突缺失：4 行，直接映射</text><text x="0" y="39" class="mu s">轮流读第 0、4、0、4 块……</text><text x="380" y="17" class="bo s">容量缺失：4 行，全相联</text><text x="380" y="39" class="mu s">循环读第 0、1、2、3、4 块……</text><text x="0" y="82" class=" s">第 0 行</text><text x="106" y="82" class="n m">0 ⇄ 4</text><text x="380" y="82" class=" s">第 0 行</text><text x="486" y="82" class="n m">0</text><text x="0" y="122" class=" s">第 1 行</text><text x="106" y="122" class="mu m">空</text><text x="380" y="122" class=" s">第 1 行</text><text x="486" y="122" class="n m">1</text><text x="0" y="162" class=" s">第 2 行</text><text x="106" y="162" class="mu m">空</text><text x="380" y="162" class=" s">第 2 行</text><text x="486" y="162" class="n m">2</text><text x="0" y="202" class=" s">第 3 行</text><text x="106" y="202" class="mu m">空</text><text x="380" y="202" class=" s">第 3 行</text><text x="486" y="202" class="n m">3</text><path class="l rd2" d="M200 77L150 77"/><path class="h rd2" d="M148.5 77.0L158.2 80.7L158.2 73.3Z"/><text x="206" y="82" class="rt s">两块抢一行</text><text x="162" y="134.5" class="mu s">旁边空着，</text><text x="162" y="151.5" class="mu s">可是用不上</text><text x="635" y="142" class="n m">4</text><path class="l rd2" d="M598 137L530 137"/><path class="h rd2" d="M528.5 137.0L538.2 140.7L538.2 133.3Z"/><text x="600" y="168.5" class="rt s">4 行全满，</text><text x="600" y="185.5" class="rt s">第 5 块没地方</text><text x="0" y="245" class="gt s">换成全相联就没事了。</text><text x="380" y="245" class=" s">已经是全相联了还是缺失，</text><text x="380" y="265" class=" s">只能加大容量。</text>
+</svg>
+</div>
+<figcaption>
+左边是“有地方，不让放”，右边是“真的没地方”
+</figcaption>
+</figure>
 <h4>怎么区分容量缺失和冲突缺失</h4>
 <p>一个实用的判断办法：假想把这个 Cache 换成<strong>同样容量的全相联</strong> Cache。</p>
 <ul>
@@ -7283,6 +7419,16 @@ for (j = 0; j &lt; N; j++)
 <li>坏的一面有两条。第一，块大了，行数就少了（行数 ＝ 容量÷块大小）。行数太少时，Cache 里能同时保存的“不同地方”变少，稍微多访问几个地方就得互相换出，缺失率反而回升。第二，每次缺失要搬的数据更多，<strong>缺失损失</strong>变大。</li>
 </ul>
 <p>所以随着块变大，缺失率先降后升，缺失损失一直在升。两者合起来，平均访问时间先降后升，中间有个最低点。课件的曲线里，这个最低点大致在几十字节到一百多字节，实际的处理器多用 64 字节。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="容量固定，只改块大小时的走势（示意图）" viewBox="0 0 720 224" style="max-width:720px;min-width:604px">
+<path class="l th2" d="M20 20L20 170"/><path class="l th2" d="M20 170L220 170"/><path class="h th2" d="M221.5 170.0L211.8 166.3L211.8 173.7Z"/><path class="l bb tk" d="M28 53.7125L32.4 61.9763L36.8 69.8654L41.2 77.3797L45.6 84.5192L50 91.2839L54.4 97.6738L58.8 103.689L63.2 109.329L67.6 114.595L72 119.486L76.4 124.002L80.8 128.143L85.2 131.91L89.6 135.301L94 138.318L98.4 140.961L102.8 143.228L107.2 145.121L111.6 146.638L116 147.782L120.4 148.55L124.8 148.943L129.2 148.962L133.6 148.606L138 147.875L142.4 146.77L146.8 145.289L151.2 143.434L155.6 141.204L160 138.599L164.4 135.62L168.8 132.266L173.2 128.537L177.6 124.433L182 119.954L186.4 115.101L190.8 109.873L195.2 104.27L199.6 98.2922L204 91.9397L208.4 85.2125"/><text x="120" y="15" class="bo m">缺失率</text><text x="120" y="193" class="mu x m">块大小 →</text><path class="l th2" d="M265 20L265 170"/><path class="l th2" d="M265 170L465 170"/><path class="h th2" d="M466.5 170.0L456.8 166.3L456.8 173.7Z"/><path class="l am2 tk" d="M273 146L277.4 145.183L281.8 143.989L286.2 142.594L290.6 141.049L295 139.383L299.4 137.614L303.8 135.753L308.2 133.81L312.6 131.793L317 129.708L321.4 127.559L325.8 125.35L330.2 123.086L334.6 120.768L339 118.401L343.4 115.985L347.8 113.524L352.2 111.019L356.6 108.472L361 105.884L365.4 103.257L369.8 100.592L374.2 97.8909L378.6 95.1541L383 92.3829L387.4 89.5783L391.8 86.741L396.2 83.8721L400.6 80.9723L405 78.0423L409.4 75.0828L413.8 72.0946L418.2 69.0782L422.6 66.0343L427 62.9634L431.4 59.866L435.8 56.7428L440.2 53.5941L444.6 50.4204L449 47.2222L453.4 44"/><text x="365" y="15" class="bo m">缺失损失</text><text x="365" y="193" class="mu x m">块大小 →</text><path class="l th2" d="M510 20L510 170"/><path class="l th2" d="M510 170L710 170"/><path class="h th2" d="M711.5 170.0L701.8 166.3L701.8 173.7Z"/><path class="l rd2 tk" d="M518 86.726L522.4 92.3955L526.8 97.7259L531.2 102.717L535.6 107.369L540 111.683L544.4 115.657L548.8 119.292L553.2 122.588L557.6 125.544L562 128.162L566.4 130.441L570.8 132.38L575.2 133.981L579.6 135.242L584 136.164L588.4 136.748L592.8 136.992L597.2 136.897L601.6 136.463L606 135.69L610.4 134.578L614.8 133.126L619.2 131.336L623.6 129.206L628 126.738L632.4 123.93L636.8 120.784L641.2 117.298L645.6 113.473L650 109.309L654.4 104.806L658.8 99.9638L663.2 94.7826L667.6 89.2623L672 83.403L676.4 77.2045L680.8 70.667L685.2 63.7904L689.6 56.5747L694 49.0199L698.4 41.126"/><text x="610" y="15" class="bo m">平均访问时间</text><text x="610" y="193" class="mu x m">块大小 →</text><text x="120" y="217" class="x bt m">先降后升</text><text x="365" y="217" class="x m">一直升</text><text x="610" y="217" class="x rt m">中间有最低点</text><path class="l rd2" d="M593.768 126L593.768 134"/><path class="h rd2" d="M593.8 135.5L597.4 125.8L590.1 125.8Z"/><text x="594" y="117" class="x rt m">64 字节上下</text>
+</svg>
+</div>
+<figcaption>
+容量固定，只改块大小时的走势（示意图）
+</figcaption>
+</figure>
 <p>所以“增大块大小一定能降低缺失率”这种说法是错的。</p>
 <h4>路数</h4>
 <p>路数越多，冲突缺失越少。代价是比较器更多，每次查找还要多过一个选择器，命中时间变长，硬件更贵。</p>
@@ -7301,6 +7447,16 @@ for (j = 0; j &lt; N; j++)
 <div class="ex"><h4>跟着算一遍：两级 Cache 的平均访问时间</h4><p>L1 命中时间 1 个周期，L1 缺失率 10%。L2 命中时间 10 个周期，在到达 L2 的访问里有 20% 缺失。访问主存 100 个周期。</p>
 <p>L1 缺失一次的平均额外代价 ＝ 10 ＋ 0.2×100 ＝ 30 个周期。</p>
 <p>平均访问时间 ＝ 1 ＋ 0.1×30 ＝ <strong>4 个周期</strong>。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="假想有 1000 次访问，看它们各走到哪一层" viewBox="0 0 720 200" style="max-width:720px;min-width:604px">
+<rect x="60" y="46" width="130" height="64" rx="8" class="g"/><rect x="290" y="46" width="130" height="64" rx="8" class="g"/><rect x="520" y="46" width="130" height="64" rx="8" class="rr"/><text x="125" y="74.5" class=" m">L1</text><text x="125" y="91.5" class=" m">命中 900 次</text><text x="355" y="74.5" class=" m">L2</text><text x="355" y="91.5" class=" m">命中 80 次</text><text x="585" y="74.5" class=" m">主存</text><text x="585" y="91.5" class=" m">20 次</text><path class="l " d="M0 78L56 78"/><path class="h " d="M57.5 78.0L47.8 74.3L47.8 81.7Z"/><text x="24" y="65" class="x m">1000 次</text><path class="l rd2" d="M192 78L286 78"/><path class="h rd2" d="M287.5 78.0L277.8 74.3L277.8 81.7Z"/><text x="238" y="65" class="x rt m">缺失 100 次</text><path class="l rd2" d="M422 78L516 78"/><path class="h rd2" d="M517.5 78.0L507.8 74.3L507.8 81.7Z"/><text x="468" y="65" class="x rt m">缺失 20 次</text><text x="125" y="137" class="n x m">1000 × 1 ＝ 1000</text><text x="355" y="137" class="n x m">100 × 10 ＝ 1000</text><text x="585" y="137" class="n x m">20 × 100 ＝ 2000</text><text x="0" y="181" class=" s">一共 4000 个周期，1000 次访问，平均每次 4 个周期。</text>
+</svg>
+</div>
+<figcaption>
+假想有 1000 次访问，看它们各走到哪一层
+</figcaption>
+</figure>
 <p>如果没有 L2，L1 缺失就直接去主存：1 ＋ 0.1×100 ＝ 11 个周期。加了 L2 以后快了将近 3 倍。</p>
 </div>
 <h4>指令 Cache 和数据 Cache 分开</h4>
@@ -7311,6 +7467,16 @@ for (j = 0; j &lt; N; j++)
 <p>课件讲了两种接法，了解名字和优缺点即可。<span class="cite">（33 p40–41）</span></p>
 <p><strong>侧接法</strong>：Cache 像一个普通设备一样挂在总线上，和 CPU、主存并排。结构简单，成本低。缺点是 CPU 每次访问，不管 Cache 命中没有，请求都发到了总线上，总线的占用率降不下来。</p>
 <p><strong>隔断法</strong>：把总线断成两段，Cache 夹在 CPU 和总线的其余部分之间。CPU 的访问先到 Cache，命中了就不再往后传，后面那段总线空出来，可以给别的设备用。总线利用率高，支持并发，但结构复杂、成本高。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="两种接法" viewBox="0 0 720 214" style="max-width:720px;min-width:604px">
+<rect x="0" y="40" width="80" height="44" rx="4" class="bx"/><rect x="220" y="40" width="80" height="44" rx="4" class="bx"/><rect x="390" y="40" width="80" height="44" rx="4" class="bx"/><rect x="640" y="144" width="70" height="34" rx="4" class="bx"/><rect x="540" y="144" width="90" height="34" rx="4" class="bx"/><rect x="110" y="40" width="80" height="44" rx="4" class="bl"/><rect x="510" y="40" width="80" height="44" rx="4" class="bl"/><text x="0" y="17" class="bo s">侧接法</text><text x="40" y="67" class=" m">CPU</text><text x="150" y="67" class=" m">Cache</text><text x="260" y="67" class=" m">主存</text><path class="l tk" d="M0 130L310 130"/><text x="0" y="157" class="mu x s">总线</text><path class="l " d="M40 86L40 127"/><path class="h " d="M40.0 128.5L43.7 118.8L36.3 118.8Z"/><path class="h " d="M40.0 84.5L36.3 94.2L43.7 94.2Z"/><path class="l " d="M150 86L150 127"/><path class="h " d="M150.0 128.5L153.7 118.8L146.3 118.8Z"/><path class="h " d="M150.0 84.5L146.3 94.2L153.7 94.2Z"/><path class="l " d="M260 86L260 127"/><path class="h " d="M260.0 128.5L263.7 118.8L256.3 118.8Z"/><path class="h " d="M260.0 84.5L256.3 94.2L263.7 94.2Z"/><text x="0" y="191" class="mu x s">CPU 的每次访问都上总线，</text><text x="0" y="209" class="mu x s">命中了也一样占用。</text><text x="390" y="17" class="bo s">隔断法</text><text x="430" y="67" class=" m">CPU</text><text x="550" y="67" class=" m">Cache</text><path class="l gg" d="M472 62L508 62"/><path class="h gg" d="M509.5 62.0L499.8 58.3L499.8 65.7Z"/><path class="h gg" d="M470.5 62.0L480.2 65.7L480.2 58.3Z"/><text x="490" y="37" class="x gt m">命中到此为止</text><path class="l tk" d="M530 130L720 130"/><path class="l rd2" d="M550 86L550 127"/><path class="h rd2" d="M550.0 128.5L553.7 118.8L546.3 118.8Z"/><path class="h rd2" d="M550.0 84.5L546.3 94.2L553.7 94.2Z"/><text x="562" y="111" class="x rt s">缺失才上总线</text><text x="675" y="166" class="x m">主存</text><path class="l " d="M675 142L675 133"/><text x="585" y="166" class="x m">其他设备</text><path class="l " d="M585 142L585 133"/><text x="390" y="209" class="mu x s">命中时后面的总线空着，给别人用。</text>
+</svg>
+</div>
+<figcaption>
+两种接法
+</figcaption>
+</figure>
 </article><article id="p-cache-11" data-id="cache-11" data-kind="learn" data-ch="cache" data-t="Victim Cache：给被挤出去的块一个落脚点" class="u-c" hidden><h1 tabindex=-1>Victim Cache：给被挤出去的块一个落脚点</h1>
 <p>这是 2024 年作业的综合题，2025 年换了个名字又考了一遍。它不是课件正文的内容，题目会把规则写清楚，考的是你能不能按一套新规则一步步模拟。这类“题目现场定义规则”的题，方法是通用的。</p>
 <h4>想法</h4>
@@ -7328,6 +7494,16 @@ for (j = 0; j &lt; N; j++)
 <li>两边都没有，从主存读，放进 L1 对应的行；L1 那一行原来如果有有效的块，把它放进 Victim Cache。</li>
 <li>同一块不会同时出现在两边。</li>
 </ol>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="作业里前三次访问（00、80、04）时，被挤出去的块去了哪里" viewBox="0 0 720 190" style="max-width:720px;min-width:604px">
+<rect x="125" y="58" width="80" height="25" rx="0" class="e"/><rect x="125" y="83" width="80" height="25" rx="0" class="e"/><rect x="375" y="83" width="80" height="25" rx="0" class="e"/><rect x="625" y="83" width="80" height="25" rx="0" class="e"/><rect x="0" y="58" width="80" height="50" rx="4" class="bl"/><rect x="250" y="58" width="80" height="50" rx="4" class="rr"/><rect x="375" y="58" width="80" height="25" rx="0" class="y"/><rect x="500" y="58" width="80" height="50" rx="4" class="g"/><rect x="625" y="58" width="80" height="25" rx="0" class="bl"/><text x="0" y="17" class="bo s">① 读 00 之后</text><text x="40" y="49" class="mu x m">L1 第 0 行</text><text x="40" y="88" class="n m">块 0</text><text x="165" y="49" class="mu x m">Victim</text><text x="165" y="75.5" class="mu m">空</text><text x="165" y="100.5" class="mu m">空</text><text x="0" y="139" class="x s">从主存来</text><text x="250" y="17" class="bo s">② 读 80 之后</text><text x="290" y="49" class="mu x m">L1 第 0 行</text><text x="290" y="88" class="n m">块 8</text><text x="415" y="49" class="mu x m">Victim</text><text x="415" y="75.5" class="n m">块 0</text><text x="415" y="100.5" class="mu m">空</text><path class="l am" d="M332 72L372 72"/><path class="h am" d="M373.5 72.0L363.8 68.3L363.8 75.7Z"/><text x="250" y="139" class="x s">块 0 被挤出，进 V0</text><text x="500" y="17" class="bo s">③ 读 04 之后</text><text x="540" y="49" class="mu x m">L1 第 0 行</text><text x="540" y="88" class="n m">块 0</text><text x="665" y="49" class="mu x m">Victim</text><text x="665" y="75.5" class="n m">块 8</text><text x="665" y="100.5" class="mu m">空</text><path class="l gg" d="M582 72L622 72"/><path class="h gg" d="M623.5 72.0L613.8 68.3L613.8 75.7Z"/><path class="h gg" d="M580.5 72.0L590.2 75.7L590.2 68.3Z"/><text x="500" y="139" class="x s">块 0 在 V0 里，对调</text><text x="0" y="177" class="mu s">00 和 80 抢同一行。没有 Victim Cache 时，第 ③ 步要再去一次主存。</text>
+</svg>
+</div>
+<figcaption>
+作业里前三次访问（00、80、04）时，被挤出去的块去了哪里
+</figcaption>
+</figure>
 <h4>先算参数</h4>
 <p>8 位地址。L1：块 16 字节，offset 4 位；8 行，index 3 位；tag 剩 1 位，也就是地址的最高位。所以一个两位十六进制地址，比如 0xA0 ＝ <code>1010 0000</code>：最高位 1 是 L1 的 tag，接下来 3 位 <code>010</code> ＝ 2 是行号。</p>
 <p>Victim Cache 是全相联，没有 index，tag 是地址的高 4 位，也就是十六进制的第一位数字。</p>
@@ -7343,7 +7519,7 @@ for (j = 0; j &lt; N; j++)
 </figcaption>
 </figure>
 <p>L1 Cache 直接映射，8 个缓存行；Victim Cache 全相联，2 个缓存行（V0 和 V1），FIFO 替换；缓存行都是 16 B，初始为空；地址 8 位，每次读 4 B。对下面的访存序列，填写 L1 Cache 和 Victim Cache 的 Tag 和命中状态（Y/N）。前三次已给出，这三行里的灰格表示那一行还是空的：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>addr</th>
@@ -7753,6 +7929,16 @@ for (j = 0; j &lt; N; j++)
 </tr>
 </tbody>
 </table></div>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="把上面的表画成状态图。没有画出来的情况，状态不变" viewBox="0 0 700 400" style="max-width:700px;min-width:588px">
+<rect x="40" y="58" width="140" height="64" rx="14" class="e"/><rect x="490" y="58" width="140" height="64" rx="14" class="g"/><rect x="40" y="278" width="140" height="64" rx="14" class="bl"/><rect x="490" y="278" width="140" height="64" rx="14" class="rr"/><text x="110" y="86.5" class=" m">I</text><text x="110" y="103.5" class=" m">无效</text><text x="560" y="86.5" class=" m">E</text><text x="560" y="103.5" class=" m">独占，没改过</text><text x="110" y="306.5" class=" m">S</text><text x="110" y="323.5" class=" m">共享</text><text x="560" y="306.5" class=" m">M</text><text x="560" y="323.5" class=" m">只有我有，改过了</text><path class="l bb" d="M182 74L486 74"/><path class="h bb" d="M487.5 74.0L477.8 70.3L477.8 77.7Z"/><text x="334" y="63" class="x bt m">本核读，别人都没有</text><path class="l rd2" d="M486 106L182 106"/><path class="h rd2" d="M180.5 106.0L190.2 109.7L190.2 102.3Z"/><text x="334" y="127" class="x rt m">别的核写</text><path class="l bb" d="M90 124L90 274"/><path class="h bb" d="M90.0 275.5L93.7 265.8L86.3 265.8Z"/><text x="0" y="197.5" class="x bt s">本核读，</text><text x="0" y="212.5" class="x bt s">别人也有</text><path class="l rd2" d="M130 274L130 126"/><path class="h rd2" d="M130.0 124.5L126.3 134.2L133.7 134.2Z"/><text x="138" y="181" class="x rt s">别的核写</text><path class="l bb" d="M580 124L580 274"/><path class="h bb" d="M580.0 275.5L583.7 265.8L576.3 265.8Z"/><text x="590" y="197.5" class="x bt s">本核写</text><text x="590" y="212.5" class="x bt s">（不用通知）</text><path class="l bb" d="M182 294L486 294"/><path class="h bb" d="M487.5 294.0L477.8 290.3L477.8 297.7Z"/><text x="390" y="283" class="x bt m">本核写：先让别人作废</text><path class="l rd2" d="M486 326L182 326"/><path class="h rd2" d="M180.5 326.0L190.2 329.7L190.2 322.3Z"/><text x="334" y="349" class="x rt m">别的核读：交出新数据</text><path class="l rd2" d="M490 120L184 284"/><path class="h rd2" d="M182.7 284.7L193.0 283.4L189.5 276.9Z"/><text x="292" y="201" class="x rt e">别的核读</text><path class="l bb" d="M184 118L374 210L500 274"/><path class="h bb" d="M501.3 274.7L494.3 267.0L491.0 273.6Z"/><text x="420" y="201.5" class="x bt s">本核写：取来再改，</text><text x="420" y="216.5" class="x bt s">让别人作废</text><path class="l rd2" d="M630 310L676 310L676 26L60 26L60 54"/><path class="h rd2" d="M60.0 55.5L63.7 45.8L56.3 45.8Z"/><text x="334" y="19" class="x rt m">别的核写：先写回主存，再作废</text><text x="0" y="389" class="mu s">蓝色：本核自己读写引起。红色：别的核读写引起。</text>
+</svg>
+</div>
+<figcaption>
+把上面的表画成状态图。没有画出来的情况，状态不变
+</figcaption>
+</figure>
 <p>不用死记这张表，抓住两条原则就能推出来：</p>
 <ol type="1">
 <li><strong>要写，必须只有我一个人有。</strong> 所以写之前要让别的核的副本全部作废（变 I），写完自己是 M。</li>
@@ -7760,6 +7946,16 @@ for (j = 0; j &lt; N; j++)
 </ol>
 <p>E 状态存在的意义在于第 1 条：处在 E 时已经确定只有我有，写的时候不需要在总线上通知任何人，直接变 M。如果没有 E 只有 S，每次写都得先喊一声，哪怕其实没有别人。</p>
 <p>上一页说的<strong>无效缺失</strong>也在这里：一行原本好好的在 S 或 E，因为别的核写了，被改成 I。之后本核再访问它就是缺失。这种缺失和 Cache 的大小、路数都无关。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="数据 X 原来是 5。每格写的是“状态，值”" viewBox="0 0 720 214" style="max-width:720px;min-width:604px">
+<rect x="110" y="32" width="120" height="40" rx="0" class="e"/><rect x="350" y="32" width="120" height="40" rx="0" class="e"/><rect x="590" y="32" width="120" height="40" rx="0" class="e"/><rect x="110" y="72" width="120" height="40" rx="0" class="e"/><rect x="230" y="72" width="120" height="40" rx="0" class="e"/><rect x="110" y="112" width="120" height="40" rx="0" class="e"/><rect x="230" y="112" width="120" height="40" rx="0" class="e"/><rect x="350" y="112" width="120" height="40" rx="0" class="e"/><rect x="230" y="32" width="120" height="40" rx="0" class="bl"/><rect x="470" y="32" width="120" height="40" rx="0" class="bl"/><rect x="350" y="72" width="120" height="40" rx="0" class="bl"/><rect x="470" y="72" width="120" height="40" rx="0" class="rr"/><rect x="590" y="72" width="120" height="40" rx="0" class="bl"/><rect x="470" y="112" width="120" height="40" rx="0" class="y"/><rect x="590" y="112" width="120" height="40" rx="0" class="g"/><text x="170" y="21" class="mu m">开始</text><text x="290" y="21" class="mu m">A 读</text><text x="410" y="21" class="mu m">B 读</text><text x="530" y="21" class="mu m">A 写成 6</text><text x="650" y="21" class="mu m">B 读</text><text x="0" y="57" class=" s">核 A</text><text x="170" y="57" class="n m">I</text><text x="290" y="57" class="n m">E，5</text><text x="410" y="57" class="n m">S，5</text><text x="530" y="57" class="n m">M，6</text><text x="650" y="57" class="n m">S，6</text><text x="0" y="97" class=" s">核 B</text><text x="170" y="97" class="n m">I</text><text x="290" y="97" class="n m">I</text><text x="410" y="97" class="n m">S，5</text><text x="530" y="97" class="n m">I，作废</text><text x="650" y="97" class="n m">S，6</text><text x="0" y="137" class=" s">主存</text><text x="170" y="137" class="n m">5</text><text x="290" y="137" class="n m">5</text><text x="410" y="137" class="n m">5</text><text x="530" y="137" class="n m">5，过时</text><text x="650" y="137" class="n m">6</text><text x="0" y="183" class="mu s">第 4 步：A 改了数据，B 那份作废，主存也是旧的。</text><text x="0" y="205" class="mu s">第 5 步：B 要读，A 把 6 交出来，主存同时更新。</text>
+</svg>
+</div>
+<figcaption>
+数据 X 原来是 5。每格写的是“状态，值”
+</figcaption>
+</figure>
 <p>下面的演示里有两个核，可以点各自的读、写，看两边的状态怎么变。</p>
 <div id="mesi" class="tool">
 
@@ -7785,6 +7981,16 @@ for (j = 0; j &lt; N; j++)
 <p>如果每个元素被连着访问两次，比如 <code>a[i] = a[i] + 1</code> 是读一次再写一次，那么每个块有 2k 次访问，只有第 1 次缺失，命中率是 (2k−1)/2k。</p>
 <h4>不顺序的情形</h4>
 <p>如果相邻两次访问相隔很远，比如按列访问一个很大的二维数组，每次都落在不同的块，而且等到再回到同一块的时候它早就被换出去了，那么<strong>每次访问都缺失</strong>，命中率是 0。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="`int a[4][8]`，一块装 4 个元素，Cache 只放得下 2 块。格子里是访问的先后，粗线是块的边界" viewBox="0 0 720 236" style="max-width:720px;min-width:604px">
+<rect x="0" y="34" width="42" height="36" rx="0" class="rr"/><rect x="42" y="34" width="42" height="36" rx="0" class="g"/><rect x="84" y="34" width="42" height="36" rx="0" class="g"/><rect x="126" y="34" width="42" height="36" rx="0" class="g"/><rect x="168" y="34" width="42" height="36" rx="0" class="rr"/><rect x="210" y="34" width="42" height="36" rx="0" class="g"/><rect x="252" y="34" width="42" height="36" rx="0" class="g"/><rect x="294" y="34" width="42" height="36" rx="0" class="g"/><rect x="0" y="70" width="42" height="36" rx="0" class="rr"/><rect x="42" y="70" width="42" height="36" rx="0" class="g"/><rect x="84" y="70" width="42" height="36" rx="0" class="g"/><rect x="126" y="70" width="42" height="36" rx="0" class="g"/><rect x="168" y="70" width="42" height="36" rx="0" class="rr"/><rect x="210" y="70" width="42" height="36" rx="0" class="g"/><rect x="252" y="70" width="42" height="36" rx="0" class="g"/><rect x="294" y="70" width="42" height="36" rx="0" class="g"/><rect x="0" y="106" width="42" height="36" rx="0" class="rr"/><rect x="42" y="106" width="42" height="36" rx="0" class="g"/><rect x="84" y="106" width="42" height="36" rx="0" class="g"/><rect x="126" y="106" width="42" height="36" rx="0" class="g"/><rect x="168" y="106" width="42" height="36" rx="0" class="rr"/><rect x="210" y="106" width="42" height="36" rx="0" class="g"/><rect x="252" y="106" width="42" height="36" rx="0" class="g"/><rect x="294" y="106" width="42" height="36" rx="0" class="g"/><rect x="0" y="142" width="42" height="36" rx="0" class="rr"/><rect x="42" y="142" width="42" height="36" rx="0" class="g"/><rect x="84" y="142" width="42" height="36" rx="0" class="g"/><rect x="126" y="142" width="42" height="36" rx="0" class="g"/><rect x="168" y="142" width="42" height="36" rx="0" class="rr"/><rect x="210" y="142" width="42" height="36" rx="0" class="g"/><rect x="252" y="142" width="42" height="36" rx="0" class="g"/><rect x="294" y="142" width="42" height="36" rx="0" class="g"/><rect x="375" y="34" width="42" height="36" rx="0" class="rr"/><rect x="417" y="34" width="42" height="36" rx="0" class="rr"/><rect x="459" y="34" width="42" height="36" rx="0" class="rr"/><rect x="501" y="34" width="42" height="36" rx="0" class="rr"/><rect x="543" y="34" width="42" height="36" rx="0" class="rr"/><rect x="585" y="34" width="42" height="36" rx="0" class="rr"/><rect x="627" y="34" width="42" height="36" rx="0" class="rr"/><rect x="669" y="34" width="42" height="36" rx="0" class="rr"/><rect x="375" y="70" width="42" height="36" rx="0" class="rr"/><rect x="417" y="70" width="42" height="36" rx="0" class="rr"/><rect x="459" y="70" width="42" height="36" rx="0" class="rr"/><rect x="501" y="70" width="42" height="36" rx="0" class="rr"/><rect x="543" y="70" width="42" height="36" rx="0" class="rr"/><rect x="585" y="70" width="42" height="36" rx="0" class="rr"/><rect x="627" y="70" width="42" height="36" rx="0" class="rr"/><rect x="669" y="70" width="42" height="36" rx="0" class="rr"/><rect x="375" y="106" width="42" height="36" rx="0" class="rr"/><rect x="417" y="106" width="42" height="36" rx="0" class="rr"/><rect x="459" y="106" width="42" height="36" rx="0" class="rr"/><rect x="501" y="106" width="42" height="36" rx="0" class="rr"/><rect x="543" y="106" width="42" height="36" rx="0" class="rr"/><rect x="585" y="106" width="42" height="36" rx="0" class="rr"/><rect x="627" y="106" width="42" height="36" rx="0" class="rr"/><rect x="669" y="106" width="42" height="36" rx="0" class="rr"/><rect x="375" y="142" width="42" height="36" rx="0" class="rr"/><rect x="417" y="142" width="42" height="36" rx="0" class="rr"/><rect x="459" y="142" width="42" height="36" rx="0" class="rr"/><rect x="501" y="142" width="42" height="36" rx="0" class="rr"/><rect x="543" y="142" width="42" height="36" rx="0" class="rr"/><rect x="585" y="142" width="42" height="36" rx="0" class="rr"/><rect x="627" y="142" width="42" height="36" rx="0" class="rr"/><rect x="669" y="142" width="42" height="36" rx="0" class="rr"/><text x="0" y="17" class="bo s">按行走：a[i][j]，j 在内层</text><text x="21" y="57" class="n m">1</text><text x="63" y="57" class="n m">2</text><text x="105" y="57" class="n m">3</text><text x="147" y="57" class="n m">4</text><text x="189" y="57" class="n m">5</text><text x="231" y="57" class="n m">6</text><text x="273" y="57" class="n m">7</text><text x="315" y="57" class="n m">8</text><path class="l tk" d="M168 34L168 70"/><text x="21" y="93" class="n m">9</text><text x="63" y="93" class="n m">10</text><text x="105" y="93" class="n m">11</text><text x="147" y="93" class="n m">12</text><text x="189" y="93" class="n m">13</text><text x="231" y="93" class="n m">14</text><text x="273" y="93" class="n m">15</text><text x="315" y="93" class="n m">16</text><path class="l tk" d="M168 70L168 106"/><text x="21" y="129" class="n m">17</text><text x="63" y="129" class="n m">18</text><text x="105" y="129" class="n m">19</text><text x="147" y="129" class="n m">20</text><text x="189" y="129" class="n m">21</text><text x="231" y="129" class="n m">22</text><text x="273" y="129" class="n m">23</text><text x="315" y="129" class="n m">24</text><path class="l tk" d="M168 106L168 142"/><text x="21" y="165" class="n m">25</text><text x="63" y="165" class="n m">26</text><text x="105" y="165" class="n m">27</text><text x="147" y="165" class="n m">28</text><text x="189" y="165" class="n m">29</text><text x="231" y="165" class="n m">30</text><text x="273" y="165" class="n m">31</text><text x="315" y="165" class="n m">32</text><path class="l tk" d="M168 142L168 178"/><text x="375" y="17" class="bo s">按列走：a[i][j]，i 在内层</text><text x="396" y="57" class="n m">1</text><text x="438" y="57" class="n m">5</text><text x="480" y="57" class="n m">9</text><text x="522" y="57" class="n m">13</text><text x="564" y="57" class="n m">17</text><text x="606" y="57" class="n m">21</text><text x="648" y="57" class="n m">25</text><text x="690" y="57" class="n m">29</text><path class="l tk" d="M543 34L543 70"/><text x="396" y="93" class="n m">2</text><text x="438" y="93" class="n m">6</text><text x="480" y="93" class="n m">10</text><text x="522" y="93" class="n m">14</text><text x="564" y="93" class="n m">18</text><text x="606" y="93" class="n m">22</text><text x="648" y="93" class="n m">26</text><text x="690" y="93" class="n m">30</text><path class="l tk" d="M543 70L543 106"/><text x="396" y="129" class="n m">3</text><text x="438" y="129" class="n m">7</text><text x="480" y="129" class="n m">11</text><text x="522" y="129" class="n m">15</text><text x="564" y="129" class="n m">19</text><text x="606" y="129" class="n m">23</text><text x="648" y="129" class="n m">27</text><text x="690" y="129" class="n m">31</text><path class="l tk" d="M543 106L543 142"/><text x="396" y="165" class="n m">4</text><text x="438" y="165" class="n m">8</text><text x="480" y="165" class="n m">12</text><text x="522" y="165" class="n m">16</text><text x="564" y="165" class="n m">20</text><text x="606" y="165" class="n m">24</text><text x="648" y="165" class="n m">28</text><text x="690" y="165" class="n m">32</text><path class="l tk" d="M543 142L543 178"/><text x="0" y="205" class=" s">32 次访问，缺失 8 次。</text><text x="0" y="227" class="mu s">每块只在碰到第一个元素时缺失。</text><text x="375" y="205" class=" s">32 次访问，缺失 32 次。</text><text x="375" y="227" class="mu s">回到同一块时，它早就被换走了。</text>
+</svg>
+</div>
+<figcaption>
+<code>int a[4][8]</code>，一块装 4 个元素，Cache 只放得下 2 块。格子里是访问的先后，粗线是块的边界
+</figcaption>
+</figure>
 <p>题目里常见的“n 足够大”这句话，就是在告诉你：数组远远大于 Cache，一行或者一列扫完回来，原来的块肯定不在了。</p>
 
 <div class="ex"><h4>跟着算一遍：2020 期末：小数组逐次画</h4><p><code>short src[2][2], dst[2][2]</code>，执行下面的循环。Cache 初始为空，块大小 4 字节。两个数组各自从块的边界开始存放，并且互相不会把对方挤出去。一共缺失几次？</p>
@@ -7858,6 +8064,16 @@ for (j = 0; j &lt; N; j++)
 </tbody>
 </table></div>
 <p>共 <strong>4 次</strong>缺失、4 次命中。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="四个块，八次访问" viewBox="0 0 700 178" style="max-width:700px;min-width:588px">
+<rect x="92" y="6" width="115" height="52" rx="0" class="rr"/><rect x="207" y="6" width="115" height="52" rx="0" class="g"/><rect x="452" y="6" width="115" height="52" rx="0" class="rr"/><rect x="567" y="6" width="115" height="52" rx="0" class="g"/><rect x="92" y="78" width="115" height="52" rx="0" class="rr"/><rect x="207" y="78" width="115" height="52" rx="0" class="g"/><rect x="452" y="78" width="115" height="52" rx="0" class="rr"/><rect x="567" y="78" width="115" height="52" rx="0" class="g"/><text x="0" y="37" class=" s">src 第 1 块</text><text x="149.5" y="28.5" class="n m">[0][0]</text><text x="149.5" y="45.5" class="n m">①读</text><text x="264.5" y="28.5" class="n m">[0][1]</text><text x="264.5" y="45.5" class="n m">③读</text><text x="360" y="37" class=" s">src 第 2 块</text><text x="509.5" y="28.5" class="n m">[1][0]</text><text x="509.5" y="45.5" class="n m">⑤读</text><text x="624.5" y="28.5" class="n m">[1][1]</text><text x="624.5" y="45.5" class="n m">⑦读</text><text x="0" y="109" class=" s">dst 第 1 块</text><text x="149.5" y="100.5" class="n m">[0][0]</text><text x="149.5" y="117.5" class="n m">②写</text><text x="264.5" y="100.5" class="n m">[0][1]</text><text x="264.5" y="117.5" class="n m">⑥写</text><text x="360" y="109" class=" s">dst 第 2 块</text><text x="509.5" y="100.5" class="n m">[1][0]</text><text x="509.5" y="117.5" class="n m">④写</text><text x="624.5" y="100.5" class="n m">[1][1]</text><text x="624.5" y="117.5" class="n m">⑧写</text><text x="0" y="169" class="mu s">圆圈里是访问的先后。红色缺失，绿色命中：每块只有先碰到的那个元素缺失。</text>
+</svg>
+</div>
+<figcaption>
+四个块，八次访问
+</figcaption>
+</figure>
 <p>这里数组很小，四个块都装得下，所以每个块只在第一次碰到时缺失。如果题目给了具体的地址和映射方式，使得 src 和 dst 的块会落到同一行，就要按给定的地址逐次判断谁把谁挤出去了，缺失会更多。</p>
 </div>
 <div class="ex"><h4>跟着算一遍：2022 期末：矩阵乘法怎样排循环最好</h4><p>三个 n×n 的双精度浮点矩阵 M、N、Q，原始程序：</p>
@@ -7892,6 +8108,16 @@ for (j = 0; j &lt; N; j++)
 <h4>改善循环的两个办法</h4>
 <p><strong>交换循环顺序</strong>：就是上面做的，让最内层沿着内存顺序走。</p>
 <p><strong>分块</strong>（blocking，也叫 tiling）：有些计算里，某个大数组要被从头到尾扫很多遍，每一遍都装不进 Cache，每一遍都要重新缺失一轮。分块的想法是把外层循环切成一小批一小批，让<strong>一趟扫描同时为这一批服务</strong>。原来要扫 N 遍，现在每批 B 个只扫 1 遍，一共扫 N/B 遍。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="每条箭头是把 k 从头到尾读一遍。k 有 N 个元素" viewBox="0 0 700 214" style="max-width:700px;min-width:588px">
+<rect x="0" y="32" width="90" height="20" rx="3" class="bl"/><rect x="0" y="56" width="90" height="20" rx="3" class="bl"/><rect x="0" y="80" width="90" height="20" rx="3" class="bl"/><rect x="0" y="104" width="90" height="20" rx="3" class="bl"/><rect x="0" y="128" width="90" height="20" rx="3" class="bl"/><rect x="0" y="152" width="90" height="20" rx="3" class="bl"/><rect x="370" y="32" width="90" height="64" rx="3" class="bl"/><rect x="370" y="100" width="90" height="64" rx="3" class="bl"/><text x="0" y="17" class="bo s">不分块：每个 q 扫一遍 k</text><text x="45" y="47" class="n x m">q1</text><path class="l rd2" d="M96 42L300 42"/><path class="h rd2" d="M301.5 42.0L291.8 38.3L291.8 45.7Z"/><text x="45" y="71" class="n x m">q2</text><path class="l rd2" d="M96 66L300 66"/><path class="h rd2" d="M301.5 66.0L291.8 62.3L291.8 69.7Z"/><text x="45" y="95" class="n x m">q3</text><path class="l rd2" d="M96 90L300 90"/><path class="h rd2" d="M301.5 90.0L291.8 86.3L291.8 93.7Z"/><text x="45" y="119" class="n x m">q4</text><path class="l rd2" d="M96 114L300 114"/><path class="h rd2" d="M301.5 114.0L291.8 110.3L291.8 117.7Z"/><text x="45" y="143" class="n x m">q5</text><path class="l rd2" d="M96 138L300 138"/><path class="h rd2" d="M301.5 138.0L291.8 134.3L291.8 141.7Z"/><text x="45" y="167" class="n x m">q6</text><path class="l rd2" d="M96 162L300 162"/><path class="h rd2" d="M301.5 162.0L291.8 158.3L291.8 165.7Z"/><text x="370" y="17" class="bo s">分块，B ＝ 3：三个 q 一起扫</text><text x="415" y="69" class="n x m">q1 q2 q3</text><path class="l rd2" d="M466 64L670 64"/><path class="h rd2" d="M671.5 64.0L661.8 60.3L661.8 67.7Z"/><text x="415" y="137" class="n x m">q4 q5 q6</text><path class="l rd2" d="M466 132L670 132"/><path class="h rd2" d="M671.5 132.0L661.8 128.3L661.8 135.7Z"/><text x="0" y="205" class=" s">扫 6 遍，k 读 6N 次。</text><text x="370" y="205" class=" s">扫 2 遍，k 读 2N 次。</text>
+</svg>
+</div>
+<figcaption>
+每条箭头是把 k 从头到尾读一遍。k 有 N 个元素
+</figcaption>
+</figure>
 <p>上一章末尾提到的“同样的矩阵乘法，优化后快 20 倍”，主要就是靠分块。2026 年作业 4.4 是一道分块的综合题，放在本章练习里，做之前先想清楚一件事：分块只能减少“被重复扫描”的那部分访问；每个元素本来就只用一次的数据，分块帮不上忙。</p>
 </article><article id="p-cache-14" data-id="cache-14" data-kind="learn" data-ch="cache" data-t="反推 Cache 参数" class="u-c" hidden><h1 tabindex=-1>反推 Cache 参数<i class="key">常考</i></h1>
 <p>2022 年期末 Cache 大题的第二问（2023 年作业原题）。给你一串访问地址和命中的次数，让你反过来推出块大小、路数、容量。这类题没有公式，靠的是把“哪些访问可能命中”一层层筛出来。</p>
@@ -7929,6 +8155,16 @@ for (j = 0; j &lt; N; j++)
 <p>第一段结束时，第 0 组按进入的先后是：0、128、256、64。</p>
 <p><strong>假设 8 KB（32 组）</strong>。第二段：512 进，挤走 0，变成 128、256、64、512。访问 0，缺失，0 进，挤走 128，变成 256、64、512、0。1024 和 3072 去第 16 组。访问 8192（第 128 块），缺失，128 进，挤走 256，变成 64、512、0、128。第 64 块还在。第三段访问 4096 命中。符合。</p>
 <p><strong>假设 4 KB（16 组）</strong>。前面一样，到 256、64、512、0。接着 1024（第 16 块）进，挤走 256；3072（第 48 块）进，挤走 <strong>64</strong>。第三段访问 4096 时第 64 块已经不在了，不可能命中。矛盾。</p>
+<figure class="gf">
+<div class="scroll">
+<svg role="img" aria-label="第 0 组的 4 行，按先来后到从上往下排。黄色是要盯住的块 64，蓝色是刚装入的" viewBox="0 0 730 330" style="max-width:730px;min-width:613px">
+<rect x="0" y="50" width="94" height="22" rx="0" class="bx"/><rect x="0" y="72" width="94" height="22" rx="0" class="bx"/><rect x="0" y="94" width="94" height="22" rx="0" class="bx"/><rect x="104" y="50" width="94" height="22" rx="0" class="bx"/><rect x="104" y="72" width="94" height="22" rx="0" class="bx"/><rect x="208" y="50" width="94" height="22" rx="0" class="bx"/><rect x="208" y="94" width="94" height="22" rx="0" class="bx"/><rect x="312" y="50" width="94" height="22" rx="0" class="bx"/><rect x="312" y="94" width="94" height="22" rx="0" class="bx"/><rect x="312" y="116" width="94" height="22" rx="0" class="bx"/><rect x="416" y="50" width="94" height="22" rx="0" class="bx"/><rect x="416" y="94" width="94" height="22" rx="0" class="bx"/><rect x="416" y="116" width="94" height="22" rx="0" class="bx"/><rect x="520" y="72" width="94" height="22" rx="0" class="bx"/><rect x="520" y="94" width="94" height="22" rx="0" class="bx"/><rect x="624" y="72" width="94" height="22" rx="0" class="bx"/><rect x="624" y="94" width="94" height="22" rx="0" class="bx"/><rect x="624" y="116" width="94" height="22" rx="0" class="bx"/><rect x="0" y="218" width="94" height="22" rx="0" class="bx"/><rect x="0" y="240" width="94" height="22" rx="0" class="bx"/><rect x="0" y="262" width="94" height="22" rx="0" class="bx"/><rect x="104" y="218" width="94" height="22" rx="0" class="bx"/><rect x="104" y="240" width="94" height="22" rx="0" class="bx"/><rect x="208" y="218" width="94" height="22" rx="0" class="bx"/><rect x="208" y="262" width="94" height="22" rx="0" class="bx"/><rect x="312" y="240" width="94" height="22" rx="0" class="bx"/><rect x="312" y="262" width="94" height="22" rx="0" class="bx"/><rect x="416" y="218" width="94" height="22" rx="0" class="bx"/><rect x="416" y="240" width="94" height="22" rx="0" class="bx"/><rect x="416" y="262" width="94" height="22" rx="0" class="bx"/><rect x="520" y="218" width="94" height="22" rx="0" class="bx"/><rect x="520" y="240" width="94" height="22" rx="0" class="bx"/><rect x="520" y="262" width="94" height="22" rx="0" class="bx"/><rect x="624" y="218" width="94" height="22" rx="0" class="bx"/><rect x="624" y="240" width="94" height="22" rx="0" class="bx"/><rect x="624" y="262" width="94" height="22" rx="0" class="bx"/><rect x="0" y="116" width="94" height="22" rx="0" class="y"/><rect x="104" y="94" width="94" height="22" rx="0" class="y"/><rect x="104" y="116" width="94" height="22" rx="0" class="bl"/><rect x="208" y="72" width="94" height="22" rx="0" class="y"/><rect x="208" y="116" width="94" height="22" rx="0" class="bl"/><rect x="312" y="72" width="94" height="22" rx="0" class="y"/><rect x="416" y="72" width="94" height="22" rx="0" class="y"/><rect x="520" y="50" width="94" height="22" rx="0" class="y"/><rect x="520" y="116" width="94" height="22" rx="0" class="bl"/><rect x="624" y="50" width="94" height="22" rx="0" class="g"/><rect x="0" y="284" width="94" height="22" rx="0" class="y"/><rect x="104" y="262" width="94" height="22" rx="0" class="y"/><rect x="104" y="284" width="94" height="22" rx="0" class="bl"/><rect x="208" y="240" width="94" height="22" rx="0" class="y"/><rect x="208" y="284" width="94" height="22" rx="0" class="bl"/><rect x="312" y="218" width="94" height="22" rx="0" class="y"/><rect x="312" y="284" width="94" height="22" rx="0" class="bl"/><rect x="416" y="284" width="94" height="22" rx="0" class="bl"/><rect x="520" y="284" width="94" height="22" rx="0" class="bl"/><rect x="624" y="284" width="94" height="22" rx="0" class="rr"/><text x="0" y="15" class="bo s">假设 32 组（8 KB）：第 0 组从上到下是先来后到</text><text x="47" y="41" class="mu x m">第一段结束</text><text x="47" y="66" class="x n m">块 0</text><text x="47" y="88" class="x n m">块 128</text><text x="47" y="110" class="x n m">块 256</text><text x="47" y="132" class="x n m">块 64</text><text x="151" y="41" class="mu x m">读 32768</text><text x="151" y="66" class="x n m">块 128</text><text x="151" y="88" class="x n m">块 256</text><text x="151" y="110" class="x n m">块 64</text><text x="151" y="132" class="x n m">块 512</text><text x="255" y="41" class="mu x m">读 0</text><text x="255" y="66" class="x n m">块 256</text><text x="255" y="88" class="x n m">块 64</text><text x="255" y="110" class="x n m">块 512</text><text x="255" y="132" class="x n m">块 0</text><text x="359" y="41" class="mu x m">读 1024</text><text x="359" y="66" class="x n m">块 256</text><text x="359" y="88" class="x n m">块 64</text><text x="359" y="110" class="x n m">块 512</text><text x="359" y="132" class="x n m">块 0</text><text x="463" y="41" class="mu x m">读 3072</text><text x="463" y="66" class="x n m">块 256</text><text x="463" y="88" class="x n m">块 64</text><text x="463" y="110" class="x n m">块 512</text><text x="463" y="132" class="x n m">块 0</text><text x="567" y="41" class="mu x m">读 8192</text><text x="567" y="66" class="x n m">块 64</text><text x="567" y="88" class="x n m">块 512</text><text x="567" y="110" class="x n m">块 0</text><text x="567" y="132" class="x n m">块 128</text><text x="671" y="41" class="mu x m">读 4096</text><text x="671" y="66" class="x n m">块 64</text><text x="671" y="88" class="x n m">块 512</text><text x="671" y="110" class="x n m">块 0</text><text x="671" y="132" class="x n m">块 128</text><text x="0" y="157" class="gt s">1024 和 3072 去了第 16 组。块 64 还在，4096 命中，和题目一致。</text><text x="0" y="183" class="bo s">假设 16 组（4 KB）：1024 和 3072 也挤进第 0 组</text><text x="47" y="209" class="mu x m">第一段结束</text><text x="47" y="234" class="x n m">块 0</text><text x="47" y="256" class="x n m">块 128</text><text x="47" y="278" class="x n m">块 256</text><text x="47" y="300" class="x n m">块 64</text><text x="151" y="209" class="mu x m">读 32768</text><text x="151" y="234" class="x n m">块 128</text><text x="151" y="256" class="x n m">块 256</text><text x="151" y="278" class="x n m">块 64</text><text x="151" y="300" class="x n m">块 512</text><text x="255" y="209" class="mu x m">读 0</text><text x="255" y="234" class="x n m">块 256</text><text x="255" y="256" class="x n m">块 64</text><text x="255" y="278" class="x n m">块 512</text><text x="255" y="300" class="x n m">块 0</text><text x="359" y="209" class="mu x m">读 1024</text><text x="359" y="234" class="x n m">块 64</text><text x="359" y="256" class="x n m">块 512</text><text x="359" y="278" class="x n m">块 0</text><text x="359" y="300" class="x n m">块 16</text><text x="463" y="209" class="mu x m">读 3072</text><text x="463" y="234" class="x n m">块 512</text><text x="463" y="256" class="x n m">块 0</text><text x="463" y="278" class="x n m">块 16</text><text x="463" y="300" class="x n m">块 48</text><text x="567" y="209" class="mu x m">读 8192</text><text x="567" y="234" class="x n m">块 0</text><text x="567" y="256" class="x n m">块 16</text><text x="567" y="278" class="x n m">块 48</text><text x="567" y="300" class="x n m">块 128</text><text x="671" y="209" class="mu x m">读 4096</text><text x="671" y="234" class="x n m">块 16</text><text x="671" y="256" class="x n m">块 48</text><text x="671" y="278" class="x n m">块 128</text><text x="671" y="300" class="x n m">块 64</text><text x="0" y="325" class="rt s">读 3072 时块 64 就被挤走了，4096 只能缺失，和题目矛盾。</text>
+</svg>
+</div>
+<figcaption>
+第 0 组的 4 行，按先来后到从上往下排。黄色是要盯住的块 64，蓝色是刚装入的
+</figcaption>
+</figure>
 <p>所以容量是 <strong>8 KB</strong>。</p>
 <p><strong>验证。</strong> 用 64 字节、4 路、8 KB 把 24 次访问完整走一遍：第一段命中 63、8194、16385，共 3 次；第二段全部缺失，0 次；第三段的 0、4、8 在第 0 块（第二段重新装入的），4096 在第 64 块，64 在第 1 块（第一段访问 64 时装入），128 在第 2 块（第二段访问 129 时装入），全部命中，8 次。三个数都对上。</p>
 <p>答案：缓存行 <strong>64 字节</strong>，<strong>4 路</strong>，容量 <strong>8 KB</strong>。把题目给的 32 种组合全部用程序模拟一遍，也只有这一组符合。</p>
@@ -8981,7 +9217,7 @@ for (j = 0; j &lt; N; j++)
 </tbody>
 </table></div>
 <p><strong>问题 1。</strong> 在虚拟地址的格式里标出 VPO、VPN、TLBI、TLBT：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>15</th>
@@ -9024,7 +9260,7 @@ for (j = 0; j &lt; N; j++)
 </tbody>
 </table></div>
 <p><strong>问题 2。</strong> 在物理地址的格式里标出 PPO、PPN、CO、CI、CT：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>12</th>
@@ -9061,7 +9297,7 @@ for (j = 0; j &lt; N; j++)
 </tbody>
 </table></div>
 <p><strong>问题 3。</strong> 访问虚拟地址 <strong>0x1DDE</strong>，写出虚拟地址和物理地址的二进制，并填下表。发生缓存缺失，返回的字节填“-”；发生缺页，PPN 填“-”，后面的都不用填。</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 
 <thead>
 <tr class="header">
@@ -12644,7 +12880,7 @@ for (int i = 2; i &lt; 10; i++)
 </figcaption>
 </figure>
 <p>请根据这张图，填出两条新指令的控制信号：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>指令</th>
@@ -12841,7 +13077,7 @@ MVIEQZ 走过的路。红色是比较结果去控制写使能
 </figcaption>
 </figure>
 <p>请根据这张图，填出两条新指令的控制信号：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>指令</th>
@@ -13151,7 +13387,7 @@ out:
     nop
     nop</code></pre>
 <p>写出 EXE 段执行 sw 指令的<strong>前一个周期</strong>，各流水段正在执行的指令（空泡用 nop 代替）：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>IF</th>
@@ -13624,7 +13860,7 @@ end</code></pre>
 </tbody>
 </table></div>
 <p>请填写控制信号：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>序号</th>
@@ -13824,7 +14060,7 @@ end</code></pre>
 12. end:
 13.      sw   a0, 0(t1)</code></pre>
 <p>程序中有一个仅通过数据前传无法完全解决的数据冲突处理错了。请指出这个数据冲突（写成“6.addi → 7.ldx t0”的形式），给出错误处理和正确处理时，出错的那条指令位于 EXE 段时的流水线情况（气泡写 nop），并简单说明原因。</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th></th>
@@ -14199,7 +14435,7 @@ I6: add  t3, t1, t2</code></pre>
 </ol>
 <p>两个 cache 互斥，同一条数据最多在其中一个里出现一次。</p>
 <p>假设 small cache 是<strong>全相联</strong>，2 行；main cache 是<strong>直接映射</strong>，8 行；缓存行大小为 4 B；替换策略均为 FIFO。地址 8 位。请写出每次访问后两个 cache 的 Tag 和命中状态（Y 或 N，数字用十六进制）。前 3 次已给出，这三行里的灰格表示那一行 cache 还是空的：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>Addr</th>
@@ -14642,7 +14878,7 @@ I6: add  t3, t1, t2</code></pre>
 </ul>
 <p>请补全下列物理地址存放的页表项。数字都是十六进制。</p>
 <p>一级页表（部分项）：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>页表项所在物理地址</th>
@@ -14669,7 +14905,7 @@ I6: add  t3, t1, t2</code></pre>
 </tbody>
 </table></div>
 <p>二级页表（部分项）：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>页表项所在物理地址</th>
@@ -14840,7 +15076,7 @@ I6: add  t3, t1, t2</code></pre>
 <p>按顺序访问<strong>虚拟地址</strong> 00、18、2C（十六进制）。不考虑页面访问权限。</p>
 <p>（1）写出每次访问引起的物理地址访问序列。例如访问虚拟地址 00 的序列为 00 – 10 – 00。</p>
 <p>（2）写出全部访问完成后，两个 cache 里各行的 tag：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>small L0</th>
@@ -15026,7 +15262,7 @@ I6: add  t3, t1, t2</code></pre>
 </ul>
 <p>下面是某一时刻 TLB 和页表的部分状态，所有数字均为十六进制，空白是要你补的：</p>
 <p>页表（Page Table）：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>VPN</th>
@@ -15105,7 +15341,7 @@ I6: add  t3, t1, t2</code></pre>
 </tbody>
 </table></div>
 <p>TLB：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>Index</th>
@@ -15166,7 +15402,7 @@ I6: add  t3, t1, t2</code></pre>
 </tbody>
 </table></div>
 <p>（1）标出虚拟地址里的 VPO、VPN、TLBI、TLBT 各占哪几位。</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>11</th>
@@ -15201,7 +15437,7 @@ I6: add  t3, t1, t2</code></pre>
 </tbody>
 </table></div>
 <p>（2）标出物理地址里的 PPO、PPN、CO、CI、CT 各占哪几位。</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>11</th>
@@ -15557,7 +15793,7 @@ csrrc t0, csr, t1</code></pre>
 <p>④ 错。如果 MEM 段的那条指令在程序顺序上更靠前，要先处理它的。精确异常按程序顺序报告，办法是让异常信息随流水线流到 WB 段再生效。</p>
 </div></details></div><div class="q" id="q-03e2493" data-ch="trap" data-k="q" data-d="2"><p class="tag"><span>复习题 · 填空</span><i class="d2">中等</i></p><p>某机有 4 个中断源 A、B、C、D，硬件响应优先级为 A &gt; B &gt; C &gt; D。现要求处理优先级为 A &gt; D &gt; C &gt; B。</p>
 <p>（1）写出各中断源的屏蔽字，1 表示屏蔽：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="fill">
 <thead>
 <tr class="header">
 <th>中断源</th>
@@ -16169,6 +16405,22 @@ const o=$('output',B),sy=$('.say',B),[nx,rs]=B.querySelectorAll('.seg button');
 const draw=()=>{const NMS=['ReadReq（外设控制）','Data（数据线）','Ack（双方都用）','DataRdy（主存控制）'];const rows=NMS.map((nm,i)=>[nm,...ST.map((s,j)=>{if(j>k)return'';const v=s[2][i],t=i===1?v:(v?'高':'低');return j===k&&s[3]===i||(j===k&&i===1&&(j===0||j===2||j===4||j===6))?{c:'hit',t}:t})]);
 o.replaceChildren(tbl(['信号',...ST.map((_,j)=>j===0?'起点':'第 '+j+' 步')],rows));sy.textContent=k<0?'开始前：三条控制线都是低电平，数据线上没有东西。点“下一步”。':`${k===0?'起点':'第 '+k+' 步'}，${ST[k][0]}动作：${ST[k][1]}`;nx.disabled=k>=ST.length-1};
 nx.onclick=()=>{k++;draw()};rs.onclick=()=>{k=-1;draw()};draw()}}
+}
+</script>
+<script>{
+const $=(s,r=document)=>r.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* 三种映射 */
+{const B=$('#map3');if(B){let b=12;B.append(el('h4','','主存的一块，能放进 Cache 的哪几行'),el('p','cap','主存（点一块）'));
+const M=el('div','m3m');for(let i=0;i<32;i++){const k=el('button','',i);k.type='button';k.setAttribute('aria-label','第 '+i+' 块');k.onclick=()=>{b=i;draw()};M.append(k)}B.append(M);const O=el('div','m3o');O.setAttribute('aria-live','polite');B.append(O);
+const draw=()=>{[...M.children].forEach((k,i)=>k.setAttribute('aria-pressed',i===b));O.replaceChildren();
+[['直接映射',1,8,`行号 ＝ ${b} ÷ 8 的余数 ＝ ${b%8}，只能放第 ${b%8} 行。tag ＝ ${b>>3}。`],['2 路组相联',2,4,`组号 ＝ ${b} ÷ 4 的余数 ＝ ${b%4}，放第 ${b%4} 组的两行都行。tag ＝ ${b>>2}。`],['全相联',8,1,`不算行号，8 行都行。tag 就是块号 ${b}。`]].forEach(([n,w,s,t])=>{const d=el('div','m3c');d.append(el('b','',n));const r=el('div','m3r');for(let g=0;g<s;g++){const q=el('div','m3g');for(let i=0;i<w;i++)q.append(el('i',b%s===g?'on':'',b%s===g?b:''));q.append(el('small','',w===8?'只有一组':(w===1?'行 ':'组 ')+g));q.style.flexGrow=w;r.append(q)}d.append(r,el('p','',t));O.append(d)})};draw()}}
+/* LRU 和 FIFO */
+{const B=$('#rep');if(B){B.innerHTML='<h4>LRU 和 FIFO，同一串访问</h4><form><label class="w">依次访问的块号<input name="s" value="1, 2, 3, 1, 4, 1, 2"></label><label>行数<input name="n" value="3" inputmode="numeric"></label><button>运行</button></form><output></output><p class="cap">每一列是访问之后的队伍，最上面的是队头，下一个被换走的就是它。红色是刚装入，绿色是刚命中。</p>';
+const F=$('form',B),o=$('output',B);const run=()=>{o.replaceChildren();const s=F.s.value.split(/[\s,，、]+/).filter(Boolean),n=+F.n.value;if(!s.length||s.length>30||s.some(x=>!/^\w{1,4}$/.test(x))||!(Number.isInteger(n)&&n>0&&n<9)){o.append(el('p','','请输入 1 到 30 个块号，行数 1 到 8。'));return}
+for(const P of['LRU','FIFO']){let q=[],h=0;const C=s.map(x=>{let out='',hit=q.includes(x);if(hit){h++;if(P==='LRU'){q=q.filter(y=>y!==x);q.push(x)}}else{if(q.length>=n)out=q.shift();q=[...q,x]}return{x,q:[...q],hit,out}});
+const w=el('div','scroll'),t=el('table','rp'),R=(n,f,tag='td')=>{const r=el('tr');r.append(el('th','',n));C.forEach(c=>{const[v,k]=f(c);r.append(el(tag,k||'',v))});t.append(r)};
+R('访问',c=>[c.x],'th');for(let i=0;i<n;i++)R(i===0?'队头':i===n-1?'队尾':'',c=>{const v=c.q[i]??'';return[v,v===c.x?(c.hit?'r-h':'r-m'):'']});R('换出',c=>[c.out||'·','r-o']);w.append(t);o.append(el('h5','',`${P}：命中 ${h} 次，共 ${s.length} 次`),w)}};
+F.addEventListener('submit',e=>{e.preventDefault();run()});run()}}
 }
 </script>
 <script>{
